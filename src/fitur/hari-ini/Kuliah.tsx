@@ -1,6 +1,6 @@
 import { useData } from '../../data/PenyediaData';
 import { hariKe, jadwalPada, keadaanKelas, namaHari, tampilJam, type Kelas } from '../../data/waktu';
-import { Bagian, gayaWarna, Kosong } from '../../ui/Halaman';
+import { Bagian, gayaWarna } from '../../ui/Halaman';
 import { TautanTombol } from '../../ui/Tombol';
 import { kuliahBerikutnya } from './pilih';
 
@@ -31,9 +31,10 @@ function TanpaKuliah({ sekarang }: { sekarang: Date }) {
   const berikutnya = kuliahBerikutnya(matkul, sekarang);
   if (!berikutnya) {
     return (
-      <Kosong aksi={<TautanTombol href="#/matkul">Buka Mata Kuliah</TautanTombol>}>
-        Jadwal kuliahmu belum diisi. Isi hari dan jamnya di halaman mata kuliah, nanti muncul di sini.
-      </Kosong>
+      <>
+        <p className="mb-3">Jadwal kuliahmu belum diisi. Isi hari dan jamnya di halaman mata kuliah, nanti muncul di sini.</p>
+        <TautanTombol href="#/matkul">Buka Mata Kuliah</TautanTombol>
+      </>
     );
   }
   const hari = namaHari(berikutnya.jadwal.hari);

@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { useData } from '../../data/PenyediaData';
 import { hariKe, namaHari, useSekarang } from '../../data/waktu';
-import { Bagian, Halaman, Kosong } from '../../ui/Halaman';
+import { Bagian, Halaman } from '../../ui/Halaman';
 import { Ikon } from '../../ui/Ikon';
 import { TautanTombol } from '../../ui/Tombol';
 import { BarisTugas } from '../../ui/Tugas';
@@ -45,9 +45,10 @@ function PerluDikerjakan({ sekarang }: { sekarang: Date }) {
           ))}
         </ul>
       ) : (
-        <Kosong aksi={<TautanTombol href="#/tugas">Lihat semua tugas</TautanTombol>}>
-          Tidak ada yang terlambat, dan tidak ada deadline dalam 7 hari ke depan.
-        </Kosong>
+        <div className="pb-5">
+          <p className="mb-3">Tidak ada yang terlambat, dan tidak ada deadline dalam 7 hari ke depan.</p>
+          <TautanTombol href="#/tugas">Lihat semua tugas</TautanTombol>
+        </div>
       )}
       <BarisKotakMasuk />
     </Bagian>

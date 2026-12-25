@@ -69,7 +69,7 @@ export function Cari({ param }: Rute) {
         </Kolom>
       </form>
       <p role="status" className="mt-2 mb-4 min-h-5 text-kecil text-redup">
-        {kata.length > 0 && (jumlah > 0 ? `${jumlah} hasil` : 'Tidak ada hasil')}
+        {kata.length > 0 && (jumlah > 0 ? `${jumlah} hasil` : `Tidak ada yang cocok dengan “${ketikan.trim()}”.`)}
       </p>
 
       {kata.length === 0 ? (
@@ -78,7 +78,11 @@ export function Cari({ param }: Rute) {
           sekaligus, misalnya “makalah etika”.
         </p>
       ) : jumlah === 0 ? (
-        <TanpaHasil ketikan={ketikan.trim()} banyakKata={kata.length > 1} />
+        <p className="max-w-md">
+          {kata.length > 1
+            ? 'Semua katanya harus ada di satu tugas, matkul, atau link yang sama. Coba hapus salah satu katanya.'
+            : 'Coba potongan katanya saja, misalnya “stat” untuk Statistika.'}
+        </p>
       ) : (
         <>
           <Kelompok judul="Tugas" isi={hasil.tugas}>
@@ -109,19 +113,6 @@ function Kelompok<T>({ judul, isi, className, children }: IsiKelompok<T>) {
     <Bagian judul={judul}>
       <ul className={className}>{isi.map(children)}</ul>
     </Bagian>
-  );
-}
-
-function TanpaHasil({ ketikan, banyakKata }: { ketikan: string; banyakKata: boolean }) {
-  return (
-    <div className="max-w-md">
-      <p className="font-semibold">Tidak ada yang cocok dengan “{ketikan}”.</p>
-      <p className="mt-1 text-redup">
-        {banyakKata
-          ? 'Semua katanya harus ada di satu tugas, matkul, atau link yang sama. Coba hapus salah satu katanya.'
-          : 'Coba potongan katanya saja, misalnya “stat” untuk Statistika.'}
-      </p>
-    </div>
   );
 }
 
@@ -205,8 +196,8 @@ function HasilLink({ link: { nama, url, tugas, matkul }, alasan, kata }: Baris &
 /** Tempat ditemukannya kata yang tidak ada di judul, misalnya "Catatan: format APA". */
 function Alasan({ alasan, kata }: Baris) {
   return alasan.map(({ sumber, teks }) => (
-    <span key={`${sumber}-${teks}`} className="mt-0.5 block">
-      {sumber}: <Sorot teks={ringkas(teks, kata, 90)} kata={kata} />
+    <span key={`${sumber}-${teks}`} className={`mt-0.5 block ${sumber === 'Link' ? 'truncate' : ''}`}>
+      {sumber}: <Sorot teks={ringkas(teks, kata, sumber === 'Link' ? 45 : 90)} kata={kata} />
     </span>
   ));
 }
@@ -214,7 +205,7 @@ function Alasan({ alasan, kata }: Baris) {
 function Sorot({ teks, kata }: { teks: string; kata: string[] }) {
   return tandai(teks, kata).map((satu, nomor) =>
     satu.cocok ? (
-      <mark key={nomor} className="rounded-kecil bg-garis text-tinta">
+      <mark key={nomor} className="bg-garis pb-0.5 text-tinta">
         {satu.teks}
       </mark>
     ) : (
