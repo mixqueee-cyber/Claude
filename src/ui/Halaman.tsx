@@ -40,7 +40,7 @@ export function Halaman({ judul, keterangan, warna, kembali, tab, aksi, utama, l
 
   return (
     <div className="flex min-h-dvh flex-col bg-(--pita) transition-colors duration-200 md:pl-52">
-      <header className="px-4 pt-[calc(1.25rem+env(safe-area-inset-top))] md:px-8 md:pt-6">
+      <header className="px-4 pt-[calc(1.25rem+env(safe-area-inset-top))] md:px-8">
         {kembali && (
           <button
             type="button"
