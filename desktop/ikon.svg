@@ -1,7 +1,7 @@
 <!-- Bentuk dan warnanya sama dengan ikon Android (ic_launcher_foreground.xml). ikon.png adalah hasil rendernya, 1024 px. -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="17 18 74 74">
   <rect x="17" y="18" width="74" height="74" rx="16" fill="#FCEEAA" />
-  <path fill="#FFCBD7" d="M28,40h29v-4a4,4 0,0 1,4 -4h15a4,4 0,0 1,4 4v36H28z" />
+  <path fill="#FFCBD7" d="M28,44a4,4 0,0 1,4 -4h25v-4a4,4 0,0 1,4 -4h15a4,4 0,0 1,4 4v36H28z" />
   <path
     fill="#FFFFFF"
     d="M28,46a4,4 0,0 1,4 -4h14a4,4 0,0 1,4 4v3h26a4,4 0,0 1,4 4v21a4,4 0,0 1,-4 4H32a4,4 0,0 1,-4 -4z"
