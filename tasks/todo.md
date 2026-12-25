@@ -160,17 +160,17 @@ Bergantung: 9, 11 · Ukuran: S · File: `src/fitur/cari/cari.ts`, `src/fitur/car
 ## Fase D: Siap dipakai
 
 ### Tugas 19: Keadaan kosong, gagal, dan aksesibilitas
-- [ ] Setiap halaman punya tampilan kosong, memuat, dan gagal yang memberi tahu langkah berikutnya
-- [ ] Status offline dan "belum tersinkron" terlihat
+- [x] Setiap halaman punya tampilan kosong, memuat, dan gagal yang memberi tahu langkah berikutnya
+- [ ] Status offline dan "belum tersinkron" terlihat (yang belum tersinkron sudah; offline tanpa perubahan belum ditandai)
 - [ ] Bisa dipakai dengan keyboard; target sentuh minimal 44 px; animasi mengikuti pengaturan perangkat
-- [ ] Cek: pemeriksaan aksesibilitas otomatis tanpa temuan serius, ditambah cek manual
+- [ ] Cek: pemeriksaan aksesibilitas otomatis tanpa temuan serius (sudah, axe-core di semua halaman, kosong dan terisi), ditambah cek manual di HP
 
 Bergantung: 12–18 · Ukuran: M · File: `src/ui/`, halaman yang bermasalah
 
 ### Tugas 20: Rilis V1
 - [ ] Semua kriteria berhasil di SPEC dicek satu per satu dengan buktinya
 - [ ] APK dan installer versi 1.0.0 terpasang di perangkatmu, menimpa versi uji tanpa kehilangan data
-- [ ] README menjelaskan cara memasang, memperbarui, dan memulihkan akun
+- [x] README menjelaskan cara memasang, memperbarui, dan memulihkan akun
 
 Bergantung: 6, 19 · Ukuran: S · File: `README.md`, nomor versi
 
