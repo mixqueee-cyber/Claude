@@ -16,7 +16,7 @@ import { Tombol } from '../../ui/Tombol';
 import { PETUNJUK_CATATAN } from './CatatanMatkul';
 import { HapusMatkul } from './HapusMatkul';
 import { IsianJadwal } from './IsianJadwal';
-import { galatJadwal } from './jadwal';
+import { galatJadwal, urutkanJadwal } from './jadwal';
 import { pulangKe } from './riwayat';
 import { kelompokkanSemester, warnaBerikutnya } from './urutan';
 
@@ -35,7 +35,7 @@ const isiBaru = (semua: Matkul[]): IsiMatkul => ({
 });
 
 function isiDari({ id: _, belumTerkirim: __, ...isi }: Matkul): IsiMatkul {
-  return isi;
+  return { ...isi, jadwal: urutkanJadwal(isi.jadwal) };
 }
 
 /** Tanpa `matkul` berarti menambah yang baru. */
@@ -211,7 +211,7 @@ function PilihWarna({ nilai, ubah }: { nilai: Warna; ubah: (warna: Warna) => voi
           <label
             key={warna}
             style={gayaWarna(warna)}
-            className={`${chip(warna === nilai)} cursor-pointer has-focus-visible:outline-[2.5px] has-focus-visible:outline-tinta`}
+            className={`${chip(warna === nilai)} cursor-pointer justify-center has-focus-visible:outline-[2.5px] has-focus-visible:outline-tinta`}
           >
             <input
               type="radio"

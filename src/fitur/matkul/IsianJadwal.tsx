@@ -58,13 +58,18 @@ type Baris = {
 
 function BarisJadwal({ nomor, jadwal, galat, ubah, buang }: Baris) {
   const idGalat = useId();
-  const jam = { type: 'time', 'aria-describedby': galat ? idGalat : undefined, className: `${ISIAN} tabular-nums` };
+  const jam = {
+    type: 'time',
+    'aria-describedby': galat ? idGalat : undefined,
+    // Di HP ikon jamnya dibuang supaya "10:00 AM" tetap muat. Pemilih jamnya terbuka dengan mengetuk isiannya.
+    className: `${ISIAN} tabular-nums max-md:[&::-webkit-calendar-picker-indicator]:hidden`,
+  };
   const salah = (keliru: boolean) => (galat && keliru ? true : undefined);
 
   return (
     <fieldset className="mb-4 border-b border-garis pb-4">
       <legend className="sr-only">Jadwal {nomor}</legend>
-      <div className="grid grid-cols-[1fr_6.5rem_6.5rem] gap-x-2 gap-y-3 md:grid-cols-[9rem_7.5rem_7.5rem_1fr]">
+      <div className="grid grid-cols-[1fr_6.75rem_6.75rem] gap-x-2 gap-y-3 md:grid-cols-[8rem_9rem_9rem_1fr]">
         <Kolom label="Hari">
           {(atribut) => (
             <select

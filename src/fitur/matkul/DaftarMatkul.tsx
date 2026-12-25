@@ -36,7 +36,7 @@ export function DaftarMatkul() {
 }
 
 // Seperti pembatas map sungguhan: kupingnya bergantian di kiri, tengah, dan kanan.
-const LETAK_KUPING = ['left-0', 'left-1/2 -translate-x-1/2', 'right-0'] as const;
+const LETAK_KUPING = ['-left-0.5', 'left-1/2 -translate-x-1/2', '-right-0.5'] as const;
 const SUDUT_MAP = ['rounded-tl-none', '', 'rounded-tr-none'] as const;
 
 /** Setiap map menutupi bagian bawah map sebelumnya. Garis putih memisahkan map yang warnanya sama. */
