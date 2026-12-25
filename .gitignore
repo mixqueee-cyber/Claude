@@ -7,6 +7,7 @@ playwright-report/
 .env.local
 .env.*.local
 apk/
+installer/
 *.jks
 *.keystore
 *.p12
