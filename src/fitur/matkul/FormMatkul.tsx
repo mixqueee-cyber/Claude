@@ -1,9 +1,7 @@
 import { useEffect, useId, useState, type SubmitEvent } from 'react';
 import { flushSync } from 'react-dom';
 import { idBaru } from '../../data/koleksi';
-import { bacaLink } from '../../data/link';
 import { simpanMatkul, ubahMatkul } from '../../data/matkul';
-import { namaLink } from '../../data/namaLink';
 import { useData } from '../../data/PenyediaData';
 import { WARNA, type IsiMatkul, type Matkul, type Warna } from '../../data/tipe';
 import { kembali } from '../../halaman';
@@ -47,7 +45,6 @@ export function FormMatkul({ matkul }: { matkul?: Matkul }) {
   const [awal] = useState(() => (matkul ? isiDari(matkul) : isiBaru(semua)));
   const [isi, setIsi] = useState(awal);
   const [diperiksa, setDiperiksa] = useState(false);
-  const [galatLink, setGalatLink] = useState<string>();
   const [menunggu, setMenunggu] = useState<{ sebelum: Matkul | undefined }>();
 
   const ubah = (perubahan: Partial<IsiMatkul>) => setIsi((lama) => ({ ...lama, ...perubahan }));
@@ -66,28 +63,19 @@ export function FormMatkul({ matkul }: { matkul?: Matkul }) {
     if (menunggu) return;
     const form = event.currentTarget;
 
-    // EditorTautan menyimpan ketikannya sendiri. Link yang sudah ditempel tetapi belum ditambahkan tetap ikut disimpan.
-    const kolomLink = form.querySelector<HTMLInputElement>('input[inputmode="url"]');
-    const linkSisa = kolomLink?.value.trim() ? bacaLink(kolomLink.value) : undefined;
-    const pesanLink = linkSisa && 'galat' in linkSisa ? linkSisa.galat : undefined;
-
-    if (!isi.nama.trim() || isi.jadwal.some(galatJadwal) || pesanLink) {
-      flushSync(() => {
-        setDiperiksa(true);
-        setGalatLink(pesanLink);
-      });
-      (form.querySelector<HTMLElement>('[aria-invalid="true"]') ?? kolomLink)?.focus();
+    if (!isi.nama.trim() || isi.jadwal.some(galatJadwal)) {
+      flushSync(() => setDiperiksa(true));
+      form.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
       return;
     }
 
-    const link = linkSisa && 'url' in linkSisa ? [{ label: namaLink(linkSisa.url), url: linkSisa.url }] : [];
     const rapi: IsiMatkul = {
       nama: isi.nama.trim(),
       dosen: isi.dosen.trim(),
       warna: isi.warna,
       semester: isi.semester.trim(),
       jadwal: isi.jadwal === awal.jadwal ? awal.jadwal : isi.jadwal.map((satu) => ({ ...satu, ruang: satu.ruang.trim() })),
-      link: link.length > 0 ? [...isi.link, ...link] : isi.link,
+      link: isi.link,
       catatan: isi.catatan.trimEnd(),
     };
     if (rapi.semester !== awal.semester || !matkul) semesterTerakhir = rapi.semester;
@@ -168,11 +156,6 @@ export function FormMatkul({ matkul }: { matkul?: Matkul }) {
 
         <Bagian judul="Link">
           <EditorTautan link={isi.link} ubah={(link) => ubah({ link })} />
-          {galatLink && (
-            <p role="alert" className="mt-1 text-kecil font-medium text-bahaya">
-              {galatLink}
-            </p>
-          )}
         </Bagian>
 
         <Kolom label="Catatan" opsional petunjuk={PETUNJUK_CATATAN}>

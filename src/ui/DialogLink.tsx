@@ -1,10 +1,10 @@
 import { useState, type SubmitEvent } from 'react';
-import { bacaLink } from '../../data/link';
-import { namaLink } from '../../data/namaLink';
-import type { Tautan } from '../../data/tipe';
-import { Dialog } from '../../ui/Dialog';
-import { ISIAN, Kolom } from '../../ui/Kolom';
-import { Tombol } from '../../ui/Tombol';
+import { bacaLink } from '../data/link';
+import { namaLink } from '../data/namaLink';
+import type { Tautan } from '../data/tipe';
+import { Dialog } from './Dialog';
+import { ISIAN, Kolom } from './Kolom';
+import { Tombol } from './Tombol';
 
 /** Menambah satu link tanpa membuka form lengkap. */
 export function DialogLink({ tutup, simpan }: { tutup: () => void; simpan: (tautan: Tautan) => void }) {

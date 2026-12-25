@@ -5,13 +5,13 @@ import type { StatusTugas, Tugas } from '../../data/tipe';
 import { useSekarang } from '../../data/waktu';
 import { kembali } from '../../halaman';
 import { Catatan } from '../../ui/Catatan';
+import { DialogLink } from '../../ui/DialogLink';
 import { Bagian, Halaman, Kosong } from '../../ui/Halaman';
 import { useKabar, useTulis } from '../../ui/Kabar';
 import { DaftarTautan } from '../../ui/Tautan';
 import { TautanIkon, TautanTombol, Tombol } from '../../ui/Tombol';
 import { IkonStatus, NAMA_STATUS } from '../../ui/Tugas';
 import { deadlineLengkap, deadlineSingkat } from './deadline';
-import { DialogLink } from './DialogLink';
 
 const KEMBALI = { nama: 'Kembali', ke: () => kembali('#/tugas') };
 
