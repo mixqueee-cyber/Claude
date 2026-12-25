@@ -2,6 +2,7 @@ import type { Matkul, Tugas } from '../../data/tipe';
 import { hariKe, jamDari, namaHari } from '../../data/waktu';
 
 export type PengaturanPengingat = {
+  /** Pengingat deadline. Ringkasan pagi punya sakelarnya sendiri. */
   aktif: boolean;
   ringkasanPagi: boolean;
   /** "HH:mm", 24 jam. */
@@ -85,9 +86,8 @@ export function rencanaPengingat(
   pengaturan: PengaturanPengingat,
   sekarang: Date,
 ): Pengingat[] {
-  if (!pengaturan.aktif) return [];
   return [
-    ...tugas.flatMap((satu) => pengingatTugas(satu, matkul, sekarang)),
+    ...(pengaturan.aktif ? tugas.flatMap((satu) => pengingatTugas(satu, matkul, sekarang)) : []),
     ...(pengaturan.ringkasanPagi ? ringkasan(pengaturan.jamRingkasan, sekarang) : []),
   ]
     .toSorted((a, b) => a.waktu.getTime() - b.waktu.getTime())

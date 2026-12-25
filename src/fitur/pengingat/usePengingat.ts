@@ -1,12 +1,25 @@
 import { useEffect } from 'react';
 import type { Matkul, Tugas } from '../../data/tipe';
 import { buka } from '../../halaman';
-import { bisaNotifikasi, saatDiizinkan, saatDiketuk, terapkanRencana } from '../../perangkat/notifikasi';
+import {
+  bisaNotifikasi,
+  mintaIzin,
+  saatDiizinkan,
+  saatDiketuk,
+  statusIzin,
+  terapkanRencana,
+} from '../../perangkat/notifikasi';
 import { buatAntrean } from './antrean';
 import { usePengaturanPengingat } from './pengaturan';
-import { rencanaPengingat } from './rencana';
+import { rencanaPengingat, type Pengingat } from './rencana';
 
 const antre = buatAntrean(500);
+
+async function terapkan(rencana: Pengingat[]): Promise<void> {
+  // Izin baru diminta begitu ada deadline yang perlu diingatkan, supaya jelas untuk apa. Hanya sekali.
+  if (rencana.some(({ harian }) => !harian) && (await statusIzin()) === 'belum-ditanya') await mintaIzin();
+  await terapkanRencana(rencana);
+}
 
 /**
  * Menjaga pengingat di HP tetap sesuai data, dan membuka halaman dari notifikasi yang diketuk. Pasang sekali
@@ -17,7 +30,7 @@ export function usePengingat(tugas: Tugas[] | undefined, matkul: Matkul[] | unde
 
   useEffect(() => {
     if (!bisaNotifikasi || !tugas || !matkul) return;
-    const perbarui = () => antre(() => terapkanRencana(rencanaPengingat(tugas, matkul, pengaturan, new Date())));
+    const perbarui = () => antre(() => terapkan(rencanaPengingat(tugas, matkul, pengaturan, new Date())));
     const saatTampil = () => {
       if (document.visibilityState === 'visible') perbarui();
     };

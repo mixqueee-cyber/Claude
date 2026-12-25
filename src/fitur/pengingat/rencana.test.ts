@@ -148,8 +148,11 @@ describe('ringkasan harian', () => {
   });
 });
 
-test('semuanya kosong saat pengingat dimatikan', () => {
-  expect(rencana([buatTugas()], { aktif: false, ringkasanPagi: true })).toEqual([]);
+test('kedua sakelar tidak saling memengaruhi', () => {
+  const judul = (pengaturan: Partial<PengaturanPengingat>) => new Set(rencana([buatTugas()], pengaturan).map((satu) => satu.judul));
+  expect(judul({ aktif: false, ringkasanPagi: true })).toEqual(new Set(['Cek rencana hari ini']));
+  expect(judul({ aktif: true, ringkasanPagi: false })).toEqual(new Set(['Makalah Etika Bisnis']));
+  expect(judul({ aktif: false, ringkasanPagi: false })).toEqual(new Set());
 });
 
 describe('id notifikasi', () => {

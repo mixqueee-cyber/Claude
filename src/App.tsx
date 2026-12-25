@@ -1,12 +1,14 @@
 import type { ComponentType } from 'react';
-import { PenyediaData } from './data/PenyediaData';
+import { PenyediaData, useData } from './data/PenyediaData';
 import { Masuk } from './fitur/akun/Masuk';
 import { useAkun } from './fitur/akun/useAkun';
 import { Cari } from './fitur/cari/Cari';
 import { HariIni } from './fitur/hari-ini/HariIni';
 import { KotakMasuk } from './fitur/kotak-masuk/KotakMasuk';
+import { LinkDariLuar } from './fitur/kotak-masuk/LinkDariLuar';
 import { MataKuliah } from './fitur/matkul/MataKuliah';
 import { Pengaturan } from './fitur/pengaturan/Pengaturan';
+import { usePengingat } from './fitur/pengingat/usePengingat';
 import { HalamanTugas } from './fitur/tugas/HalamanTugas';
 import { uraiHash, useHash, type IdHalaman, type Rute } from './halaman';
 import { PenyediaKabar } from './ui/Kabar';
@@ -35,11 +37,14 @@ export function App() {
 }
 
 function Utama() {
+  const { tugas, matkul } = useData();
   const rute = uraiHash(useHash());
+  usePengingat(tugas, matkul);
   const Isi = ISI[rute.halaman];
   return (
     <>
       <Navigasi aktif={rute.halaman} />
+      <LinkDariLuar />
       <Isi {...rute} />
     </>
   );

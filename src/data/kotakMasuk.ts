@@ -3,8 +3,8 @@ import { db } from './firebase';
 import { dokumen, idBaru } from './koleksi';
 import type { IsiTugas, LinkMasuk, Tautan } from './tipe';
 
-export function simpanLink(uid: string, url: string, teks: string): Promise<void> {
-  return setDoc(dokumen(uid, 'kotakMasuk', idBaru(uid, 'kotakMasuk')), { url, teks, disimpanPada: new Date() });
+export function simpanLink(uid: string, url: string, teks: string, id = idBaru(uid, 'kotakMasuk')): Promise<void> {
+  return setDoc(dokumen(uid, 'kotakMasuk', id), { url, teks, disimpanPada: new Date() });
 }
 
 export function hapusLink(uid: string, id: string): Promise<void> {
