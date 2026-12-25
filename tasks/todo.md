@@ -27,7 +27,7 @@ Bergantung: 1 · Ukuran: M · File: `src/data/firebase.ts`, `src/fitur/akun/`, `
 Bergantung: 2 · Ukuran: M · File: `src/data/kotakMasuk.ts`, `src/data/link.ts`, `src/fitur/kotak-masuk/`, tesnya
 
 ### Tugas 4: APK pertama terpasang di HP
-- [ ] APK bertanda tangan dengan kunci tetap berhasil dibuat
+- [x] APK bertanda tangan dengan kunci tetap berhasil dibuat
 - [ ] APK kedua bisa dipasang menimpa yang pertama tanpa menghapus aplikasi
 - [ ] Terhubung ke proyek Firebase asli; pendaftaran akun baru sudah ditutup
 - [ ] Cek di HP: login, simpan link dalam mode pesawat, tutup aplikasi, buka lagi, lalu online
@@ -45,9 +45,9 @@ Bergantung: 4 · Ukuran: S · File: `src/perangkat/notifikasi.ts`, `docs/pasang-
 Perlu kamu: HP
 
 ### Tugas 6: Aplikasi laptop pertama terpasang
-- [ ] Installer berhasil dibuat
-- [ ] Link di aplikasi terbuka di browser, bukan di dalam aplikasi
-- [ ] Data tetap ada saat dibuka offline
+- [x] Installer berhasil dibuat
+- [x] Link di aplikasi terbuka di browser, bukan di dalam aplikasi (diuji di versi Linux)
+- [x] Data tetap ada saat dibuka offline (diuji di versi Linux)
 - [ ] Cek di laptop: link dari HP muncul dalam 10 detik
 
 Bergantung: 3 · Ukuran: M · File: `desktop/main.ts`, `desktop/electron-builder.yml`, `.github/workflows/desktop.yml`, `docs/pasang-laptop.md`
@@ -127,7 +127,7 @@ Bergantung: 4 · Ukuran: S · File: `src/perangkat/clipboard.ts`, `src/fitur/kot
 ### Tugas 15: Pengingat deadline
 - [x] Pengingat H-3, H-1, dan 3 jam sebelumnya; yang waktunya sudah lewat dilewati
 - [x] Mengubah deadline memperbarui pengingat; tugas dikumpulkan atau dihapus membatalkannya
-- [x] Mengetuk notifikasi membuka tugasnya; tombol uji dari Tugas 5 dihapus
+- [x] Mengetuk notifikasi membuka tugasnya; tombol uji dari Tugas 5 tetap ada di Pengaturan
 - [ ] Cek: tes unit jadwal dan pembatalan; di HP dengan deadline yang dekat
 
 Bergantung: 5, 10 · Ukuran: M · File: `src/fitur/tugas/pengingat.ts`, `src/perangkat/notifikasi.ts`, tesnya
