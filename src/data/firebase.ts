@@ -35,7 +35,8 @@ export const db = initializeFirestore(app, {
   localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() }),
 });
 
-if (env.VITE_EMULATOR) {
+// Ditulis lengkap supaya bagian ini terbuang dari versi rilis.
+if (import.meta.env.VITE_EMULATOR) {
   connectAuthEmulator(auth, 'http://127.0.0.1:9099', { disableWarnings: true });
   connectFirestoreEmulator(db, '127.0.0.1', 8080);
 }

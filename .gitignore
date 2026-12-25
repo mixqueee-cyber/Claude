@@ -5,5 +5,8 @@ playwright-report/
 *.log
 .env.local
 .env.*.local
+apk/
 *.jks
 *.keystore
+*.p12
+*-kunci.json

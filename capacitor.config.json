@@ -1,0 +1,10 @@
+{
+  "appId": "id.caridut.app",
+  "appName": "CariDut",
+  "webDir": "dist",
+  "plugins": {
+    "SystemBars": {
+      "style": "LIGHT"
+    }
+  }
+}

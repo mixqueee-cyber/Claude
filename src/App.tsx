@@ -18,7 +18,7 @@ function Utama({ uid }: { uid: string }) {
   const halaman = useHalaman();
 
   useEffect(() => {
-    document.title = `${halaman.judul} · Kuliahku`;
+    document.title = `${halaman.judul} · CariDut`;
   }, [halaman]);
 
   return (

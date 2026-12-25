@@ -1,4 +1,4 @@
-# Daftar Tugas: Kuliahku V1
+# Daftar Tugas: CariDut V1
 
 Urutan, alasan, dan risikonya ada di [plan.md](plan.md). Tugas dianggap selesai kalau semua kotaknya tercentang, tes lulus, dan sudah di-commit.
 
@@ -110,7 +110,7 @@ Bergantung: 9, 10 · Ukuran: S · File: `src/data/pindahkan.ts`, `src/fitur/kota
 ## Fase C: Yang membuatnya lebih enak dari Notion
 
 ### Tugas 13: Simpan lewat menu Share
-- [ ] Kuliahku muncul di menu Share Android untuk teks dan link
+- [ ] CariDut muncul di menu Share Android untuk teks dan link
 - [ ] Link diambil dari teks yang bercampur kalimat lain
 - [ ] Cek: tes unit pengambilan link; di HP, dari Share sampai tersimpan sekitar 5 detik, termasuk saat aplikasi tertutup
 

@@ -13,7 +13,7 @@ export function Navigasi({ aktif }: { aktif: Halaman }) {
       aria-label="Utama"
       className="fixed inset-x-0 bottom-0 border-t border-garis bg-permukaan pb-[env(safe-area-inset-bottom)] md:inset-y-0 md:right-auto md:w-56 md:border-t-0 md:border-r md:px-3 md:py-5"
     >
-      <p className="hidden px-3 pb-5 text-lg font-semibold md:block">Kuliahku</p>
+      <p className="hidden px-3 pb-5 text-lg font-semibold md:block">CariDut</p>
       <ul className="grid grid-cols-4 md:grid-cols-1 md:gap-1">
         {HALAMAN.map((halaman) => {
           const dipilih = halaman.id === aktif.id;

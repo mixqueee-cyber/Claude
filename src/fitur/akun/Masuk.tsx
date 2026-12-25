@@ -25,7 +25,7 @@ export function Masuk() {
 
   return (
     <main className="mx-auto max-w-sm px-4 pt-[calc(4rem+env(safe-area-inset-top))] pb-12">
-      <h1 className="text-2xl font-semibold">Masuk ke Kuliahku</h1>
+      <h1 className="text-2xl font-semibold">Masuk ke CariDut</h1>
       <form onSubmit={kirim} className="mt-6 space-y-4">
         <label className="block">
           Email

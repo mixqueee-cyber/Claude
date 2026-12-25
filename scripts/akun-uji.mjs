@@ -17,6 +17,6 @@ export async function buatAkunUji(email, password) {
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
-  await buatAkunUji('uji@kuliahku.test', 'rahasia123');
-  console.log('Akun uji: uji@kuliahku.test / rahasia123');
+  await buatAkunUji('uji@caridut.test', 'rahasia123');
+  console.log('Akun uji: uji@caridut.test / rahasia123');
 }

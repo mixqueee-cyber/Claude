@@ -9,7 +9,7 @@ type Akun = { email: string; password: string };
 // Setiap tes memakai akun baru, jadi datanya tidak bercampur.
 export const test = dasar.extend<{ akun: Akun }>({
   akun: async ({}, use) => {
-    const akun = { email: `${randomUUID()}@kuliahku.test`, password: 'rahasia123' };
+    const akun = { email: `${randomUUID()}@caridut.test`, password: 'rahasia123' };
     await buatAkunUji(akun.email, akun.password);
     await use(akun);
   },

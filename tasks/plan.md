@@ -1,4 +1,4 @@
-# Rencana Pengerjaan: Kuliahku V1
+# Rencana Pengerjaan: CariDut V1
 
 Sumber: [SPEC.md](../SPEC.md). Rincian tiap tugas ada di [todo.md](todo.md).
 

@@ -2,7 +2,7 @@ import { expect, isiFormMasuk, masuk, test } from './uji';
 
 test('tanpa login hanya form masuk yang terlihat', async ({ page }) => {
   await page.goto('/#/kotak-masuk');
-  await expect(page.getByRole('heading', { name: 'Masuk ke Kuliahku' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Masuk ke CariDut' })).toBeVisible();
   await expect(page.getByRole('navigation', { name: 'Utama' })).toHaveCount(0);
 });
 
@@ -30,7 +30,7 @@ test('tetap masuk setelah aplikasi ditutup, dan bisa keluar', async ({ page, con
   await expect(dibukaLagi.getByRole('heading', { level: 1, name: 'Hari Ini' })).toBeVisible();
 
   await dibukaLagi.getByRole('button', { name: 'Keluar' }).click();
-  await expect(dibukaLagi.getByRole('heading', { name: 'Masuk ke Kuliahku' })).toBeVisible();
+  await expect(dibukaLagi.getByRole('heading', { name: 'Masuk ke CariDut' })).toBeVisible();
   await dibukaLagi.reload();
-  await expect(dibukaLagi.getByRole('heading', { name: 'Masuk ke Kuliahku' })).toBeVisible();
+  await expect(dibukaLagi.getByRole('heading', { name: 'Masuk ke CariDut' })).toBeVisible();
 });

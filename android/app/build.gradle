@@ -1,0 +1,50 @@
+apply plugin: 'com.android.application'
+
+// Nomor versi hanya diatur di package.json. Versi 1.2.3 menjadi versionCode 10203.
+def versi = new groovy.json.JsonSlurper().parse(file('../../package.json')).version
+def kodeVersi = versi.tokenize('.')*.toInteger().inject(0) { total, bagian -> total * 100 + bagian }
+
+// Diisi oleh scripts/buat-apk.mjs. Tanpa kunci, APK tidak bertanda tangan dan tidak bisa dipasang.
+def kunci = System.getenv('CARIDUT_KEYSTORE')
+def sandiKunci = System.getenv('CARIDUT_KEYSTORE_PASSWORD')
+
+android {
+    namespace = 'id.caridut.app'
+    compileSdk = rootProject.ext.compileSdkVersion
+    defaultConfig {
+        applicationId = 'id.caridut.app'
+        minSdk = rootProject.ext.minSdkVersion
+        targetSdk = rootProject.ext.targetSdkVersion
+        versionCode = kodeVersi
+        versionName = versi
+    }
+    androidResources {
+        // Bawaan Capacitor: file web yang diawali garis bawah tetap ikut dibungkus.
+        ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
+    }
+    if (kunci) {
+        signingConfigs {
+            rilis {
+                storeFile = file(kunci)
+                storePassword = sandiKunci
+                keyAlias = 'caridut'
+                keyPassword = sandiKunci
+            }
+        }
+    }
+    buildTypes {
+        release {
+            // Penyusutan kode dimatikan: hemat ukurannya kecil, risikonya aplikasi gagal terbuka.
+            minifyEnabled = false
+            if (kunci) signingConfig = signingConfigs.rilis
+        }
+    }
+}
+
+dependencies {
+    implementation "androidx.appcompat:appcompat:${rootProject.ext.androidxAppCompatVersion}"
+    implementation "androidx.core:core-splashscreen:${rootProject.ext.coreSplashScreenVersion}"
+    implementation project(':capacitor-android')
+}
+
+apply from: 'capacitor.build.gradle'

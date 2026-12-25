@@ -1,6 +1,5 @@
-# Spec: Kuliahku — V1
+# Spec: CariDut — V1
 
-> Nama "Kuliahku" hanya nama kerja, boleh diganti.
 > Status: **disetujui**. Rencana pengerjaan: [tasks/plan.md](tasks/plan.md).
 
 ## Tujuan
@@ -38,8 +37,8 @@ Pencarian mencakup judul tugas, nama matkul, label dan alamat link, serta isi ca
 
 **Simpan link dari HP** (dua jalur, karena jalur 1 belum dipastikan untuk pesan teks WhatsApp):
 
-1. Menu Share di aplikasi lain → pilih Kuliahku → Simpan.
-2. Salin link → buka Kuliahku → muncul tawaran "Simpan link ini?" → Simpan.
+1. Menu Share di aplikasi lain → pilih CariDut → Simpan.
+2. Salin link → buka CariDut → muncul tawaran "Simpan link ini?" → Simpan.
 
 Keduanya masuk ke Kotak Masuk tanpa wajib mengisi apa pun. Memilih matkul atau tugas bersifat opsional.
 

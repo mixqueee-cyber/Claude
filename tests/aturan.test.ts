@@ -13,7 +13,7 @@ let lingkungan: RulesTestEnvironment;
 
 beforeAll(async () => {
   lingkungan = await initializeTestEnvironment({
-    projectId: 'demo-kuliahku',
+    projectId: 'demo-caridut',
     firestore: { host: '127.0.0.1', port: 8080, rules: readFileSync('firestore.rules', 'utf8') },
   });
 });
