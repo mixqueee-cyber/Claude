@@ -30,6 +30,49 @@ Pasang APK baru langsung di atas yang lama. **Jangan hapus aplikasinya dulu**, k
 - [ ] Matikan mode pesawat. Tulisan "Menunggu internet" hilang.
 - [ ] Tombol kembali HP berpindah ke halaman sebelumnya, bukan langsung menutup aplikasi.
 
+## Supaya pengingat sampai
+
+Pengingat dipasang di HP ini sendiri sebagai alarm, tanpa internet. Penghemat baterai Xiaomi bisa menahannya, jadi atur lima hal ini sekali saja. Nama menu di HyperOS dan MIUI bisa sedikit berbeda dari yang ditulis di sini.
+
+1. **Izin notifikasi.** Di CariDut, buka Pengaturan, lalu ketuk **Izinkan notifikasi**.
+2. **Mulai otomatis (Autostart).** Tekan lama ikon CariDut → Info aplikasi → nyalakan **Mulai otomatis**. Tanpa ini, HP bisa menahan CariDut memasang ulang pengingatnya setelah dinyalakan ulang.
+3. **Baterai tanpa batasan.** Info aplikasi → Penghemat baterai → pilih yang tidak membatasi (**No restrictions**).
+4. **Kunci di daftar aplikasi terakhir.** Buka daftar aplikasi terakhir, tekan lama CariDut, lalu ketuk gambar gembok. Aplikasi yang dikunci tidak ikut ditutup saat daftarnya dibersihkan.
+5. **Cara muncul.** Info aplikasi → Notifikasi → pastikan suara, notifikasi mengambang, dan layar kunci menyala.
+
+Periksa lagi setelah HP mendapat pembaruan sistem, karena pengaturan ini bisa kembali ke semula.
+
+### Yang sudah pasti
+
+- **Hentikan paksa** (Info aplikasi → Paksa berhenti) menghapus semua pengingat. Tidak ada yang muncul sampai CariDut dibuka lagi. Begitu dibuka, semuanya dipasang ulang.
+- **HP dimatikan lalu dinyalakan** tidak menghapus pengingat yang belum waktunya: aplikasi memasangnya ulang setelah layar dibuka pertama kali, asalkan Mulai otomatis menyala. Pengingat yang waktunya lewat saat HP mati **tidak menyusul**.
+- **Tugas yang ditambah dari laptop** baru diingatkan setelah CariDut di HP dibuka.
+- Hanya 100 pengingat terdekat yang dipasang. Sisanya menyusul setiap kali aplikasi dibuka.
+
+### Yang harus diuji di HP ini
+
+Di Android biasa, menggeser aplikasi keluar dari daftar aplikasi terakhir tidak menghapus pengingat. Di Xiaomi belum tentu: beberapa versi memperlakukannya seperti hentikan paksa. Cara mengetahuinya hanya dengan mencoba.
+
+- [ ] Ketuk **Kirim pengingat uji** di Pengaturan, lalu kunci layar. Catat jam muncul ketiganya. Jam seharusnya tertulis di notifikasinya.
+- [ ] Ulangi, tetapi geser CariDut keluar dari daftar aplikasi terakhir setelah mengetuknya.
+- [ ] Ulangi, tetapi nyalakan ulang HP setelah mengetuknya, tanpa membuka CariDut.
+- [ ] Ketuk satu notifikasi saat aplikasinya tertutup. CariDut terbuka di halaman yang sesuai.
+
+| Uji | 5 menit | 1 jam | 8 jam |
+|---|---|---|---|
+| Layar dikunci | | | |
+| Digeser keluar | | | |
+| Dinyalakan ulang | | | |
+
+Kalau yang digeser keluar tidak muncul, tutup CariDut dengan tombol beranda saja, jangan digeser.
+
+Sumber: [aplikasi yang dihentikan paksa](https://developer.android.com/about/versions/15/behavior-changes-all#enhanced-stop-states) dan [pengaturan Xiaomi](https://dontkillmyapp.com/xiaomi).
+
+## Menyimpan link dari aplikasi lain
+
+- **Bagikan:** di aplikasi lain, ketuk Bagikan → **CariDut**.
+- **Salin:** salin link atau pesannya, lalu buka CariDut. Android bisa menampilkan pesan bahwa CariDut membaca papan klip. Yang diambil hanya link; isi lainnya diabaikan dan tidak disimpan.
+
 ## Membuat APK
 
 Butuh Node.js 24, JDK 21, dan Android SDK 37.
