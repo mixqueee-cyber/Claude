@@ -1,0 +1,46 @@
+import { expect, test } from '@playwright/test';
+
+const HALAMAN = ['Hari Ini', 'Tugas', 'Mata Kuliah', 'Kotak Masuk'];
+
+test('keempat halaman bisa dibuka dari menu', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByRole('heading', { level: 1, name: 'Hari Ini' })).toBeVisible();
+
+  const menu = page.getByRole('navigation', { name: 'Utama' });
+  for (const nama of HALAMAN) {
+    await menu.getByRole('link', { name: nama }).click();
+    await expect(page.getByRole('heading', { level: 1, name: nama })).toBeVisible();
+    await expect(menu.getByRole('link', { name: nama })).toHaveAttribute('aria-current', 'page');
+  }
+});
+
+test('tombol kembali dan muat ulang tetap di halaman yang benar', async ({ page }) => {
+  await page.goto('/');
+  const menu = page.getByRole('navigation', { name: 'Utama' });
+  await menu.getByRole('link', { name: 'Tugas' }).click();
+  await menu.getByRole('link', { name: 'Kotak Masuk' }).click();
+  await page.goBack();
+  await expect(page.getByRole('heading', { level: 1, name: 'Tugas' })).toBeVisible();
+  await page.reload();
+  await expect(page.getByRole('heading', { level: 1, name: 'Tugas' })).toBeVisible();
+});
+
+test('menu di bawah untuk HP dan di samping untuk laptop, tanpa geser mendatar', async ({ page }, info) => {
+  await page.goto('/');
+  const layar = page.viewportSize()!;
+  const kotak = (await page.getByRole('navigation', { name: 'Utama' }).boundingBox())!;
+
+  if (info.project.name === 'hp') {
+    expect(kotak.width).toBe(layar.width);
+    expect(Math.round(kotak.y + kotak.height)).toBe(layar.height);
+  } else {
+    expect(kotak.x).toBe(0);
+    expect(kotak.width).toBeLessThan(layar.width / 3);
+  }
+
+  for (const tautan of await page.getByRole('navigation', { name: 'Utama' }).getByRole('link').all()) {
+    expect((await tautan.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+  }
+  const lebarIsi = await page.evaluate(() => document.documentElement.scrollWidth);
+  expect(lebarIsi).toBeLessThanOrEqual(layar.width);
+});

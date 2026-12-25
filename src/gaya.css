@@ -1,0 +1,25 @@
+@import 'tailwindcss';
+
+/* Warna sementara. Arah desain dipilih di Tugas 7. */
+@theme {
+  --font-sans: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --color-latar: #f6f6f4;
+  --color-permukaan: #ffffff;
+  --color-garis: #dcdcd7;
+  --color-teks: #1c1e21;
+  --color-redup: #595e66;
+  --color-aksen: #1d5c4a;
+  --color-bahaya: #a3271d;
+}
+
+@layer base {
+  body {
+    background: var(--color-latar);
+    color: var(--color-teks);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-aksen);
+    outline-offset: 2px;
+  }
+}
