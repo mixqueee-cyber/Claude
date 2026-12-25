@@ -1,7 +1,7 @@
 import type { Page } from '@playwright/test';
 import { pasangHpTiruan } from './hpTiruan';
 import { bacaDokumen, isiAkun, SEKARANG, SEMESTER } from './isi';
-import { expect, masuk, test, type Akun } from './uji';
+import { CLOUD, expect, isiFormMasuk, masuk, test, type Akun } from './uji';
 
 // Keadaan yang jarang terjadi tetapi bisa menghilangkan data atau membuat aplikasi tidak bisa dipakai.
 
@@ -126,4 +126,18 @@ test('nama panjang tidak pernah melebarkan halaman, dan menu selalu terlihat', a
     const menu = (await page.getByRole('navigation', { name: 'Utama' }).boundingBox())!;
     expect(Math.round(menu.y + menu.height), jalur).toBe(740);
   }
+});
+
+test('kalau data ditolak aturan akses, sebabnya disebut dan masih bisa keluar', async ({ page, akun }) => {
+  // Aplikasi dibuat meminta data milik orang lain, jadi aturan akses yang sebenarnya menolaknya.
+  await page.route(CLOUD, (rute) => {
+    const isi = rute.request().postData();
+    return isi?.includes(akun.uid) ? rute.continue({ postData: isi.replaceAll(akun.uid, 'orang-lain') }) : rute.continue();
+  });
+  await page.goto('/');
+  await isiFormMasuk(page, akun);
+  await expect(page.getByRole('heading', { name: 'Datamu belum bisa dibuka' })).toBeVisible();
+  await expect(page.getByRole('alert')).toContainText('aturan aksesnya belum dipasang');
+  await page.getByRole('button', { name: 'Keluar' }).click();
+  await expect(page.getByLabel('Email')).toBeVisible();
 });

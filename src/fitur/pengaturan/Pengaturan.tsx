@@ -1,22 +1,16 @@
-import { signOut } from 'firebase/auth';
 import { useEffect, useState } from 'react';
 import { version } from '../../../package.json';
 import { auth } from '../../data/firebase';
 import { useData } from '../../data/PenyediaData';
 import { kembali } from '../../halaman';
-import { bisaNotifikasi, kirimUji, mintaIzin, statusIzin, terapkanRencana, type StatusIzin } from '../../perangkat/notifikasi';
+import { bisaNotifikasi, kirimUji, mintaIzin, statusIzin, type StatusIzin } from '../../perangkat/notifikasi';
 import { Dialog } from '../../ui/Dialog';
 import { Bagian, Halaman } from '../../ui/Halaman';
 import { useKabar } from '../../ui/Kabar';
 import { Tombol } from '../../ui/Tombol';
+import { keluar } from '../akun/keluar';
 import { usePengaturanPengingat } from '../pengingat/pengaturan';
 import { PengaturanPengingat } from './PengaturanPengingat';
-
-/** Pengingat di HP ini ikut dibatalkan, karena tugasnya milik akun yang keluar. */
-async function keluar() {
-  await terapkanRencana([]).catch(() => {});
-  await signOut(auth);
-}
 
 export function Pengaturan() {
   const { matkul, tugas, kotakMasuk } = useData();

@@ -4,7 +4,10 @@ Butuh Android 8.0 ke atas. Contoh di bawah memakai Xiaomi (HyperOS atau MIUI); n
 
 ## Sebelum memasang
 
-Tutup pendaftaran akun di Firebase: **Authentication → Settings → User actions**, matikan izin membuat akun. Orang lain memang tidak bisa membaca datamu, tetapi tanpa ini mereka bisa membuat akun sendiri dan ikut menghabiskan jatah gratismu.
+Dua hal di [Firebase](https://console.firebase.google.com), cukup sekali:
+
+1. **Pasang aturan akses.** Buka **Firestore Database → Rules**, ganti seluruh isinya dengan isi `firestore.rules` dari repo ini, lalu klik **Publish**. Tanpa ini kamu bisa masuk, tetapi muncul "Datamu belum bisa dibuka".
+2. **Tutup pendaftaran akun.** Buka **Authentication → Settings → User actions**, matikan izin membuat akun. Orang lain memang tidak bisa membaca datamu, tetapi tanpa ini mereka bisa membuat akun sendiri dan ikut menghabiskan jatah gratismu.
 
 ## Memasang
 

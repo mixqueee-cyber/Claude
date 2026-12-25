@@ -1,5 +1,6 @@
 import type { ComponentType } from 'react';
 import { PenyediaData, useData } from './data/PenyediaData';
+import { DataGagal } from './fitur/akun/DataGagal';
 import { Masuk } from './fitur/akun/Masuk';
 import { useAkun } from './fitur/akun/useAkun';
 import { Cari } from './fitur/cari/Cari';
@@ -29,7 +30,7 @@ export function App() {
   if (akun === null) return <Masuk />;
   return (
     <PenyediaKabar>
-      <PenyediaData key={akun.uid} uid={akun.uid}>
+      <PenyediaData key={akun.uid} uid={akun.uid} Gagal={DataGagal}>
         <Utama />
       </PenyediaData>
     </PenyediaKabar>

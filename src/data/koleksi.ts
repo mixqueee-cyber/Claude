@@ -1,4 +1,4 @@
-import { collection, doc, onSnapshot } from 'firebase/firestore';
+import { collection, doc, onSnapshot, type FirestoreError } from 'firebase/firestore';
 import { db } from './firebase';
 
 export type NamaKoleksi = 'matkul' | 'tugas' | 'kotakMasuk';
@@ -15,7 +15,7 @@ export function pantau<T extends object>(
   nama: NamaKoleksi,
   baca: (id: string, isi: Record<string, unknown>) => T | null,
   terima: (daftar: (T & { belumTerkirim: boolean })[]) => void,
-  gagal: () => void,
+  gagal: (galat: FirestoreError) => void,
 ) {
   return onSnapshot(
     koleksi(uid, nama),

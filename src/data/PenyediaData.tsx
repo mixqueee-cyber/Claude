@@ -1,4 +1,5 @@
-import { createContext, use, useEffect, useState, type ReactNode } from 'react';
+import type { FirestoreError } from 'firebase/firestore';
+import { createContext, use, useEffect, useState, type ComponentType, type ReactNode } from 'react';
 import { bacaLinkMasuk, bacaMatkul, bacaTugas } from './baca';
 import { pantau } from './koleksi';
 import type { LinkMasuk, Matkul, Tugas } from './tipe';
@@ -21,35 +22,35 @@ export function useData(): Data {
   return data;
 }
 
-export function PenyediaData({ uid, children }: { uid: string; children: ReactNode }) {
+type Isi = {
+  uid: string;
+  /** Yang tampil kalau datanya tidak bisa dibuka. `ditolak` berarti ditolak aturan akses, bukan gangguan sementara. */
+  Gagal: ComponentType<{ ditolak: boolean }>;
+  children: ReactNode;
+};
+
+export function PenyediaData({ uid, Gagal, children }: Isi) {
   const [matkul, setMatkul] = useState<Matkul[]>();
   const [tugas, setTugas] = useState<Tugas[]>();
   const [kotakMasuk, setKotakMasuk] = useState<LinkMasuk[]>();
-  const [gagal, setGagal] = useState(false);
+  const [galat, setGalat] = useState<FirestoreError>();
 
   useEffect(() => {
-    const catatGagal = () => setGagal(true);
     const berhenti = [
-      pantau(uid, 'matkul', bacaMatkul, (isi) => setMatkul(isi.toSorted((a, b) => a.nama.localeCompare(b.nama, 'id'))), catatGagal),
-      pantau(uid, 'tugas', bacaTugas, setTugas, catatGagal),
+      pantau(uid, 'matkul', bacaMatkul, (isi) => setMatkul(isi.toSorted((a, b) => a.nama.localeCompare(b.nama, 'id'))), setGalat),
+      pantau(uid, 'tugas', bacaTugas, setTugas, setGalat),
       pantau(
         uid,
         'kotakMasuk',
         bacaLinkMasuk,
         (isi) => setKotakMasuk(isi.toSorted((a, b) => b.disimpanPada.getTime() - a.disimpanPada.getTime())),
-        catatGagal,
+        setGalat,
       ),
     ];
     return () => berhenti.forEach((satu) => satu());
   }, [uid]);
 
-  if (gagal) {
-    return (
-      <p role="alert" className="p-6">
-        Datamu gagal dimuat. Tutup aplikasi, lalu buka lagi. Kalau tetap gagal, keluar dan masuk lagi saat ada internet.
-      </p>
-    );
-  }
+  if (galat) return <Gagal ditolak={galat.code === 'permission-denied'} />;
   if (!matkul || !tugas || !kotakMasuk) {
     return <p className="p-6 opacity-100 transition-opacity delay-300 starting:opacity-0">Memuat datamu…</p>;
   }
