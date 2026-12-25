@@ -1,4 +1,4 @@
-import { arrayUnion, deleteDoc, setDoc, writeBatch } from 'firebase/firestore';
+import { arrayRemove, arrayUnion, deleteDoc, setDoc, writeBatch } from 'firebase/firestore';
 import { db } from './firebase';
 import { dokumen, idBaru } from './koleksi';
 import type { IsiTugas, LinkMasuk, Tautan } from './tipe';
@@ -27,6 +27,19 @@ export function pindahkanKe(
   const kumpulan = writeBatch(db);
   kumpulan.update(dokumen(uid, tujuan.koleksi, tujuan.id), { link: arrayUnion(tautan) });
   kumpulan.delete(dokumen(uid, 'kotakMasuk', link.id));
+  return kumpulan.commit();
+}
+
+/** Mengurungkan `pindahkanKe`. */
+export function batalkanPindah(
+  uid: string,
+  { id, url, teks, disimpanPada }: LinkMasuk,
+  tujuan: { koleksi: 'tugas' | 'matkul'; id: string },
+  tautan: Tautan,
+): Promise<void> {
+  const kumpulan = writeBatch(db);
+  kumpulan.update(dokumen(uid, tujuan.koleksi, tujuan.id), { link: arrayRemove(tautan) });
+  kumpulan.set(dokumen(uid, 'kotakMasuk', id), { url, teks, disimpanPada });
   return kumpulan.commit();
 }
 
