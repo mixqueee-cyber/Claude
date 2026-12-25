@@ -1,0 +1,71 @@
+import { useData } from '../../data/PenyediaData';
+import type { Matkul } from '../../data/tipe';
+import { kelasBerikutnya, useSekarang } from '../../data/waktu';
+import { Bagian, gayaWarna, Halaman, Kosong } from '../../ui/Halaman';
+import { kelompokkanSemester, urutkanMatkul } from './urutan';
+
+export function DaftarMatkul() {
+  const { matkul } = useData();
+  const sekarang = useSekarang();
+  const kelompok = kelompokkanSemester(urutkanMatkul(matkul, sekarang));
+  const satuSemester = kelompok.length === 1 ? kelompok[0] : undefined;
+
+  return (
+    <Halaman
+      judul="Mata Kuliah"
+      warna="pandan"
+      keterangan={satuSemester?.semester}
+      utama={{ teks: 'Matkul', href: '#/matkul/baru' }}
+    >
+      {matkul.length === 0 && (
+        <Kosong>
+          Belum ada matkul. Tambahkan dengan tombol Matkul: namanya saja sudah cukup, jadwal dan link bisa menyusul.
+        </Kosong>
+      )}
+      {satuSemester ? (
+        <TumpukanMap matkul={satuSemester.isi} sekarang={sekarang} />
+      ) : (
+        kelompok.map(({ semester, isi }) => (
+          <Bagian key={semester} judul={semester || 'Tanpa semester'}>
+            <TumpukanMap matkul={isi} sekarang={sekarang} />
+          </Bagian>
+        ))
+      )}
+    </Halaman>
+  );
+}
+
+// Seperti pembatas map sungguhan: kupingnya bergantian di kiri, tengah, dan kanan.
+const LETAK_KUPING = ['-left-0.5', 'left-1/2 -translate-x-1/2', '-right-0.5'] as const;
+const SUDUT_MAP = ['rounded-tl-none', '', 'rounded-tr-none'] as const;
+
+/** Setiap map menutupi bagian bawah map sebelumnya. Garis putih memisahkan map yang warnanya sama. */
+function TumpukanMap({ matkul, sekarang }: { matkul: Matkul[]; sekarang: Date }) {
+  const { tugas } = useData();
+  return (
+    <ul className="-mx-0.5 pt-7">
+      {matkul.map((satu, nomor) => {
+        const jumlah = tugas.filter(({ matkulId, status }) => matkulId === satu.id && status !== 'dikumpulkan').length;
+        return (
+          <li key={satu.id} className="-mt-2.5 first:mt-0 last:*:pb-6">
+            <a
+              href={`#/matkul/${satu.id}`}
+              style={gayaWarna(satu.warna)}
+              className={`group relative flex items-baseline justify-between gap-4 rounded-besar border-2 border-kertas bg-(--w) px-4 pt-3 pb-13 focus-visible:outline-offset-[-7px] ${SUDUT_MAP[nomor % 3]}`}
+            >
+              <span
+                className={`absolute bottom-full rounded-t-besar border-2 border-b-0 border-kertas bg-(--w) px-3 pt-1.5 pb-1 text-kecil font-semibold tabular-nums ${LETAK_KUPING[nomor % 3]}`}
+              >
+                {kelasBerikutnya(satu, sekarang) ?? 'Tanpa jadwal'}
+              </span>
+              <span className="min-w-0 text-besar font-extrabold font-stretch-[112%] group-hover:underline">
+                {satu.nama}
+              </span>
+              {jumlah > 0 && <span className="shrink-0 text-kecil font-semibold">{jumlah} tugas</span>}
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
