@@ -1,25 +1,142 @@
 @import 'tailwindcss';
 
-/* Warna sementara. Arah desain dipilih di Tugas 7. */
-@theme {
-  --font-sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --color-latar: #f6f6f4;
-  --color-permukaan: #ffffff;
-  --color-garis: #dcdcd7;
-  --color-teks: #1c1e21;
-  --color-redup: #595e66;
-  --color-aksen: #1d5c4a;
-  --color-bahaya: #a3271d;
+@font-face {
+  font-family: 'Anek Latin';
+  src: url('./ui/huruf/anek-latin.woff2') format('woff2');
+  font-weight: 100 800;
+  font-stretch: 75% 125%;
+  font-display: block;
+}
+
+/*
+ * Hanya nilai di sini yang boleh dipakai. Warna, bayangan, dan sudut bawaan Tailwind sengaja dibuang
+ * supaya tampilannya tetap satu keluarga. Alasannya ada di docs/desain.md.
+ */
+@theme static {
+  --font-sans: 'Anek Latin', system-ui, sans-serif;
+
+  --color-*: initial;
+  --color-tinta: oklch(0.29 0.075 276);
+  --color-redup: oklch(0.47 0.045 276);
+  --color-garis: oklch(0.29 0.075 276 / 0.15);
+  --color-kertas: #ffffff;
+  --color-abu: oklch(0.945 0.008 276);
+  --color-bahaya: oklch(0.5 0.165 24);
+
+  --color-jambu: oklch(0.893 0.064 4);
+  --color-pepaya: oklch(0.903 0.066 60);
+  --color-nangka: oklch(0.945 0.088 98);
+  --color-melon: oklch(0.935 0.078 124);
+  --color-pandan: oklch(0.913 0.068 163);
+  --color-langit: oklch(0.912 0.05 228);
+  --color-telang: oklch(0.885 0.053 272);
+  --color-ubi: oklch(0.893 0.06 318);
+
+  --shadow-*: initial;
+
+  --radius-*: initial;
+  --radius-kecil: 4px;
+  --radius-sedang: 8px;
+  --radius-besar: 10px;
+
+  --text-*: initial;
+  --text-judul: 2.125rem;
+  --text-judul--line-height: 1;
+  --text-judul-panjang: 1.625rem;
+  --text-judul-panjang--line-height: 1.08;
+  --text-besar: 1.25rem;
+  --text-besar--line-height: 1.15;
+  --text-bagian: 1.0625rem;
+  --text-bagian--line-height: 1.25;
+  --text-isi: 1rem;
+  --text-isi--line-height: 1.4;
+  --text-kecil: 0.875rem;
+  --text-kecil--line-height: 1.3;
 }
 
 @layer base {
+  :root {
+    /* Warna halaman yang sedang dibuka. Diatur oleh src/ui/Halaman.tsx. */
+    --pita: var(--color-abu);
+    color-scheme: light;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    background: var(--pita);
+  }
+
   body {
-    background: var(--color-latar);
-    color: var(--color-teks);
+    color: var(--color-tinta);
+    font-size: var(--text-isi);
+    line-height: var(--text-isi--line-height);
+    overflow-wrap: break-word;
+  }
+
+  h1:focus {
+    outline: none;
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-aksen);
+    outline: 2.5px solid var(--color-tinta);
     outline-offset: 2px;
+  }
+
+  button {
+    cursor: pointer;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+@layer components {
+  .catatan {
+    & > * + * {
+      margin-top: 0.75rem;
+    }
+    & p,
+    & li {
+      white-space: pre-line;
+    }
+    & h3,
+    & h4 {
+      font-weight: 700;
+      font-stretch: 108%;
+    }
+    & ul {
+      list-style: disc;
+      padding-left: 1.25rem;
+    }
+    & ol {
+      list-style: decimal;
+      padding-left: 1.5rem;
+    }
+    & a {
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    & code {
+      background: var(--color-abu);
+      border-radius: var(--radius-kecil);
+      padding: 0 0.25rem;
+    }
+    & pre {
+      overflow-x: auto;
+      background: var(--color-abu);
+      border-radius: var(--radius-sedang);
+      padding: 0.75rem;
+    }
+    & blockquote {
+      padding-left: 1rem;
+      color: var(--color-redup);
+    }
   }
 }

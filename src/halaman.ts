@@ -1,18 +1,31 @@
 import { useSyncExternalStore } from 'react';
+import type { Warna } from './data/tipe';
 
+/** Halaman yang ada di menu. Setiap halaman punya warnanya sendiri. */
 export const HALAMAN = [
-  { id: 'hari-ini', judul: 'Hari Ini' },
-  { id: 'tugas', judul: 'Tugas' },
-  { id: 'matkul', judul: 'Mata Kuliah' },
-  { id: 'kotak-masuk', judul: 'Kotak Masuk' },
-] as const;
+  { id: 'hari-ini', judul: 'Hari Ini', warna: 'nangka' },
+  { id: 'tugas', judul: 'Tugas', warna: 'jambu' },
+  { id: 'matkul', judul: 'Mata Kuliah', warna: 'pandan' },
+  { id: 'kotak-masuk', judul: 'Kotak Masuk', warna: 'langit' },
+] as const satisfies readonly { id: string; judul: string; warna: Warna }[];
 
-export type Halaman = (typeof HALAMAN)[number];
+export type IdHalaman = (typeof HALAMAN)[number]['id'] | 'cari' | 'pengaturan';
 
-// Alamat memakai hash karena APK dan Electron membuka file langsung, tanpa server.
-export function halamanDariHash(hash: string): Halaman {
-  const id = hash.replace(/^#\/?/, '');
-  return HALAMAN.find((halaman) => halaman.id === id) ?? HALAMAN[0];
+/**
+ * `#/tugas/abc/ubah?dari=cari` menjadi `{ halaman: 'tugas', bagian: ['abc', 'ubah'], param }`.
+ * Alamat memakai hash karena APK dan Electron membuka file langsung, tanpa server.
+ */
+export type Rute = { halaman: IdHalaman; bagian: string[]; param: URLSearchParams };
+
+const LAINNYA: readonly string[] = ['cari', 'pengaturan'];
+
+export function uraiHash(hash: string): Rute {
+  const [jalur = '', cari = ''] = hash.replace(/^#\/?/, '').split('?', 2);
+  const [awal = '', ...bagian] = jalur.split('/').filter(Boolean).map(decodeURIComponent);
+  const dikenal = LAINNYA.includes(awal) || HALAMAN.some((halaman) => halaman.id === awal);
+  return dikenal
+    ? { halaman: awal as IdHalaman, bagian, param: new URLSearchParams(cari) }
+    : { halaman: 'hari-ini', bagian: [], param: new URLSearchParams() };
 }
 
 function pantauHash(berubah: () => void) {
@@ -20,6 +33,21 @@ function pantauHash(berubah: () => void) {
   return () => window.removeEventListener('hashchange', berubah);
 }
 
-export function useHalaman(): Halaman {
-  return halamanDariHash(useSyncExternalStore(pantauHash, () => window.location.hash));
+export function useHash(): string {
+  return useSyncExternalStore(pantauHash, () => window.location.hash);
+}
+
+export function buka(hash: string) {
+  window.location.hash = hash;
+}
+
+/** Mengganti alamat sekarang tanpa menambah riwayat, misalnya setelah form disimpan. */
+export function gantiKe(hash: string) {
+  window.location.replace(hash);
+}
+
+/** Kembali ke layar sebelumnya. Kalau aplikasi dibuka langsung di layar ini, pindah ke `cadangan`. */
+export function kembali(cadangan: string) {
+  if (window.history.length > 1) window.history.back();
+  else gantiKe(cadangan);
 }

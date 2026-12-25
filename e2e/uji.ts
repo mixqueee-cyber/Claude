@@ -4,18 +4,18 @@ import { buatAkunUji } from '../scripts/akun-uji.mjs';
 
 export { expect } from '@playwright/test';
 
-type Akun = { email: string; password: string };
+export type Akun = { uid: string; email: string; password: string };
 
 // Setiap tes memakai akun baru, jadi datanya tidak bercampur.
 export const test = dasar.extend<{ akun: Akun }>({
   akun: async ({}, use) => {
-    const akun = { email: `${randomUUID()}@caridut.test`, password: 'rahasia123' };
-    await buatAkunUji(akun.email, akun.password);
-    await use(akun);
+    const email = `${randomUUID()}@caridut.test`;
+    const password = 'rahasia123';
+    await use({ uid: await buatAkunUji(email, password), email, password });
   },
 });
 
-export async function isiFormMasuk(page: Page, { email, password }: Akun) {
+export async function isiFormMasuk(page: Page, { email, password }: Omit<Akun, 'uid'>) {
   await page.getByLabel('Email').fill(email);
   await page.getByLabel('Password').fill(password);
   await page.getByRole('button', { name: 'Masuk' }).click();

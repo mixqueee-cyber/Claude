@@ -1,46 +1,46 @@
-import { signOut } from 'firebase/auth';
-import { useEffect } from 'react';
-import { auth } from './data/firebase';
+import type { ComponentType } from 'react';
+import { PenyediaData } from './data/PenyediaData';
 import { Masuk } from './fitur/akun/Masuk';
 import { useAkun } from './fitur/akun/useAkun';
+import { Cari } from './fitur/cari/Cari';
+import { HariIni } from './fitur/hari-ini/HariIni';
 import { KotakMasuk } from './fitur/kotak-masuk/KotakMasuk';
-import { useHalaman } from './halaman';
+import { MataKuliah } from './fitur/matkul/MataKuliah';
+import { Pengaturan } from './fitur/pengaturan/Pengaturan';
+import { HalamanTugas } from './fitur/tugas/HalamanTugas';
+import { uraiHash, useHash, type IdHalaman, type Rute } from './halaman';
+import { PenyediaKabar } from './ui/Kabar';
 import { Navigasi } from './ui/Navigasi';
+
+const ISI: Record<IdHalaman, ComponentType<Rute>> = {
+  'hari-ini': HariIni,
+  tugas: HalamanTugas,
+  matkul: MataKuliah,
+  'kotak-masuk': KotakMasuk,
+  cari: Cari,
+  pengaturan: Pengaturan,
+};
 
 export function App() {
   const akun = useAkun();
-  if (akun === undefined) return <p className="p-6 text-redup">Memuat…</p>;
+  if (akun === undefined) return null;
   if (akun === null) return <Masuk />;
-  return <Utama uid={akun.uid} />;
+  return (
+    <PenyediaKabar>
+      <PenyediaData key={akun.uid} uid={akun.uid}>
+        <Utama />
+      </PenyediaData>
+    </PenyediaKabar>
+  );
 }
 
-function Utama({ uid }: { uid: string }) {
-  const halaman = useHalaman();
-
-  useEffect(() => {
-    document.title = `${halaman.judul} · CariDut`;
-  }, [halaman]);
-
+function Utama() {
+  const rute = uraiHash(useHash());
+  const Isi = ISI[rute.halaman];
   return (
     <>
-      <Navigasi aktif={halaman} />
-      <main className="mx-auto max-w-3xl px-4 pt-[calc(1.5rem+env(safe-area-inset-top))] pb-28 md:ml-56 md:px-8 md:pb-12">
-        <header className="flex items-center justify-between gap-4">
-          <h1 className="text-2xl font-semibold">{halaman.judul}</h1>
-          <button
-            type="button"
-            onClick={() => signOut(auth)}
-            className="min-h-11 rounded-md px-3 text-redup hover:text-teks"
-          >
-            Keluar
-          </button>
-        </header>
-        {halaman.id === 'kotak-masuk' ? (
-          <KotakMasuk uid={uid} />
-        ) : (
-          <p className="mt-4 text-redup">Bagian ini belum dibuat.</p>
-        )}
-      </main>
+      <Navigasi aktif={rute.halaman} />
+      <Isi {...rute} />
     </>
   );
 }

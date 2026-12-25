@@ -1,12 +1,13 @@
-import { useEffect, useState, type SubmitEvent } from 'react';
-import {
-  hapusLink,
-  kembalikanLink,
-  pantauKotakMasuk,
-  simpanLink,
-} from '../../data/kotakMasuk';
+import { useState, type SubmitEvent } from 'react';
+import { useData } from '../../data/PenyediaData';
+import { hapusLink, kembalikanLink, simpanLink } from '../../data/kotakMasuk';
 import { bacaLink } from '../../data/link';
+import { hostRapi } from '../../data/namaLink';
 import type { LinkMasuk } from '../../data/tipe';
+import { Halaman, Kosong } from '../../ui/Halaman';
+import { useKabar, useTulis } from '../../ui/Kabar';
+import { ISIAN, Kolom } from '../../ui/Kolom';
+import { Tombol, TombolIkon } from '../../ui/Tombol';
 
 const WAKTU = new Intl.DateTimeFormat('id-ID', {
   day: 'numeric',
@@ -15,81 +16,38 @@ const WAKTU = new Intl.DateTimeFormat('id-ID', {
   minute: '2-digit',
 });
 
-export function KotakMasuk({ uid }: { uid: string }) {
-  const [daftar, setDaftar] = useState<LinkMasuk[]>();
-  const [galat, setGalat] = useState('');
-  const [terhapus, setTerhapus] = useState<LinkMasuk>();
-
-  useEffect(
-    () => pantauKotakMasuk(uid, setDaftar, () => setGalat('Kotak Masuk gagal dimuat. Buka ulang aplikasi.')),
-    [uid],
-  );
-
-  const gagalSimpan = () => setGalat('Perubahan terakhir ditolak dan tidak tersimpan. Coba lagi.');
+export function KotakMasuk() {
+  const { uid, kotakMasuk } = useData();
+  const tulis = useTulis();
+  const kabari = useKabar();
 
   function hapus(link: LinkMasuk) {
-    setTerhapus(link);
-    hapusLink(uid, link.id).catch(gagalSimpan);
-  }
-
-  function urungkan() {
-    if (!terhapus) return;
-    kembalikanLink(uid, terhapus).catch(gagalSimpan);
-    setTerhapus(undefined);
+    tulis(hapusLink(uid, link.id));
+    kabari({
+      teks: 'Link dihapus.',
+      aksi: { label: 'Urungkan', lakukan: () => tulis(kembalikanLink(uid, link)) },
+    });
   }
 
   return (
-    <>
-      <FormLink
-        simpan={(url, teks) => {
-          setGalat('');
-          setTerhapus(undefined);
-          simpanLink(uid, url, teks).catch(gagalSimpan);
-        }}
-      />
-
-      {galat && (
-        <p role="alert" className="mt-4 text-bahaya">
-          {galat}
-        </p>
-      )}
-
-      <div role="status" className="mt-4 flex min-h-11 items-center gap-2 text-redup">
-        {terhapus && (
-          <>
-            Link dihapus.
-            <button
-              type="button"
-              autoFocus
-              onClick={urungkan}
-              className="min-h-11 rounded-md px-2 font-semibold text-aksen underline"
-            >
-              Urungkan
-            </button>
-          </>
-        )}
-      </div>
-
-      {daftar?.length === 0 && (
-        <p className="text-redup">
-          Kotak Masuk kosong. Tempel link tugas atau materi di atas, rapikan belakangan.
-        </p>
-      )}
-
-      {!!daftar?.length && (
-        <ul aria-label="Link tersimpan" className="divide-y divide-garis border-y border-garis">
-          {daftar.map((link) => (
+    <Halaman judul="Kotak Masuk" warna="langit">
+      <FormLink simpan={(url, teks) => tulis(simpanLink(uid, url, teks))} />
+      {kotakMasuk.length === 0 ? (
+        <Kosong>Kotak Masuk kosong. Tempel link tugas atau materi di atas, rapikan belakangan.</Kosong>
+      ) : (
+        <ul aria-label="Link tersimpan" className="mt-4 divide-y divide-garis">
+          {kotakMasuk.map((link) => (
             <BarisLink key={link.id} link={link} hapus={() => hapus(link)} />
           ))}
         </ul>
       )}
-    </>
+    </Halaman>
   );
 }
 
 function FormLink({ simpan }: { simpan: (url: string, teks: string) => void }) {
   const [isi, setIsi] = useState('');
-  const [galat, setGalat] = useState('');
+  const [galat, setGalat] = useState<string>();
 
   function kirim(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -100,68 +58,53 @@ function FormLink({ simpan }: { simpan: (url: string, teks: string) => void }) {
     }
     simpan(hasil.url, isi);
     setIsi('');
-    setGalat('');
+    setGalat(undefined);
   }
 
   return (
-    <form onSubmit={kirim} noValidate className="mt-6">
-      <label htmlFor="link-baru">Link</label>
-      <div className="mt-1 flex gap-2">
-        <input
-          id="link-baru"
-          type="text"
-          inputMode="url"
-          autoComplete="off"
-          autoCapitalize="none"
-          spellCheck={false}
-          value={isi}
-          onChange={(event) => setIsi(event.target.value)}
-          aria-invalid={!!galat}
-          aria-describedby={galat ? 'galat-link' : undefined}
-          className="min-h-11 min-w-0 flex-1 rounded-md border border-redup bg-permukaan px-3"
-        />
-        <button type="submit" className="min-h-11 rounded-md bg-aksen px-5 font-semibold text-white">
-          Simpan
-        </button>
-      </div>
-      {galat && (
-        <p id="galat-link" role="alert" className="mt-2 text-bahaya">
-          {galat}
-        </p>
-      )}
+    <form onSubmit={kirim} noValidate>
+      <Kolom label="Link" galat={galat}>
+        {(atribut) => (
+          <div className="flex gap-2">
+            <input
+              {...atribut}
+              type="text"
+              inputMode="url"
+              autoComplete="off"
+              autoCapitalize="none"
+              spellCheck={false}
+              value={isi}
+              onChange={(event) => setIsi(event.target.value)}
+              className={`${ISIAN} min-w-0 flex-1`}
+            />
+            <Tombol type="submit" ragam="utama">
+              Simpan
+            </Tombol>
+          </div>
+        )}
+      </Kolom>
     </form>
   );
 }
 
 function BarisLink({ link, hapus }: { link: LinkMasuk; hapus: () => void }) {
-  const { host, pathname, search } = new URL(link.url);
+  const { pathname, search } = new URL(link.url);
   const sisa = pathname === '/' ? search : pathname + search;
+  const host = hostRapi(link.url);
 
   return (
-    <li className="flex items-center gap-2 py-1">
+    <li className="flex items-center gap-2 py-2">
       <div className="min-w-0 flex-1">
-        <a
-          href={link.url}
-          target="_blank"
-          rel="noreferrer"
-          className="flex min-h-11 flex-col justify-center hover:underline"
-        >
-          <span className="font-semibold">{host}</span>
-          {sisa && <span className="truncate text-sm text-redup">{sisa}</span>}
+        <a href={link.url} target="_blank" rel="noreferrer" className="block py-1 hover:underline">
+          <span className="block font-semibold">{host}</span>
+          {sisa && <span className="block truncate text-kecil text-redup">{sisa}</span>}
         </a>
-        <p className="pb-2 text-sm text-redup">
+        <p className="text-kecil text-redup">
           <time dateTime={link.disimpanPada.toISOString()}>{WAKTU.format(link.disimpanPada)}</time>
           {link.belumTerkirim && ' · Menunggu internet'}
         </p>
       </div>
-      <button
-        type="button"
-        onClick={hapus}
-        aria-label={`Hapus ${host}`}
-        className="min-h-11 rounded-md px-3 text-redup hover:text-bahaya"
-      >
-        Hapus
-      </button>
+      <TombolIkon ikon="hapus" nama={`Hapus ${host}`} onClick={hapus} />
     </li>
   );
 }

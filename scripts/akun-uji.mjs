@@ -6,6 +6,7 @@ const ALAMAT = 'http://127.0.0.1:9099/identitytoolkit.googleapis.com/v1/accounts
 /**
  * @param {string} email
  * @param {string} password
+ * @returns {Promise<string>} uid akun yang dibuat
  */
 export async function buatAkunUji(email, password) {
   const jawaban = await fetch(ALAMAT, {
@@ -14,6 +15,7 @@ export async function buatAkunUji(email, password) {
     body: JSON.stringify({ email, password, returnSecureToken: true }),
   });
   if (!jawaban.ok) throw new Error(`Gagal membuat akun uji: ${await jawaban.text()}`);
+  return (await jawaban.json()).localId;
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {

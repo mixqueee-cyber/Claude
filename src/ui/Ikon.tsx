@@ -1,0 +1,30 @@
+const BENTUK = {
+  'hari-ini': 'M4 6h16v14H4zM4 10.5h16M8.5 3.5v4M15.5 3.5v4',
+  tugas: 'M4 6l2 2 3-3M4 14l2 2 3-3M12.5 7H20M12.5 15H20',
+  matkul: 'M3.5 19V6h6l2 2.5h9V19z',
+  'kotak-masuk': 'M4 13l3-8h10l3 8v6H4zM4 13h5l1 2h4l1-2h5',
+  cari: 'M17 11a6 6 0 1 1-12 0a6 6 0 0 1 12 0M15.5 15.5L20 20',
+  pengaturan: 'M4 7h10M18 7h2M4 17h2M10 17h10M18 7a2 2 0 1 1-4 0a2 2 0 0 1 4 0M10 17a2 2 0 1 1-4 0a2 2 0 0 1 4 0',
+  tambah: 'M12 5v14M5 12h14',
+  kembali: 'M14.5 5.5L8 12l6.5 6.5',
+  ubah: 'M5 19l1-4L16 5l3 3L9 18zM14 7l3 3',
+  hapus: 'M5 7h14M9.5 7V4.5h5V7M7 7l1 13h8l1-13M10.5 10.5v6M13.5 10.5v6',
+  tutup: 'M6 6l12 12M18 6L6 18',
+  keluar: 'M10 5H5v14h5M14.5 8l4 4-4 4M18.5 12H9.5',
+  jam: 'M20 12a8 8 0 1 1-16 0a8 8 0 0 1 16 0M12 7.5V12l3 2',
+} as const;
+
+export type NamaIkon = keyof typeof BENTUK;
+
+/** Selalu hiasan. Nama untuk pembaca layar ditulis di tombol atau tautannya. */
+export function Ikon({ nama, className = 'size-6' }: { nama: NamaIkon; className?: string }) {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      className={`shrink-0 fill-none stroke-current stroke-2 [stroke-linecap:round] [stroke-linejoin:round] ${className}`}
+    >
+      <path d={BENTUK[nama]} />
+    </svg>
+  );
+}

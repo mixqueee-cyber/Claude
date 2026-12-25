@@ -1,44 +1,63 @@
-import { HALAMAN, type Halaman } from '../halaman';
+import { useEffect, useState } from 'react';
+import { useData } from '../data/PenyediaData';
+import { HALAMAN, type IdHalaman } from '../halaman';
+import { Ikon } from './Ikon';
 
-const IKON: Record<Halaman['id'], string> = {
-  'hari-ini': 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4',
-  tugas: 'M4 6l2 2 3-3M4 13l2 2 3-3M12 7h8M12 14h8M4 20h16',
-  matkul: 'M5 4h12a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2zM5 18a2 2 0 0 1 2-2h12M9 8h6',
-  'kotak-masuk': 'M4 13l3-8h10l3 8v6H4zM4 13h5l1 2h4l1-2h5',
-};
-
-export function Navigasi({ aktif }: { aktif: Halaman }) {
+/** Menu berbentuk tab map. Di HP menggantung di bawah, di laptop menempel di sisi lembaran. */
+export function Navigasi({ aktif }: { aktif: IdHalaman }) {
   return (
     <nav
       aria-label="Utama"
-      className="fixed inset-x-0 bottom-0 border-t border-garis bg-permukaan pb-[env(safe-area-inset-bottom)] md:inset-y-0 md:right-auto md:w-56 md:border-t-0 md:border-r md:px-3 md:py-5"
+      className="fixed inset-x-0 bottom-0 z-10 border-t border-garis bg-kertas px-2 pb-[env(safe-area-inset-bottom)] md:inset-y-0 md:right-auto md:flex md:w-52 md:flex-col md:border-0 md:bg-transparent md:pt-7 md:pr-0 md:pl-4"
     >
-      <p className="hidden px-3 pb-5 text-lg font-semibold md:block">CariDut</p>
-      <ul className="grid grid-cols-4 md:grid-cols-1 md:gap-1">
-        {HALAMAN.map((halaman) => {
-          const dipilih = halaman.id === aktif.id;
+      <p className="hidden pb-6 pl-3 text-[1.625rem]/none font-extrabold font-stretch-[118%] md:block">CariDut</p>
+      <ul className="grid grid-cols-4 pb-2 md:grid-cols-1 md:gap-1 md:pb-0">
+        {HALAMAN.map(({ id, judul }) => {
+          const dipilih = id === aktif;
           return (
-            <li key={halaman.id}>
+            <li key={id}>
               <a
-                href={`#/${halaman.id}`}
+                href={`#/${id}`}
                 aria-current={dipilih ? 'page' : undefined}
-                className={`flex min-h-14 flex-col items-center justify-center gap-1 text-xs md:min-h-11 md:flex-row md:justify-start md:gap-3 md:rounded-md md:px-3 md:text-base ${
-                  dipilih ? 'font-semibold text-aksen md:bg-latar' : 'text-redup hover:text-teks'
+                className={`-mt-px flex min-h-14 flex-col items-center justify-center gap-0.5 rounded-b-besar text-[0.8125rem]/tight transition-colors md:mt-0 md:min-h-11 md:flex-row md:justify-start md:gap-3 md:rounded-l-besar md:rounded-r-none md:px-3 md:text-isi ${
+                  dipilih
+                    ? 'bg-(--pita) font-bold md:bg-kertas'
+                    : 'font-medium text-redup hover:text-tinta md:font-semibold md:text-tinta/80'
                 }`}
               >
-                <svg
-                  aria-hidden="true"
-                  viewBox="0 0 24 24"
-                  className="size-6 shrink-0 fill-none stroke-current stroke-[1.75] [stroke-linecap:round] [stroke-linejoin:round]"
-                >
-                  <path d={IKON[halaman.id]} />
-                </svg>
-                {halaman.judul}
+                <Ikon nama={id} />
+                {judul}
               </a>
             </li>
           );
         })}
       </ul>
+      <StatusSinkron />
     </nav>
+  );
+}
+
+/** Muncul hanya kalau ada perubahan yang benar-benar tertahan, bukan sekejap di setiap penyimpanan. */
+function StatusSinkron() {
+  const { matkul, tugas, kotakMasuk } = useData();
+  const jumlah = [...matkul, ...tugas, ...kotakMasuk].filter((satu) => satu.belumTerkirim).length;
+  const [tampil, setTampil] = useState(false);
+
+  useEffect(() => {
+    if (jumlah === 0) {
+      setTampil(false);
+      return;
+    }
+    const pewaktu = setTimeout(() => setTampil(true), 2000);
+    return () => clearTimeout(pewaktu);
+  }, [jumlah > 0]);
+
+  return (
+    <p
+      role="status"
+      className="-mt-1 pb-1.5 text-center text-kecil text-redup empty:hidden md:mt-auto md:pr-3 md:pb-6 md:pl-3 md:text-left md:text-tinta"
+    >
+      {tampil && `${jumlah} perubahan menunggu internet`}
+    </p>
   );
 }
