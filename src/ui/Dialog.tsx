@@ -5,6 +5,7 @@ import { TombolIkon } from './Tombol';
 export function Dialog({ judul, tutup, children }: { judul: string; tutup: () => void; children: ReactNode }) {
   const ref = useRef<HTMLDialogElement>(null);
   const id = useId();
+  const mulaiDiLuar = useRef(false);
 
   useEffect(() => {
     const dialog = ref.current;
@@ -16,8 +17,10 @@ export function Dialog({ judul, tutup, children }: { judul: string; tutup: () =>
       ref={ref}
       aria-labelledby={id}
       onClose={tutup}
+      // Menyeret pilihan teks dari isian sampai ke luar dialog bukan berarti ingin menutupnya.
+      onPointerDown={(event) => (mulaiDiLuar.current = event.target === event.currentTarget)}
       onClick={(event) => {
-        if (event.target === event.currentTarget) event.currentTarget.close();
+        if (mulaiDiLuar.current && event.target === event.currentTarget) event.currentTarget.close();
       }}
       className="m-0 mt-auto max-h-[85dvh] w-full max-w-none overflow-y-auto rounded-t-besar bg-kertas text-tinta transition-[opacity,translate] duration-200 backdrop:bg-tinta/50 starting:open:translate-y-6 starting:open:opacity-0 md:m-auto md:max-w-md md:rounded-besar"
     >

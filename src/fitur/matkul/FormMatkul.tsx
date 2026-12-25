@@ -1,12 +1,15 @@
 import { useEffect, useId, useState, type SubmitEvent } from 'react';
 import { flushSync } from 'react-dom';
 import { idBaru } from '../../data/koleksi';
-import { simpanMatkul, ubahMatkul } from '../../data/matkul';
+import { simpanMatkul } from '../../data/matkul';
+import { adaPerubahan } from '../../data/bandingkan';
 import { useData } from '../../data/PenyediaData';
+import { tulisPerubahan } from '../../data/perubahan';
 import { WARNA, type IsiMatkul, type Matkul, type Warna } from '../../data/tipe';
 import { kembali } from '../../halaman';
 import { Bagian, gayaWarna, Halaman } from '../../ui/Halaman';
 import { useTulis } from '../../ui/Kabar';
+import { useKetikan } from '../../ui/ketikan';
 import { ISIAN, Kolom } from '../../ui/Kolom';
 import { chip } from '../../ui/Matkul';
 import { EditorTautan } from '../../ui/Tautan';
@@ -49,6 +52,7 @@ export function FormMatkul({ matkul }: { matkul?: Matkul }) {
 
   const ubah = (perubahan: Partial<IsiMatkul>) => setIsi((lama) => ({ ...lama, ...perubahan }));
   const tersimpan = semua.find((satu) => satu.id === id);
+  useKetikan();
 
   // Pindah begitu isinya muncul di perangkat, supaya rinciannya tidak sempat tampil "tidak ditemukan".
   // Ini tidak menunggu cloud, jadi tetap jalan saat offline.
@@ -85,14 +89,11 @@ export function FormMatkul({ matkul }: { matkul?: Matkul }) {
       setMenunggu({ sebelum: undefined });
       return;
     }
-    const perubahan = Object.fromEntries(
-      Object.entries(rapi).filter(([kunci, nilai]) => nilai !== awal[kunci as keyof IsiMatkul]),
-    );
-    if (Object.keys(perubahan).length === 0) {
+    if (!adaPerubahan(awal, rapi)) {
       pulangKe(`#/matkul/${id}`);
       return;
     }
-    tulis(ubahMatkul(uid, id, perubahan));
+    tulis(tulisPerubahan(uid, 'matkul', id, { awal, baru: rapi, kini: isiDari(tersimpan) }));
     setMenunggu({ sebelum: tersimpan });
   }
 

@@ -11,3 +11,15 @@ export function pulangKe(hash: string) {
   if (tujuan) window.history.go(tujuan.index - sini);
   else gantiKe(hash);
 }
+
+/** Setelah matkul dihapus: mundur melewati semua layarnya, lalu tampilkan daftar matkul. */
+export function tinggalkanMatkul(id: string) {
+  const riwayat = window.navigation?.entries() ?? [];
+  const sini = window.navigation?.currentEntry?.index ?? 0;
+  const layarnya = `#/matkul/${id}/`;
+  let pertama = sini;
+  while (pertama > 0 && `${new URL(riwayat[pertama - 1]?.url ?? 'x:').hash.split('?')[0]}/`.startsWith(layarnya)) pertama--;
+  if (pertama === sini) return pulangKe('#/matkul');
+  window.addEventListener('popstate', () => pulangKe('#/matkul'), { once: true });
+  window.history.go(pertama - sini);
+}

@@ -5,7 +5,7 @@ import type { Matkul } from '../../data/tipe';
 import { Dialog } from '../../ui/Dialog';
 import { useKabar, useTulis } from '../../ui/Kabar';
 import { Tombol } from '../../ui/Tombol';
-import { pulangKe } from './riwayat';
+import { tinggalkanMatkul } from './riwayat';
 
 export function HapusMatkul({ matkul }: { matkul: Matkul }) {
   const { uid, tugas } = useData();
@@ -15,7 +15,7 @@ export function HapusMatkul({ matkul }: { matkul: Matkul }) {
   const jumlah = tugas.filter(({ matkulId }) => matkulId === matkul.id).length;
 
   function hapus() {
-    pulangKe('#/matkul');
+    tinggalkanMatkul(matkul.id);
     tulis(hapusMatkul(uid, matkul.id, tugas));
     kabari({ teks: `${matkul.nama} dihapus.` });
   }

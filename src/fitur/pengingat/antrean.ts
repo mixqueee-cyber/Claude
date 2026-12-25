@@ -19,11 +19,22 @@ export function buatAntrean(jeda: number) {
     berjalan = false;
   }
 
-  return (kerja: () => Promise<void>): void => {
+  let menunggu: (() => Promise<void>) | undefined;
+
+  function segera(): void {
     clearTimeout(pewaktu);
-    pewaktu = setTimeout(() => {
-      berikutnya = kerja;
-      void jalankan();
-    }, jeda);
-  };
+    if (!menunggu) return;
+    berikutnya = menunggu;
+    menunggu = undefined;
+    void jalankan();
+  }
+
+  function antre(kerja: () => Promise<void>): void {
+    clearTimeout(pewaktu);
+    menunggu = kerja;
+    pewaktu = setTimeout(segera, jeda);
+  }
+
+  /** `segera` menjalankan yang masih menunggu tanpa menghabiskan jedanya. */
+  return Object.assign(antre, { segera });
 }

@@ -2,12 +2,12 @@ import { useState } from 'react';
 import { useData } from '../../data/PenyediaData';
 import type { Matkul, Tugas } from '../../data/tipe';
 import { kelompokkanTugas, useSekarang } from '../../data/waktu';
+import { BarisGeser } from '../../ui/BarisGeser';
 import { BarisTab, PanelTab, type Tab } from '../../ui/BarisTab';
 import { Bagian, Halaman, Kosong, gayaWarna } from '../../ui/Halaman';
 import { chip } from '../../ui/Matkul';
 import { Tombol } from '../../ui/Tombol';
 import { BarisTugas } from '../../ui/Tugas';
-import { BarisGeser } from './BarisGeser';
 import { matkulBertugas, saringTugas, urutkanTerkumpul, type SaringanStatus } from './daftar';
 
 const TERKUMPUL_AWAL = 30;

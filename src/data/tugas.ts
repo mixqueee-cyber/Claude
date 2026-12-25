@@ -6,11 +6,6 @@ export function simpanTugas(uid: string, id: string, isi: IsiTugas): Promise<voi
   return setDoc(dokumen(uid, 'tugas', id), isi);
 }
 
-/** Hanya menulis kolom yang diberikan, jadi perubahan lain dari perangkat yang sedang offline tidak tertimpa. */
-export function ubahTugas(uid: string, id: string, perubahan: Partial<IsiTugas>): Promise<void> {
-  return updateDoc(dokumen(uid, 'tugas', id), perubahan);
-}
-
 export function tambahLink(uid: string, id: string, tautan: Tautan): Promise<void> {
   return updateDoc(dokumen(uid, 'tugas', id), { link: arrayUnion(tautan) });
 }

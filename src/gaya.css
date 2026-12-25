@@ -58,6 +58,8 @@
   :root {
     /* Warna halaman yang sedang dibuka. Diatur oleh src/ui/Halaman.tsx. */
     --pita: var(--color-abu);
+    /* Tinggi menu bawah di HP. Diukur oleh src/ui/Navigasi.tsx karena ikut membesar bersama ukuran huruf. */
+    --tinggi-menu: 4rem;
     color-scheme: light;
     -webkit-tap-highlight-color: transparent;
   }

@@ -46,7 +46,7 @@ Keduanya masuk ke Kotak Masuk tanpa wajib mengisi apa pun. Memilih matkul atau t
 
 - Dijadwalkan ulang setiap kali aplikasi di HP dibuka atau data tugas berubah.
 - Ada satu notifikasi ringkasan setiap pagi yang mengajak membuka aplikasi.
-- **Batasan yang diterima:** tugas yang ditambahkan dari laptop baru mendapat pengingat setelah aplikasi di HP dibuka.
+- **Batasan yang diterima:** perubahan dari laptop, baik tugas baru, deadline yang digeser, maupun tugas yang dikumpulkan, baru memengaruhi pengingat setelah aplikasi di HP dibuka.
 
 ## Data
 

@@ -1,7 +1,7 @@
 import { useRef, useState, type SubmitEvent } from 'react';
 import { flushSync } from 'react-dom';
 import { batalkanPindah, hapusLink, kembalikanLink, pindahkanKe, simpanLink } from '../../data/kotakMasuk';
-import { bacaLink } from '../../data/link';
+import { bacaLink, cariLink } from '../../data/link';
 import { namaLink } from '../../data/namaLink';
 import { useData } from '../../data/PenyediaData';
 import type { LinkMasuk } from '../../data/tipe';
@@ -90,11 +90,13 @@ function FormLink({ simpan }: { simpan: (url: string, teks: string) => void }) {
     event.preventDefault();
     refIsian.current?.focus();
     const hasil = bacaLink(isi);
-    if ('galat' in hasil) {
-      setGalat(hasil.galat);
+    // Pesan WhatsApp yang ditempel utuh juga diterima, link-nya dicari sendiri.
+    const url = 'url' in hasil ? hasil.url : cariLink(isi);
+    if (!url) {
+      setGalat('galat' in hasil ? hasil.galat : undefined);
       return;
     }
-    simpan(hasil.url, isi);
+    simpan(url, isi);
     setIsi('');
     setGalat(undefined);
   }
@@ -115,7 +117,7 @@ function FormLink({ simpan }: { simpan: (url: string, teks: string) => void }) {
               placeholder="Tempel link di sini"
               value={isi}
               onChange={(event) => setIsi(event.target.value)}
-              className={`${ISIAN} min-w-0 flex-1 placeholder:text-redup`}
+              className={`${ISIAN} min-w-0 flex-1`}
             />
             <Tombol type="submit" ragam="utama">
               Simpan

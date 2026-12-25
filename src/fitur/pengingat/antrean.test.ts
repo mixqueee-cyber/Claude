@@ -45,3 +45,14 @@ test('kegagalan dicatat dan tidak menghentikan yang berikutnya', async () => {
   expect(catat).toHaveBeenCalledTimes(1);
   catat.mockRestore();
 });
+
+test('segera menjalankan yang masih menunggu, sekali saja', async () => {
+  const antre = buatAntrean(500);
+  const jejak: string[] = [];
+  antre(async () => void jejak.push('a'));
+  antre.segera();
+  expect(jejak).toEqual(['a']);
+  await vi.advanceTimersByTimeAsync(1000);
+  antre.segera();
+  expect(jejak).toEqual(['a']);
+});

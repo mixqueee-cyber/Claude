@@ -1,12 +1,16 @@
 import { useEffect, useRef, useState, type SubmitEvent } from 'react';
 import { useData } from '../../data/PenyediaData';
+import type { IsiTugas } from '../../data/tipe';
 import { Halaman } from '../../ui/Halaman';
+import { useKetikan } from '../../ui/ketikan';
 import { ISIAN, Kolom } from '../../ui/Kolom';
 import { PilihMatkul } from '../../ui/Matkul';
 import { EditorTautan } from '../../ui/Tautan';
 import { Tombol } from '../../ui/Tombol';
 import { JAM_BAWAAN, dariIsian, deadlineLengkap, keIsian } from './deadline';
-import type { IsiForm } from './kolomBerubah';
+
+/** Yang bisa diisi di form. Status tidak termasuk, jadi mengubah tugas tidak pernah mengembalikan statusnya. */
+export type IsiForm = Omit<IsiTugas, 'status'>;
 
 type Isi = { judul: string; awal: IsiForm; batal: () => void; simpan: (isi: IsiForm) => void };
 
@@ -19,8 +23,12 @@ export function FormTugas({ judul: judulHalaman, awal, batal, simpan }: Isi) {
   const [link, setLink] = useState(awal.link);
   const [catatan, setCatatan] = useState(awal.catatan);
   const [galat, setGalat] = useState<string>();
+  const [galatWaktu, setGalatWaktu] = useState<string>();
   const [terkirim, setTerkirim] = useState(false);
   const refJudul = useRef<HTMLInputElement>(null);
+  const refTanggal = useRef<HTMLInputElement>(null);
+  const refJam = useRef<HTMLInputElement>(null);
+  useKetikan();
 
   // Di tugas baru, judul selalu yang pertama diisi. Di tugas lama, keyboard HP tidak perlu langsung muncul.
   useEffect(() => {
@@ -34,6 +42,13 @@ export function FormTugas({ judul: judulHalaman, awal, batal, simpan }: Isi) {
     if (!judul.trim()) {
       setGalat('Isi judulnya dulu, misalnya Makalah Etika Bisnis.');
       refJudul.current?.focus();
+      return;
+    }
+    // Tanggal yang belum lengkap terbaca kosong. Tanpa pemeriksaan ini deadline-nya hilang tanpa pesan.
+    const belumLengkap = refTanggal.current?.validity.badInput || refJam.current?.validity.badInput;
+    if (belumLengkap || (waktu.jam && !waktu.tanggal)) {
+      setGalatWaktu(belumLengkap ? 'Tanggal atau jamnya belum lengkap.' : 'Pilih tanggalnya juga, atau kosongkan jamnya.');
+      refTanggal.current?.focus();
       return;
     }
     setTerkirim(true);
@@ -70,17 +85,19 @@ export function FormTugas({ judul: judulHalaman, awal, batal, simpan }: Isi) {
 
         <div>
           <div className="grid grid-cols-[1fr_7.5rem] gap-2 md:grid-cols-[14rem_7.5rem]">
-            <Kolom label="Deadline" opsional>
+            <Kolom label="Deadline" opsional galat={galatWaktu}>
               {(atribut) => (
                 <input
                   {...atribut}
+                  ref={refTanggal}
                   type="date"
                   // Tanpa batas ini, kolom tahunnya menunggu enam angka.
                   max="9999-12-31"
                   value={waktu.tanggal}
-                  onChange={({ target: { value: tanggal } }) =>
-                    setWaktu(({ jam }) => ({ tanggal, jam: jam || (tanggal && JAM_BAWAAN) }))
-                  }
+                  onChange={({ target: { value: tanggal } }) => {
+                    setGalatWaktu(undefined);
+                    setWaktu(({ jam }) => ({ tanggal, jam: tanggal && (jam || JAM_BAWAAN) }));
+                  }}
                   className={ISIAN}
                 />
               )}
@@ -89,9 +106,13 @@ export function FormTugas({ judul: judulHalaman, awal, batal, simpan }: Isi) {
               {(atribut) => (
                 <input
                   {...atribut}
+                  ref={refJam}
                   type="time"
                   value={waktu.jam}
-                  onChange={({ target: { value: jam } }) => setWaktu(({ tanggal }) => ({ tanggal, jam }))}
+                  onChange={({ target: { value: jam } }) => {
+                    setGalatWaktu(undefined);
+                    setWaktu(({ tanggal }) => ({ tanggal, jam }));
+                  }}
                   className={ISIAN}
                 />
               )}

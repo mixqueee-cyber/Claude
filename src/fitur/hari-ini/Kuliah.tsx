@@ -56,7 +56,7 @@ type Isi = Kelas & { keadaan: ReturnType<typeof keadaanKelas> };
 function BarisKelas({ matkul, jadwal, keadaan }: Isi) {
   const selesai = keadaan === 'selesai';
   return (
-    <li className={`grid grid-cols-[3.25rem_1fr] gap-2.5 ${selesai ? 'text-redup' : ''}`}>
+    <li className={`grid grid-cols-[minmax(3.25rem,max-content)_minmax(0,1fr)] gap-2.5 ${selesai ? 'text-redup' : ''}`}>
       <p className="pt-2 tabular-nums">
         <time dateTime={jadwal.mulai} className={`block text-besar ${selesai ? 'font-medium' : 'font-bold'}`}>
           {tampilJam(jadwal.mulai)}

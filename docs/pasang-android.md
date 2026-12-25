@@ -2,6 +2,10 @@
 
 Butuh Android 8.0 ke atas. Contoh di bawah memakai Xiaomi (HyperOS atau MIUI); nama menunya bisa sedikit berbeda.
 
+## Sebelum memasang
+
+Tutup pendaftaran akun di Firebase: **Authentication → Settings → User actions**, matikan izin membuat akun. Orang lain memang tidak bisa membaca datamu, tetapi tanpa ini mereka bisa membuat akun sendiri dan ikut menghabiskan jatah gratismu.
+
 ## Memasang
 
 1. Unduh file `CariDut-….apk` ke HP, lalu buka dari aplikasi Pengelola File.
@@ -46,7 +50,7 @@ Periksa lagi setelah HP mendapat pembaruan sistem, karena pengaturan ini bisa ke
 
 - **Hentikan paksa** (Info aplikasi → Paksa berhenti) menghapus semua pengingat. Tidak ada yang muncul sampai CariDut dibuka lagi. Begitu dibuka, semuanya dipasang ulang.
 - **HP dimatikan lalu dinyalakan** tidak menghapus pengingat yang belum waktunya: aplikasi memasangnya ulang setelah layar dibuka pertama kali, asalkan Mulai otomatis menyala. Pengingat yang waktunya lewat saat HP mati **tidak menyusul**.
-- **Tugas yang ditambah dari laptop** baru diingatkan setelah CariDut di HP dibuka.
+- **Perubahan dari laptop** (tugas baru, deadline digeser, tugas dikumpulkan) baru berlaku untuk pengingat setelah CariDut di HP dibuka.
 - Hanya 100 pengingat terdekat yang dipasang. Sisanya menyusul setiap kali aplikasi dibuka.
 
 ### Yang harus diuji di HP ini

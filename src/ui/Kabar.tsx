@@ -34,14 +34,14 @@ export function PenyediaKabar({ children }: { children: ReactNode }) {
       {children}
       <div
         role="status"
-        className="pointer-events-none fixed inset-x-4 bottom-[calc(9.25rem+env(safe-area-inset-bottom))] z-20 md:right-8 md:bottom-8 md:left-auto md:w-96"
+        className="pointer-events-none fixed inset-x-4 bottom-[calc(var(--tinggi-menu)+4.75rem)] z-20 md:right-8 md:bottom-8 md:left-auto md:w-96"
       >
         {kabar && (
           <div
             key={kabar.nomor}
-            className="pointer-events-auto flex items-center gap-2 rounded-sedang bg-tinta py-1 pr-1 pl-4 text-kertas transition-[opacity,translate] duration-200 starting:translate-y-2 starting:opacity-0"
+            className="pointer-events-auto flex flex-wrap items-center justify-end gap-x-2 rounded-sedang bg-tinta py-1 pr-1 pl-4 text-kertas transition-[opacity,translate] duration-200 starting:translate-y-2 starting:opacity-0"
           >
-            <p className="min-w-0 flex-1 py-2">{kabar.teks}</p>
+            <p className="min-w-0 flex-1 basis-[9em] py-2"><span className="line-clamp-3">{kabar.teks}</span></p>
             {kabar.aksi && (
               <button
                 type="button"

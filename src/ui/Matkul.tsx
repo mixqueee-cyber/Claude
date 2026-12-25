@@ -32,7 +32,8 @@ export function PilihMatkul({ label, matkul, nilai, ubah, tanpa = 'Tanpa matkul'
   const nama = useId();
   const pilihan = [{ id: null, nama: tanpa, warna: undefined }, ...matkul];
   return (
-    <fieldset>
+    // Tanpa min-w-0, nama matkul yang panjang melebarkan fieldset melewati tepi layar.
+    <fieldset className="min-w-0">
       <legend className="mb-1.5 font-semibold">{label}</legend>
       <div className="flex flex-wrap gap-2">
         {pilihan.map((satu) => (

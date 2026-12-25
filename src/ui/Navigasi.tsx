@@ -1,12 +1,24 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useData } from '../data/PenyediaData';
 import { HALAMAN, type IdHalaman } from '../halaman';
 import { Ikon } from './Ikon';
 
 /** Menu berbentuk tab map. Di HP menggantung di bawah, di laptop menempel di sisi lembaran. */
 export function Navigasi({ aktif }: { aktif: IdHalaman }) {
+  const ref = useRef<HTMLElement>(null);
+
+  useLayoutEffect(() => {
+    const menu = ref.current!;
+    const pengukur = new ResizeObserver(() =>
+      document.documentElement.style.setProperty('--tinggi-menu', `${menu.offsetHeight}px`),
+    );
+    pengukur.observe(menu);
+    return () => pengukur.disconnect();
+  }, []);
+
   return (
     <nav
+      ref={ref}
       aria-label="Utama"
       className="fixed inset-x-0 bottom-0 z-10 border-t border-garis bg-kertas px-2 pb-[env(safe-area-inset-bottom)] md:inset-y-0 md:right-auto md:flex md:w-52 md:flex-col md:border-0 md:bg-transparent md:pt-7 md:pr-0 md:pl-4"
     >

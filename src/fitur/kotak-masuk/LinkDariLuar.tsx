@@ -6,6 +6,7 @@ import { useData } from '../../data/PenyediaData';
 import { buka } from '../../halaman';
 import { saatDibagikan } from '../../perangkat/share';
 import { useKabar, useTulis } from '../../ui/Kabar';
+import { adaKetikan } from '../../ui/ketikan';
 import { TawaranSimpan } from './TawaranSimpan';
 import { useTawaranLink } from './tawaran';
 
@@ -28,7 +29,7 @@ export function LinkDariLuar() {
 
   // Langsung disimpan tanpa bertanya, karena memilih CariDut di menu Bagikan sudah berarti ingin menyimpannya.
   const terima = useEffectEvent((teks: string) => {
-    buka('#/kotak-masuk');
+    if (!adaKetikan()) buka('#/kotak-masuk');
     const url = cariLink(teks);
     if (!url) kabari({ teks: 'Tidak ada link di teks yang dibagikan.' });
     else if (kotakMasuk.some((satu) => satu.url === url)) kabari({ teks: 'Link ini sudah ada di Kotak Masuk.' });

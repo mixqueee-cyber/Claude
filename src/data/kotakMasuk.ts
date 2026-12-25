@@ -43,10 +43,10 @@ export function batalkanPindah(
   return kumpulan.commit();
 }
 
-/** Menyimpan tugas baru yang berasal dari sebuah link di Kotak Masuk. */
-export function jadikanTugas(uid: string, linkId: string, tugasId: string, isi: IsiTugas): Promise<void> {
+/** Menyimpan tugas baru yang berasal dari sebuah link di Kotak Masuk. Kalau link-nya dibuang di form, asalnya tetap ada. */
+export function jadikanTugas(uid: string, asal: LinkMasuk, tugasId: string, isi: IsiTugas): Promise<void> {
   const kumpulan = writeBatch(db);
   kumpulan.set(dokumen(uid, 'tugas', tugasId), isi);
-  kumpulan.delete(dokumen(uid, 'kotakMasuk', linkId));
+  if (isi.link.some(({ url }) => url === asal.url)) kumpulan.delete(dokumen(uid, 'kotakMasuk', asal.id));
   return kumpulan.commit();
 }

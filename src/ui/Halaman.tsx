@@ -74,7 +74,7 @@ export function Halaman({ judul, keterangan, warna, kembali, tab, aksi, utama, l
                 ragam="utama"
                 ikon={utama.ikon ?? 'tambah'}
                 href={utama.href}
-                className="fixed right-4 bottom-[calc(5.25rem+env(safe-area-inset-bottom))] z-10 min-h-13 rounded-besar px-5 md:static md:ml-2 md:min-h-11 md:rounded-sedang"
+                className="fixed right-4 bottom-[calc(var(--tinggi-menu)+0.75rem)] z-10 min-h-13 rounded-besar px-5 md:static md:ml-2 md:min-h-11 md:rounded-sedang"
               >
                 {utama.teks}
               </TautanTombol>
@@ -85,7 +85,7 @@ export function Halaman({ judul, keterangan, warna, kembali, tab, aksi, utama, l
       </header>
       <main
         id="lembaran"
-        className={`flex-1 bg-kertas px-4 pt-5 md:rounded-tr-none md:px-8 md:pt-6 md:pb-12 ${utama ? 'pb-44' : 'pb-28'} ${
+        className={`flex-1 bg-kertas px-4 pt-5 md:rounded-tr-none md:px-8 md:pt-6 md:pb-12 ${utama ? 'pb-[calc(var(--tinggi-menu)+6rem)]' : 'pb-[calc(var(--tinggi-menu)+2.5rem)]'} ${
           tab ? 'rounded-tr-besar' : 'rounded-t-besar'
         }`}
       >

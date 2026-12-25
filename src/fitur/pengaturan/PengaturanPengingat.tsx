@@ -29,7 +29,7 @@ export function PengaturanPengingat({ pengaturan, ubah, izin, mintaIzin, kirimUj
       <div className="mt-2 divide-y divide-garis">
         <Sakelar
           judul="Pengingat deadline"
-          keterangan="Muncul H-3, H-1, dan 3 jam sebelum deadline. Berhenti sendiri kalau tugasnya sudah dikumpulkan."
+          keterangan="Muncul H-3, H-1, dan 3 jam sebelum deadline. Berhenti kalau tugasnya sudah dikumpulkan. Perubahan dari laptop baru berlaku setelah CariDut dibuka di HP ini."
           nyala={pengaturan.aktif}
           ubah={(aktif) => ubah({ aktif })}
         />

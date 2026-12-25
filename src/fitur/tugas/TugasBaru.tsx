@@ -6,8 +6,7 @@ import { simpanTugas } from '../../data/tugas';
 import { buka, kembali } from '../../halaman';
 import { useKabar, useTulis } from '../../ui/Kabar';
 import { usulNama } from '../kotak-masuk/teksLink';
-import { FormTugas } from './FormTugas';
-import type { IsiForm } from './kolomBerubah';
+import { FormTugas, type IsiForm } from './FormTugas';
 
 /** `?matkul=ID` memilih matkulnya, `?dari=ID` membawa link dari Kotak Masuk. */
 export function TugasBaru({ param }: { param: URLSearchParams }) {
@@ -19,7 +18,7 @@ export function TugasBaru({ param }: { param: URLSearchParams }) {
 
   function simpan(isiForm: IsiForm) {
     const isi = { ...isiForm, status: 'belum' } as const;
-    tulis(asal ? jadikanTugas(uid, asal.id, id, isi) : simpanTugas(uid, id, isi));
+    tulis(asal ? jadikanTugas(uid, asal, id, isi) : simpanTugas(uid, id, isi));
     kabari({ teks: 'Tugas tersimpan.', aksi: { label: 'Lihat', lakukan: () => buka(`#/tugas/${id}`) } });
     kembali('#/tugas');
   }

@@ -9,6 +9,8 @@ import {
   statusIzin,
   terapkanRencana,
 } from '../../perangkat/notifikasi';
+import { useKabar } from '../../ui/Kabar';
+import { adaKetikan } from '../../ui/ketikan';
 import { buatAntrean } from './antrean';
 import { usePengaturanPengingat } from './pengaturan';
 import { rencanaPengingat, type Pengingat } from './rencana';
@@ -27,12 +29,15 @@ async function terapkan(rencana: Pengingat[]): Promise<void> {
  */
 export function usePengingat(tugas: Tugas[] | undefined, matkul: Matkul[] | undefined): void {
   const [pengaturan] = usePengaturanPengingat();
+  const kabari = useKabar();
 
   useEffect(() => {
     if (!bisaNotifikasi || !tugas || !matkul) return;
     const perbarui = () => antre(() => terapkan(rencanaPengingat(tugas, matkul, pengaturan, new Date())));
     const saatTampil = () => {
       if (document.visibilityState === 'visible') perbarui();
+      // Aplikasi bisa dimatikan begitu ditinggalkan, jadi yang masih menunggu dijalankan sekarang juga.
+      else antre.segera();
     };
 
     perbarui();
@@ -44,5 +49,12 @@ export function usePengingat(tugas: Tugas[] | undefined, matkul: Matkul[] | unde
     };
   }, [tugas, matkul, pengaturan]);
 
-  useEffect(() => saatDiketuk(buka), []);
+  useEffect(
+    () =>
+      saatDiketuk((tujuan) => {
+        if (!adaKetikan()) buka(tujuan);
+        else kabari({ teks: 'Isianmu di layar ini belum disimpan.', aksi: { label: 'Buka tugasnya', lakukan: () => buka(tujuan) } });
+      }),
+    [kabari],
+  );
 }

@@ -18,7 +18,7 @@ export function HariIni() {
 
   return (
     <Halaman judul={namaHari(hariKe(sekarang))} keterangan={TANGGAL.format(sekarang)} warna="nangka" lebar>
-      <div className="grid gap-x-12 lg:grid-cols-2">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-x-12 lg:grid-cols-2">
         {baruMulai ? (
           <MulaiDariSini />
         ) : (
