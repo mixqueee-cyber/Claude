@@ -65,7 +65,7 @@ Semua data berada di bawah `users/{uid}/`.
 
 ## Teknologi
 
-Versi dicek di npm pada 23 Desember 2026. Membutuhkan Node.js 24 ke atas, dan HP minimal Android 8.0. APK dan installer dibuat di GitHub Actions.
+Versi dicek di npm pada 23 Desember 2026. Membutuhkan Node.js 24 ke atas, dan HP minimal Android 8.0. Cara membuat APK dan installer ada di folder docs/
 
 | Bagian | Pilihan | Alasan |
 |---|---|---|

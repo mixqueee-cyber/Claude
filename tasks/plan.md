@@ -8,8 +8,8 @@ Dibangun per irisan utuh: setiap tugas menghasilkan sesuatu yang bisa dicoba, bu
 
 ## Keputusan teknis
 
-- **APK dan installer dibuat di GitHub Actions.** Lingkungan kerja ini tidak bisa mengunduh Android SDK (`dl.google.com` diblokir) maupun Electron dari GitHub. Kode web, tes, dan emulator Firebase tetap dijalankan di sini.
-- **Satu kunci tanda tangan APK yang tetap.** Kalau kuncinya berganti, Android menolak pembaruan dan aplikasi harus dihapus dulu. Kunci disimpan di GitHub Secrets, bukan di repo.
+- **APK dan installer dibuat langsung di lingkungan kerja ini**, bukan di GitHub Actions seperti rencana awal. Electron ternyata bisa diunduh di sini, dan APK hanya butuh izin ke `dl.google.com`. Hasilnya bisa langsung dikirim lewat chat.
+- **Satu kunci tanda tangan APK yang tetap.** Kalau kuncinya berganti, Android menolak pembaruan dan aplikasi harus dihapus dulu. Kuncinya satu file, `caridut-kunci.json`, dipegang pengguna dan tidak pernah masuk repo.
 - **Node.js 24 ke atas**, syarat Capacitor 9 dan alat uji aturan Firebase. Emulator Firebase juga butuh Java 25. Android minimal versi 8.0.
 - **Emulator Firebase dipakai selama pengembangan**, jadi Tugas 1–3 tidak menunggu proyek Firebase asli.
 - **Pendaftaran akun baru ditutup** setelah akunmu dibuat. Konfigurasi Firebase ikut terbawa di dalam aplikasi, sehingga yang melindungi data adalah aturan akses, bukan kerahasiaan konfigurasi.
@@ -43,17 +43,17 @@ Dibangun per irisan utuh: setiap tugas menghasilkan sesuatu yang bisa dicoba, bu
 | 19 | Keadaan kosong, gagal, dan aksesibilitas | M | 12–18 |
 | 20 | Rilis V1 | S | 6, 19 |
 
-Ukuran: S = 1–2 file, M = 3–5 file. Setiap fase ditutup dengan titik cek, dan fase berikutnya menunggu persetujuanmu.
+Ukuran: S = 1–2 file, M = 3–5 file. Setiap fase ditutup dengan titik cek. Sejak 25 Desember 2026, tugas yang tidak butuh HP atau laptopmu dikerjakan lebih dulu tanpa menunggu titik cek, sesuai permintaanmu. Uji di perangkat asli tetap menunggu kamu.
 
 ## Yang harus kamu lakukan sendiri
 
 | Sebelum tugas | Yang dibutuhkan |
 |---|---|
 | 4 | Buat proyek Firebase gratis, tanpa menghubungkan akun penagihan. Langkahnya akan ditulis |
-| 4 | Simpan kunci tanda tangan APK di GitHub Secrets dan cadangkan. Langkahnya akan ditulis |
-| 4 | Merek dan versi Android HP (minimal Android 8.0) |
+| 4 | Setujui akses ke `dl.google.com`, lalu simpan cadangan file kunci APK |
+| 4 | ~~Merek HP~~ Xiaomi 12 Lite, memenuhi syarat Android 8.0 |
 | 6 | Sistem operasi laptop. Rencana ini menganggap Windows |
-| 7 | Pilih satu dari beberapa contoh tampilan |
+| 7 | ~~Pilih tampilan~~ Diserahkan ke Claude: pastel berbentuk map kuliah. Bisa diubah kapan saja |
 | 13 | Cek apakah WhatsApp menampilkan "Bagikan" untuk pesan berisi link |
 
 ## Dependensi tambahan yang perlu disetujui
@@ -72,11 +72,11 @@ SPEC mewajibkan persetujuan untuk dependensi baru. Ini di luar yang sudah tertul
 |---|---|---|
 | Mode offline Firestore gagal di APK atau Electron | Tinggi | Diuji di Tugas 4 dan 6. Jika gagal, pilihan penyimpanan dibahas ulang sebelum Fase B |
 | Pengingat tidak muncul karena hemat daya | Tinggi | Diuji di Tugas 5. Jika gagal, tulis panduan pengaturan HP dan pertimbangkan alternatif |
-| Workflow GitHub Actions tidak bisa dipasang atau dibaca dari lingkungan ini | Sedang | Diketahui di awal Tugas 4. Cadangan: izinkan `dl.google.com` untuk APK |
-| Pemasangan APK terhambat verifikasi pengembang | Sedang | Tugas 4 mencoba pengaturan lanjutan, lalu kabel (ADB), lalu akun pelajar gratis |
+| Akses `dl.google.com` ditolak | Sedang | Cadangan: buat APK di GitHub Actions |
+| Pemasangan APK terhambat verifikasi pengembang | Sedang | Coba pasang langsung, lalu pengaturan lanjutan (menunggu satu hari), kabel (ADB), atau akun terbatas gratis |
 | WhatsApp tidak punya "Bagikan" untuk pesan teks | Rendah | Tugas 14 menjadi jalur utama |
 
 ## Pertanyaan terbuka
 
 1. Repo ini **publik**. Mau diubah jadi privat, atau dibiarkan? Data kuliah tidak pernah disimpan di repo, tetapi kode, spec, dan rencana ini bisa dibaca siapa saja.
-2. Tiga hal yang masih ditunggu: merek dan versi Android HP, sistem operasi laptop, dan hasil cek "Bagikan" di WhatsApp.
+2. Yang masih ditunggu: sistem operasi laptop, dan hasil cek "Bagikan" di WhatsApp.

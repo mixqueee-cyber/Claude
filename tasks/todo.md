@@ -27,7 +27,7 @@ Bergantung: 1 · Ukuran: M · File: `src/data/firebase.ts`, `src/fitur/akun/`, `
 Bergantung: 2 · Ukuran: M · File: `src/data/kotakMasuk.ts`, `src/data/link.ts`, `src/fitur/kotak-masuk/`, tesnya
 
 ### Tugas 4: APK pertama terpasang di HP
-- [ ] GitHub Actions menghasilkan APK bertanda tangan dengan kunci tetap
+- [ ] APK bertanda tangan dengan kunci tetap berhasil dibuat
 - [ ] APK kedua bisa dipasang menimpa yang pertama tanpa menghapus aplikasi
 - [ ] Terhubung ke proyek Firebase asli; pendaftaran akun baru sudah ditutup
 - [ ] Cek di HP: login, simpan link dalam mode pesawat, tutup aplikasi, buka lagi, lalu online
@@ -45,7 +45,7 @@ Bergantung: 4 · Ukuran: S · File: `src/perangkat/notifikasi.ts`, `docs/pasang-
 Perlu kamu: HP
 
 ### Tugas 6: Aplikasi laptop pertama terpasang
-- [ ] GitHub Actions menghasilkan installer
+- [ ] Installer berhasil dibuat
 - [ ] Link di aplikasi terbuka di browser, bukan di dalam aplikasi
 - [ ] Data tetap ada saat dibuka offline
 - [ ] Cek di laptop: link dari HP muncul dalam 10 detik
@@ -61,45 +61,45 @@ Perlu kamu: laptop
 ## Fase B: Isi utama
 
 ### Tugas 7: Arah desain
-- [ ] 2–3 contoh tampilan halaman Tugas dan Hari Ini dengan data kuliah yang realistis, versi HP dan laptop
-- [ ] Pilihanmu dicatat sebagai warna, font, jarak, dan bentuk komponen di `src/ui/`
-- [ ] Cek: kontras teks minimal 4.5:1, dan lolos pemeriksaan `no-ai-design-slop`
+- [x] Contoh tampilan dengan data kuliah yang realistis, versi HP dan laptop. Arahnya dipilihkan Claude atas permintaanmu
+- [x] Pilihanmu dicatat sebagai warna, font, jarak, dan bentuk komponen di `src/ui/`
+- [x] Cek: kontras teks minimal 4.5:1, dan lolos pemeriksaan `no-ai-design-slop`
 
 Bergantung: 3 · Ukuran: S · File: `src/ui/tema.css`, `docs/desain.md`
 Perlu kamu: memilih satu contoh
 
 ### Tugas 8: Mata kuliah: tambah, ubah, hapus
-- [ ] Nama wajib; dosen, warna, dan semester opsional
-- [ ] Menghapus matkul yang masih punya tugas meminta konfirmasi, dan tugasnya tidak ikut hilang
-- [ ] Cek: tes unit penyimpanan dan tes alur tambah, ubah, hapus
+- [x] Nama wajib; dosen, warna, dan semester opsional
+- [x] Menghapus matkul yang masih punya tugas meminta konfirmasi, dan tugasnya tidak ikut hilang
+- [x] Cek: tes unit penyimpanan dan tes alur tambah, ubah, hapus
 
 Bergantung: 7 · Ukuran: M · File: `src/data/matkul.ts`, `src/fitur/matkul/`, tesnya
 
 ### Tugas 9: Mata kuliah: jadwal, link, catatan
-- [ ] Satu matkul bisa punya beberapa jadwal (hari, jam mulai dan selesai, ruang)
-- [ ] Bisa menambah link berlabel dan catatan Markdown
-- [ ] Cek: tes unit jadwal (jam selesai harus setelah jam mulai) dan HTML di catatan tidak dijalankan
+- [x] Satu matkul bisa punya beberapa jadwal (hari, jam mulai dan selesai, ruang)
+- [x] Bisa menambah link berlabel dan catatan Markdown
+- [x] Cek: tes unit jadwal (jam selesai harus setelah jam mulai) dan HTML di catatan tidak dijalankan
 
 Bergantung: 8 · Ukuran: M · File: `src/data/jadwal.ts`, `src/ui/DaftarLink.tsx`, `src/ui/Catatan.tsx`, `src/fitur/matkul/`
 
 ### Tugas 10: Tugas: tambah, ubah, hapus, ganti status
-- [ ] Judul wajib; matkul, deadline, link, dan catatan opsional
-- [ ] Status bisa diganti dengan satu ketukan dari daftar
-- [ ] Cek: tes unit dan tes alur, termasuk tugas tanpa deadline
+- [x] Judul wajib; matkul, deadline, link, dan catatan opsional
+- [x] Status bisa diganti dengan satu ketukan dari daftar
+- [x] Cek: tes unit dan tes alur, termasuk tugas tanpa deadline
 
 Bergantung: 8 · Ukuran: M · File: `src/data/tugas.ts`, `src/fitur/tugas/`, tesnya
 
 ### Tugas 11: Daftar tugas: saring dan urutkan
-- [ ] Saring per status dan matkul; saringan tetap saat kembali ke halaman
-- [ ] Deadline terdekat di atas, yang terlambat ditandai, tanpa deadline di bawah
-- [ ] Cek: tes unit pengurutan dan penyaringan, termasuk batas hari dan zona waktu
+- [x] Saring per status dan matkul; saringan tetap saat kembali ke halaman
+- [x] Deadline terdekat di atas, yang terlambat ditandai, tanpa deadline di bawah
+- [x] Cek: tes unit pengurutan dan penyaringan, termasuk batas hari dan zona waktu
 
 Bergantung: 10 · Ukuran: S · File: `src/fitur/tugas/daftar.ts`, `src/fitur/tugas/DaftarTugas.tsx`
 
 ### Tugas 12: Rapikan Kotak Masuk
-- [ ] Link bisa dipindah ke tugas, matkul, atau dijadikan tugas baru
-- [ ] Link pindah sekaligus hilang dari Kotak Masuk, tidak pernah ganda atau lenyap saat offline
-- [ ] Cek: tes alur ketiga tujuan, termasuk saat offline
+- [x] Link bisa dipindah ke tugas, matkul, atau dijadikan tugas baru
+- [x] Link pindah sekaligus hilang dari Kotak Masuk, tidak pernah ganda atau lenyap saat offline
+- [x] Cek: tes alur ketiga tujuan, termasuk saat offline
 
 Bergantung: 9, 10 · Ukuran: S · File: `src/data/pindahkan.ts`, `src/fitur/kotak-masuk/Pindahkan.tsx`
 
@@ -110,46 +110,46 @@ Bergantung: 9, 10 · Ukuran: S · File: `src/data/pindahkan.ts`, `src/fitur/kota
 ## Fase C: Yang membuatnya lebih enak dari Notion
 
 ### Tugas 13: Simpan lewat menu Share
-- [ ] CariDut muncul di menu Share Android untuk teks dan link
-- [ ] Link diambil dari teks yang bercampur kalimat lain
+- [x] CariDut muncul di menu Share Android untuk teks dan link
+- [x] Link diambil dari teks yang bercampur kalimat lain
 - [ ] Cek: tes unit pengambilan link; di HP, dari Share sampai tersimpan sekitar 5 detik, termasuk saat aplikasi tertutup
 
 Bergantung: 4 · Ukuran: S · File: `src/perangkat/share.ts`, `AndroidManifest.xml`
 Perlu kamu: hasil cek "Bagikan" di WhatsApp
 
 ### Tugas 14: Tawaran simpan link yang baru disalin
-- [ ] Membuka aplikasi setelah menyalin link memunculkan "Simpan link ini?"
-- [ ] Link yang sudah ditolak atau disimpan tidak ditawarkan lagi; isi selain link diabaikan dan tidak disimpan
+- [x] Membuka aplikasi setelah menyalin link memunculkan "Simpan link ini?"
+- [x] Link yang sudah ditolak atau disimpan tidak ditawarkan lagi; isi selain link diabaikan dan tidak disimpan
 - [ ] Cek: tes unit aturan penawaran; di HP, dari menyalin sampai tersimpan sekitar 5 detik
 
 Bergantung: 4 · Ukuran: S · File: `src/perangkat/clipboard.ts`, `src/fitur/kotak-masuk/TawaranSimpan.tsx`
 
 ### Tugas 15: Pengingat deadline
-- [ ] Pengingat H-3, H-1, dan 3 jam sebelumnya; yang waktunya sudah lewat dilewati
-- [ ] Mengubah deadline memperbarui pengingat; tugas dikumpulkan atau dihapus membatalkannya
-- [ ] Mengetuk notifikasi membuka tugasnya; tombol uji dari Tugas 5 dihapus
+- [x] Pengingat H-3, H-1, dan 3 jam sebelumnya; yang waktunya sudah lewat dilewati
+- [x] Mengubah deadline memperbarui pengingat; tugas dikumpulkan atau dihapus membatalkannya
+- [x] Mengetuk notifikasi membuka tugasnya; tombol uji dari Tugas 5 dihapus
 - [ ] Cek: tes unit jadwal dan pembatalan; di HP dengan deadline yang dekat
 
 Bergantung: 5, 10 · Ukuran: M · File: `src/fitur/tugas/pengingat.ts`, `src/perangkat/notifikasi.ts`, tesnya
 
 ### Tugas 16: Ringkasan pagi
-- [ ] Satu notifikasi setiap pagi, jamnya bisa diatur dan bisa dimatikan
-- [ ] Isinya tidak menyebut jumlah tugas yang mungkin sudah basi, cukup ajakan membuka aplikasi
+- [x] Satu notifikasi setiap pagi, jamnya bisa diatur dan bisa dimatikan
+- [x] Isinya tidak menyebut jumlah tugas yang mungkin sudah basi, cukup ajakan membuka aplikasi
 - [ ] Cek: tes unit penjadwalan; di HP selama 2 pagi
 
 Bergantung: 15 · Ukuran: S · File: `src/fitur/pengaturan/`, `src/perangkat/notifikasi.ts`
 
 ### Tugas 17: Halaman Hari Ini
-- [ ] Menampilkan kuliah hari ini, tugas terlambat, deadline 7 hari ke depan, dan jumlah isi Kotak Masuk
-- [ ] Status tugas bisa diganti langsung dari sini
-- [ ] Cek: tes unit pemilihan isi (pergantian hari dan minggu) dan tes alur
+- [x] Menampilkan kuliah hari ini, tugas terlambat, deadline 7 hari ke depan, dan jumlah isi Kotak Masuk
+- [x] Status tugas bisa diganti langsung dari sini
+- [x] Cek: tes unit pemilihan isi (pergantian hari dan minggu) dan tes alur
 
 Bergantung: 9, 11 · Ukuran: M · File: `src/fitur/hari-ini/`, tesnya
 
 ### Tugas 18: Pencarian
-- [ ] Mencari di judul tugas, nama matkul, label dan alamat link, serta catatan
-- [ ] Tetap berfungsi saat offline
-- [ ] Cek: tes unit pencarian dan tes alur membuka hasil
+- [x] Mencari di judul tugas, nama matkul, label dan alamat link, serta catatan
+- [x] Tetap berfungsi saat offline
+- [x] Cek: tes unit pencarian dan tes alur membuka hasil
 
 Bergantung: 9, 11 · Ukuran: S · File: `src/fitur/cari/cari.ts`, `src/fitur/cari/Cari.tsx`
 
