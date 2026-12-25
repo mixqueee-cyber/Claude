@@ -4,9 +4,9 @@ import {
   kembalikanLink,
   pantauKotakMasuk,
   simpanLink,
-  type LinkMasuk,
 } from '../../data/kotakMasuk';
 import { bacaLink } from '../../data/link';
+import type { LinkMasuk } from '../../data/tipe';
 
 const WAKTU = new Intl.DateTimeFormat('id-ID', {
   day: 'numeric',

@@ -1,7 +1,7 @@
 import { defineConfig } from '@playwright/test';
 
-const PORT = 4173;
-const HASIL_BUILD = 'node_modules/.cache/e2e';
+const PORT = Number(process.env.PORT_E2E ?? 4173);
+const HASIL_BUILD = '.cache/e2e';
 
 export default defineConfig({
   testDir: 'e2e',

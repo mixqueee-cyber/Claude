@@ -1,14 +1,6 @@
 import { collection, deleteDoc, doc, onSnapshot, orderBy, query, setDoc } from 'firebase/firestore';
 import { db } from './firebase';
-
-export type LinkMasuk = {
-  id: string;
-  url: string;
-  /** Teks asli yang ditempel, sebelum dirapikan menjadi url. */
-  teks: string;
-  disimpanPada: Date;
-  belumTerkirim: boolean;
-};
+import type { LinkMasuk } from './tipe';
 
 const koleksi = (uid: string) => collection(db, 'users', uid, 'kotakMasuk');
 
