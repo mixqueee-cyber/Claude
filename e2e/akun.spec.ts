@@ -28,7 +28,7 @@ test('tetap masuk setelah aplikasi ditutup, dan bisa keluar', async ({ page, con
 
   const dibukaLagi = await context.newPage();
   await dibukaLagi.goto('/');
-  await expect(dibukaLagi.getByRole('heading', { level: 1, name: 'Hari Ini' })).toBeVisible();
+  await expect(dibukaLagi.getByRole('navigation', { name: 'Utama' })).toBeVisible();
 
   await dibukaLagi.getByRole('link', { name: 'Pengaturan' }).click();
   await dibukaLagi.getByRole('button', { name: 'Keluar' }).click();

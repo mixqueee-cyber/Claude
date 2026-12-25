@@ -1,15 +1,17 @@
 import { expect, masuk, test } from './uji';
 
 const HALAMAN = ['Hari Ini', 'Tugas', 'Mata Kuliah', 'Kotak Masuk'];
+// Judul Hari Ini adalah nama harinya.
+const judul = (nama: string) => (nama === 'Hari Ini' ? /^(Senin|Selasa|Rabu|Kamis|Jumat|Sabtu|Minggu)$/ : nama);
 
 test('keempat halaman bisa dibuka dari menu', async ({ page, akun }) => {
   await masuk(page, akun);
-  await expect(page.getByRole('heading', { level: 1, name: 'Hari Ini' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: judul('Hari Ini') })).toBeVisible();
 
   const menu = page.getByRole('navigation', { name: 'Utama' });
   for (const nama of HALAMAN) {
     await menu.getByRole('link', { name: nama }).click();
-    await expect(page.getByRole('heading', { level: 1, name: nama })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1, name: judul(nama) })).toBeVisible();
     await expect(menu.getByRole('link', { name: nama })).toHaveAttribute('aria-current', 'page');
   }
 });

@@ -1,11 +1,11 @@
 import { useState } from 'react';
 import { idBaru } from '../../data/koleksi';
 import { jadikanTugas } from '../../data/kotakMasuk';
-import { namaLink } from '../../data/namaLink';
 import { useData } from '../../data/PenyediaData';
 import { simpanTugas } from '../../data/tugas';
 import { buka, kembali } from '../../halaman';
 import { useKabar, useTulis } from '../../ui/Kabar';
+import { usulNama } from '../kotak-masuk/teksLink';
 import { FormTugas } from './FormTugas';
 import type { IsiForm } from './kolomBerubah';
 
@@ -31,7 +31,7 @@ export function TugasBaru({ param }: { param: URLSearchParams }) {
         judul: '',
         matkulId: matkul.find((satu) => satu.id === param.get('matkul'))?.id ?? null,
         deadline: null,
-        link: asal ? [{ label: namaLink(asal.url), url: asal.url }] : [],
+        link: asal ? [{ label: usulNama(asal), url: asal.url }] : [],
         catatan: '',
       }}
       batal={() => kembali('#/tugas')}
