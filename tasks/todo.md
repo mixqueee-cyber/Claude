@@ -5,24 +5,24 @@ Urutan, alasan, dan risikonya ada di [plan.md](plan.md). Tugas dianggap selesai 
 ## Fase A: Bukti bahwa ini bisa jalan
 
 ### Tugas 1: Kerangka proyek dan navigasi 4 halaman
-- [ ] Hari Ini, Tugas, Mata Kuliah, dan Kotak Masuk bisa dibuka; menu di bawah untuk HP, di samping untuk laptop
-- [ ] Semua perintah web di SPEC (`dev`, `test`, `e2e`, `typecheck`, `build`) berjalan
-- [ ] Cek: tes alur membuka keempat halaman pada lebar 375 px dan 1280 px
+- [x] Hari Ini, Tugas, Mata Kuliah, dan Kotak Masuk bisa dibuka; menu di bawah untuk HP, di samping untuk laptop
+- [x] Semua perintah web di SPEC (`dev`, `test`, `e2e`, `typecheck`, `build`) berjalan
+- [x] Cek: tes alur membuka keempat halaman pada lebar 375 px dan 1280 px
 
 Bergantung: – · Ukuran: M · File: konfigurasi proyek, `src/App.tsx`, `src/ui/Navigasi.tsx`, `e2e/navigasi.spec.ts`
 
 ### Tugas 2: Login dan aturan akses data
-- [ ] Bisa masuk dan keluar dengan email dan password; tetap masuk setelah aplikasi ditutup
-- [ ] Pengguna lain dan pengguna tanpa login ditolak membaca maupun menulis
-- [ ] Cek: uji aturan akses di emulator, plus tes alur login
+- [x] Bisa masuk dan keluar dengan email dan password; tetap masuk setelah aplikasi ditutup
+- [x] Pengguna lain dan pengguna tanpa login ditolak membaca maupun menulis
+- [x] Cek: uji aturan akses di emulator, plus tes alur login
 
 Bergantung: 1 · Ukuran: M · File: `src/data/firebase.ts`, `src/fitur/akun/`, `firestore.rules`, `tests/aturan.test.ts`
 
 ### Tugas 3: Kotak Masuk, termasuk offline
-- [ ] Tempel link lalu simpan; tampil dengan waktu simpannya, bisa dibuka dan dihapus
-- [ ] Selain `http` dan `https` ditolak dengan pesan yang jelas
-- [ ] Link yang disimpan saat offline tetap ada setelah aplikasi dibuka ulang, dan terkirim saat online
-- [ ] Cek: tes unit pengenalan link, tes alur dengan jaringan dimatikan lalu dinyalakan
+- [x] Tempel link lalu simpan; tampil dengan waktu simpannya, bisa dibuka dan dihapus
+- [x] Selain `http` dan `https` ditolak dengan pesan yang jelas
+- [x] Link yang disimpan saat offline tetap ada setelah aplikasi dibuka ulang, dan terkirim saat online
+- [x] Cek: tes unit pengenalan link, tes alur dengan jaringan dimatikan lalu dinyalakan
 
 Bergantung: 2 · Ukuran: M · File: `src/data/kotakMasuk.ts`, `src/data/link.ts`, `src/fitur/kotak-masuk/`, tesnya
 

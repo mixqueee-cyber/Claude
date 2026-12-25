@@ -10,7 +10,7 @@ Dibangun per irisan utuh: setiap tugas menghasilkan sesuatu yang bisa dicoba, bu
 
 - **APK dan installer dibuat di GitHub Actions.** Lingkungan kerja ini tidak bisa mengunduh Android SDK (`dl.google.com` diblokir) maupun Electron dari GitHub. Kode web, tes, dan emulator Firebase tetap dijalankan di sini.
 - **Satu kunci tanda tangan APK yang tetap.** Kalau kuncinya berganti, Android menolak pembaruan dan aplikasi harus dihapus dulu. Kunci disimpan di GitHub Secrets, bukan di repo.
-- **Node.js 24 ke atas**, syarat Capacitor 9 dan alat uji aturan Firebase. Android minimal versi 8.0.
+- **Node.js 24 ke atas**, syarat Capacitor 9 dan alat uji aturan Firebase. Emulator Firebase juga butuh Java 25. Android minimal versi 8.0.
 - **Emulator Firebase dipakai selama pengembangan**, jadi Tugas 1–3 tidak menunggu proyek Firebase asli.
 - **Pendaftaran akun baru ditutup** setelah akunmu dibuat. Konfigurasi Firebase ikut terbawa di dalam aplikasi, sehingga yang melindungi data adalah aturan akses, bukan kerahasiaan konfigurasi.
 
