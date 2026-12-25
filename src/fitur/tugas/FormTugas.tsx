@@ -24,6 +24,8 @@ export function FormTugas({ judul: judulHalaman, awal, batal, simpan }: Isi) {
   const [catatan, setCatatan] = useState(awal.catatan);
   const [galat, setGalat] = useState<string>();
   const [galatWaktu, setGalatWaktu] = useState<string>();
+  // Mengosongkan tanggal yang tadinya terisi berarti menghapus deadline, bukan lupa mengisinya.
+  const [pernahBertanggal, setPernahBertanggal] = useState(awal.deadline !== null);
   const [terkirim, setTerkirim] = useState(false);
   const refJudul = useRef<HTMLInputElement>(null);
   const refTanggal = useRef<HTMLInputElement>(null);
@@ -46,7 +48,7 @@ export function FormTugas({ judul: judulHalaman, awal, batal, simpan }: Isi) {
     }
     // Tanggal yang belum lengkap terbaca kosong. Tanpa pemeriksaan ini deadline-nya hilang tanpa pesan.
     const belumLengkap = refTanggal.current?.validity.badInput || refJam.current?.validity.badInput;
-    if (belumLengkap || (waktu.jam && !waktu.tanggal)) {
+    if (belumLengkap || (waktu.jam && !waktu.tanggal && !pernahBertanggal)) {
       setGalatWaktu(belumLengkap ? 'Tanggal atau jamnya belum lengkap.' : 'Pilih tanggalnya juga, atau kosongkan jamnya.');
       refTanggal.current?.focus();
       return;
@@ -96,7 +98,8 @@ export function FormTugas({ judul: judulHalaman, awal, batal, simpan }: Isi) {
                   value={waktu.tanggal}
                   onChange={({ target: { value: tanggal } }) => {
                     setGalatWaktu(undefined);
-                    setWaktu(({ jam }) => ({ tanggal, jam: tanggal && (jam || JAM_BAWAAN) }));
+                    if (tanggal) setPernahBertanggal(true);
+                    setWaktu(({ jam }) => ({ tanggal, jam: jam || (tanggal && JAM_BAWAAN) }));
                   }}
                   className={ISIAN}
                 />
