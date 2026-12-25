@@ -40,7 +40,7 @@ function Rincian({ tugas }: { tugas: Tugas }) {
   function hapus() {
     tulis(hapusTugas(uid, tugas.id));
     kabari({
-      teks: `${tugas.judul} dihapus.`,
+      teks: 'Tugas dihapus.',
       aksi: { label: 'Urungkan', lakukan: () => tulis(kembalikanTugas(uid, tugas)) },
     });
     kembali('#/tugas');
@@ -57,7 +57,7 @@ function Rincian({ tugas }: { tugas: Tugas }) {
           {milik && (
             <a
               href={`#/matkul/${milik.id}`}
-              className="inline-flex min-h-11 items-center font-semibold underline decoration-tinta/30 decoration-2 underline-offset-4 hover:decoration-tinta"
+              className="inline-flex min-h-11 items-center py-1.5 font-semibold underline decoration-tinta/30 decoration-2 underline-offset-4 hover:decoration-tinta"
             >
               {milik.nama}
             </a>

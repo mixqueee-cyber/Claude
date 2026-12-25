@@ -20,7 +20,7 @@ export function TugasBaru({ param }: { param: URLSearchParams }) {
   function simpan(isiForm: IsiForm) {
     const isi = { ...isiForm, status: 'belum' } as const;
     tulis(asal ? jadikanTugas(uid, asal.id, id, isi) : simpanTugas(uid, id, isi));
-    kabari({ teks: `${isi.judul} tersimpan.`, aksi: { label: 'Lihat', lakukan: () => buka(`#/tugas/${id}`) } });
+    kabari({ teks: 'Tugas tersimpan.', aksi: { label: 'Lihat', lakukan: () => buka(`#/tugas/${id}`) } });
     kembali('#/tugas');
   }
 

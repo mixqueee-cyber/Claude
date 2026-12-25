@@ -98,11 +98,12 @@ export function FormTugas({ judul: judulHalaman, awal, batal, simpan }: Isi) {
             </Kolom>
           </div>
           <p className="mt-1 text-kecil text-redup">
-            {deadline ? deadlineLengkap(deadline) : 'Tanpa tanggal, tugas ini masuk ke kelompok Tanpa deadline.'}
+            {deadline ? deadlineLengkap(deadline) : 'Kalau jamnya tidak diisi, dipakai 23.59.'}
           </p>
         </div>
 
-        <fieldset>
+        {/* Tanpa min-w-0, alamat link yang panjang melebarkan fieldset melewati tepi layar. */}
+        <fieldset className="min-w-0">
           <legend className={link.length > 0 ? 'mb-1.5 font-semibold' : 'sr-only'}>Link</legend>
           <EditorTautan link={link} ubah={setLink} />
         </fieldset>

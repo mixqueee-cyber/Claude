@@ -105,7 +105,7 @@ function PilihanMatkul({ matkul, dipilih, pilih }: IsiPilihan) {
               title={satu.nama}
               onClick={() => pilih(satu.id)}
               style={gayaWarna(satu.warna)}
-              className={`${chip(aktif)} max-w-60`}
+              className={`${chip(aktif)} max-w-60 md:max-w-none`}
             >
               <span className="truncate">{satu.nama}</span>
             </button>

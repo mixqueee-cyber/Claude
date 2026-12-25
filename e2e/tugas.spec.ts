@@ -99,6 +99,24 @@ test('form yang dibuka langsung tetap berakhir di rincian', async ({ page, akun 
   await expect(page.getByText('SPSS')).toHaveCSS('font-weight', '700');
 });
 
+test('tugas yang dihapus di tempat lain selagi formnya terbuka tetap bisa disimpan', async ({ page, context, akun }) => {
+  await bukaTugas(page, akun);
+  await page.goto('/#/tugas/pitch/ubah');
+  await page.getByLabel('Judul').fill('Pitch deck final');
+
+  const lain = await context.newPage();
+  await lain.goto('/#/tugas');
+  await baris(lain, 'Pitch deck kelompok 4').getByRole('link').click();
+  await lain.getByRole('button', { name: 'Hapus tugas' }).click();
+  await expect.poll(() => bacaDokumen(akun.uid, 'tugas/pitch')).toBeNull();
+
+  await expect(page.getByLabel('Judul')).toHaveValue('Pitch deck final');
+  await page.getByRole('button', { name: 'Simpan tugas' }).click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Pitch deck final' })).toBeVisible();
+  await expect(page.getByRole('radio', { name: 'Dikerjakan' })).toBeChecked();
+  await expect(page.getByRole('link', { name: 'Canva' })).toBeVisible();
+});
+
 test('status diganti dengan satu ketukan dari daftar, dan bisa diurungkan', async ({ page, akun }) => {
   await bukaTugas(page, akun);
   await expect(tab(page, /Aktif/)).toHaveText('Aktif6');
@@ -224,11 +242,16 @@ test('tugas yang dibuat offline bertahan setelah aplikasi dibuka ulang', async (
   await expect(bagian(dibukaLagi, 'Hari ini')).toContainText('Hari ini23.59');
 });
 
-test('keempat tab muat di layar 360 px dan halaman tidak bergeser mendatar', async ({ page, akun }, info) => {
+test('di layar 360 px keempat tab muat dan tidak ada yang melewati tepi', async ({ page, akun }, info) => {
   test.skip(info.project.name !== 'hp');
   await page.setViewportSize({ width: 360, height: 740 });
   await bukaTugas(page, akun);
   const terakhir = (await tab(page, 'Dikumpulkan').boundingBox())!;
   expect(terakhir.x + terakhir.width).toBeLessThanOrEqual(360);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
+
+  await page.goto('/#/tugas/baru?dari=drive');
+  const namaLink = (await page.getByLabel(/^Nama link/).boundingBox())!;
+  expect(namaLink.x + namaLink.width).toBeLessThanOrEqual(360);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
 });
