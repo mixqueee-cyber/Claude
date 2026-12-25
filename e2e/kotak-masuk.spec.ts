@@ -1,7 +1,5 @@
 import type { Page } from '@playwright/test';
-import { expect, masuk, test } from './uji';
-
-const CLOUD = /127\.0\.0\.1:(8080|9099)/;
+import { CLOUD, expect, masuk, test } from './uji';
 
 async function simpan(page: Page, isi: string) {
   await page.getByRole('textbox', { name: 'Link' }).fill(isi);

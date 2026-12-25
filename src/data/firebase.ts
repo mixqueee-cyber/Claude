@@ -37,6 +37,6 @@ export const db = initializeFirestore(app, {
 
 // Ditulis lengkap supaya bagian ini terbuang dari versi rilis.
 if (import.meta.env.VITE_EMULATOR) {
-  connectAuthEmulator(auth, 'http://127.0.0.1:9099', { disableWarnings: true });
-  connectFirestoreEmulator(db, '127.0.0.1', 8080);
+  connectAuthEmulator(auth, `http://127.0.0.1:${env.VITE_PORT_AUTH}`, { disableWarnings: true });
+  connectFirestoreEmulator(db, '127.0.0.1', Number(env.VITE_PORT_FIRESTORE));
 }

@@ -4,6 +4,11 @@ import { buatAkunUji } from '../scripts/akun-uji.mjs';
 
 export { expect } from '@playwright/test';
 
+/** Semua alamat cloud tiruan. Dipakai untuk memutus aplikasi dari cloud tanpa memutus file aplikasinya. */
+export const CLOUD = new RegExp(
+  `127\\.0\\.0\\.1:(${process.env.VITE_PORT_FIRESTORE ?? '8080'}|${process.env.VITE_PORT_AUTH ?? '9099'})`,
+);
+
 export type Akun = { uid: string; email: string; password: string };
 
 // Setiap tes memakai akun baru, jadi datanya tidak bercampur.

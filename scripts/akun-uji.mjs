@@ -1,7 +1,8 @@
 // Membuat akun di emulator Auth. Tidak pernah menyentuh proyek Firebase asli.
 import { pathToFileURL } from 'node:url';
 
-const ALAMAT = 'http://127.0.0.1:9099/identitytoolkit.googleapis.com/v1/accounts:signUp?key=demo';
+const PORT = process.env.VITE_PORT_AUTH ?? '9099';
+const ALAMAT = `http://127.0.0.1:${PORT}/identitytoolkit.googleapis.com/v1/accounts:signUp?key=demo`;
 
 /**
  * @param {string} email

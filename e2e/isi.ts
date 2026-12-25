@@ -3,7 +3,8 @@ import type { IsiMatkul, IsiTugas, Jadwal } from '../src/data/tipe';
 /** Waktu yang dipakai data contoh: Jumat, 25 Desember 2026, 13.30 WIB. Pasang dengan `page.clock.setFixedTime`. */
 export const SEKARANG = new Date('2026-12-25T13:30:00+07:00');
 
-const DOKUMEN = 'http://127.0.0.1:8080/v1/projects/demo-caridut/databases/(default)/documents';
+const PORT = process.env.VITE_PORT_FIRESTORE ?? '8080';
+const DOKUMEN = `http://127.0.0.1:${PORT}/v1/projects/demo-caridut/databases/(default)/documents`;
 
 type Nilai = string | number | boolean | null | Date | Nilai[] | { [kunci: string]: Nilai };
 
