@@ -1,5 +1,6 @@
 package id.caridut.app;
 
+import android.content.Intent;
 import android.os.Bundle;
 import androidx.activity.EdgeToEdge;
 import androidx.activity.OnBackPressedCallback;
@@ -12,6 +13,11 @@ public class MainActivity extends BridgeActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        // Kalau Android mematikan aplikasi di latar belakang, membukanya lagi mengirim ulang intent yang lama.
+        // Tanpa ini, link yang sudah dibagikan tersimpan dua kali dan notifikasi lama membuka tugasnya lagi.
+        boolean dariRiwayat = (getIntent().getFlags() & Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY) != 0;
+        if (savedInstanceState != null || dariRiwayat) setIntent(new Intent(Intent.ACTION_MAIN));
+
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
 
