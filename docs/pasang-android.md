@@ -12,6 +12,10 @@ Tutup pendaftaran akun di Firebase: **Authentication → Settings → User actio
 2. Kalau muncul "Izinkan dari sumber ini", nyalakan untuk Pengelola File, lalu kembali dan ketuk **Pasang**.
 3. Tunggu pemeriksaan keamanan Xiaomi selesai, lalu buka aplikasinya dan masuk dengan email dan password yang kamu buat di Firebase.
 
+### Kalau muncul "HP ini perlu diperbarui dulu"
+
+Perbarui **Android System WebView** dan **Google Chrome** di Play Store, tutup CariDut dari daftar aplikasi terakhir, lalu buka lagi. CariDut butuh WebView versi 111 ke atas.
+
 ### Kalau ditolak karena pengembangnya belum terverifikasi
 
 Sejak 30 September 2026 Google menerapkan verifikasi pengembang di Indonesia. Ada tiga jalan:
