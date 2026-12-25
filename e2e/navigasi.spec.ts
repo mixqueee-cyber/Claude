@@ -1,9 +1,9 @@
-import { expect, test } from '@playwright/test';
+import { expect, masuk, test } from './uji';
 
 const HALAMAN = ['Hari Ini', 'Tugas', 'Mata Kuliah', 'Kotak Masuk'];
 
-test('keempat halaman bisa dibuka dari menu', async ({ page }) => {
-  await page.goto('/');
+test('keempat halaman bisa dibuka dari menu', async ({ page, akun }) => {
+  await masuk(page, akun);
   await expect(page.getByRole('heading', { level: 1, name: 'Hari Ini' })).toBeVisible();
 
   const menu = page.getByRole('navigation', { name: 'Utama' });
@@ -14,8 +14,8 @@ test('keempat halaman bisa dibuka dari menu', async ({ page }) => {
   }
 });
 
-test('tombol kembali dan muat ulang tetap di halaman yang benar', async ({ page }) => {
-  await page.goto('/');
+test('tombol kembali dan muat ulang tetap di halaman yang benar', async ({ page, akun }) => {
+  await masuk(page, akun);
   const menu = page.getByRole('navigation', { name: 'Utama' });
   await menu.getByRole('link', { name: 'Tugas' }).click();
   await menu.getByRole('link', { name: 'Kotak Masuk' }).click();
@@ -25,8 +25,8 @@ test('tombol kembali dan muat ulang tetap di halaman yang benar', async ({ page 
   await expect(page.getByRole('heading', { level: 1, name: 'Tugas' })).toBeVisible();
 });
 
-test('menu di bawah untuk HP dan di samping untuk laptop, tanpa geser mendatar', async ({ page }, info) => {
-  await page.goto('/');
+test('menu di bawah untuk HP dan di samping untuk laptop, tanpa geser mendatar', async ({ page, akun }, info) => {
+  await masuk(page, akun);
   const layar = page.viewportSize()!;
   const kotak = (await page.getByRole('navigation', { name: 'Utama' }).boundingBox())!;
 
