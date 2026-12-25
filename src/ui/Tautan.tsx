@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import { bacaLink } from '../data/link';
 import { hostRapi, namaLink } from '../data/namaLink';
 import type { Tautan } from '../data/tipe';
@@ -27,17 +28,32 @@ export function DaftarTautan({ link }: { link: Tautan[] }) {
 export function EditorTautan({ link, ubah }: { link: Tautan[]; ubah: (link: Tautan[]) => void }) {
   const [baru, setBaru] = useState('');
   const [galat, setGalat] = useState<string>();
+  const refBaru = useRef<HTMLInputElement>(null);
 
-  function tambah() {
+  function tambah(): boolean {
     const hasil = bacaLink(baru);
     if ('galat' in hasil) {
       setGalat(hasil.galat);
-      return;
+      return false;
     }
     ubah([...link, { label: namaLink(hasil.url), url: hasil.url }]);
     setBaru('');
     setGalat(undefined);
+    return true;
   }
+
+  // Link yang sudah ditempel tetapi belum ditekan "Tambah" ikut disimpan bersama formnya, bukan hilang diam-diam.
+  useEffect(() => {
+    const form = refBaru.current?.form;
+    function sebelumDikirim(event: Event) {
+      if (!baru.trim() || flushSync(tambah)) return;
+      event.preventDefault();
+      event.stopPropagation();
+      refBaru.current?.focus();
+    }
+    form?.addEventListener('submit', sebelumDikirim);
+    return () => form?.removeEventListener('submit', sebelumDikirim);
+  });
 
   return (
     <div className="space-y-3">
@@ -68,6 +84,7 @@ export function EditorTautan({ link, ubah }: { link: Tautan[]; ubah: (link: Taut
           <div className="flex gap-2">
             <input
               {...atribut}
+              ref={refBaru}
               type="text"
               inputMode="url"
               autoComplete="off"
