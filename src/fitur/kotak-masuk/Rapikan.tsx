@@ -107,7 +107,8 @@ function PilihTugas({ baru, tugas, matkul, pilih }: PilihanTugas) {
             {(atribut) => (
               <input
                 {...atribut}
-                type="search"
+                type="text"
+                inputMode="search"
                 autoComplete="off"
                 value={cari}
                 onChange={(event) => setCari(event.target.value)}

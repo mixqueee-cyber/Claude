@@ -147,9 +147,9 @@ function BarisLink({ link, rapikan, hapus }: { link: LinkMasuk; rapikan: () => v
       </div>
       <p className="text-kecil text-redup">
         <time dateTime={link.disimpanPada.toISOString()}>{waktuSimpan(link.disimpanPada, sekarang)}</time>
-        {link.belumTerkirim && ' · Menunggu internet'}
+        {link.belumTerkirim && <span className="block">Menunggu internet</span>}
       </p>
-      <div className="flex items-center gap-1 md:col-start-2 md:row-span-2 md:row-start-1">
+      <div className="mt-1 flex items-center gap-1 md:col-start-2 md:mt-0 md:row-span-2 md:row-start-1">
         <Tombol id={`rapikan-${link.id}`} aria-label={`Rapikan ${sebutan}`} onClick={rapikan}>
           Rapikan
         </Tombol>

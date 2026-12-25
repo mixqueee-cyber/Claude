@@ -213,3 +213,18 @@ test('lebih dari delapan tugas bisa dicari menurut judul atau matkulnya', async 
   await page.getByLabel('Cari tugas').fill('tidak ada');
   await expect(page.getByText('Tidak ada tugas yang cocok dengan “tidak ada”.')).toBeVisible();
 });
+
+test('link yang sudah ada di tujuan tidak menjadi ganda, dan tidak ikut hilang saat diurungkan', async ({ page, akun }) => {
+  const [lama] = SEMESTER.matkul!.etika!.link!;
+  const disimpanPada = SEKARANG;
+  await bukaDenganIsi(page, akun, { ...SEMESTER, kotakMasuk: { sama: { url: lama!.url, teks: lama!.url, disimpanPada } } });
+  await page.getByRole('button', { name: 'Rapikan Google Classroom' }).click();
+  await page.getByRole('tab', { name: 'Mata kuliah' }).click();
+  await page.getByRole('dialog').getByRole('button', { name: 'Etika Bisnis' }).click();
+  await expect.poll(() => bacaDokumen(akun.uid, 'kotakMasuk/sama')).toBeNull();
+  expect(await linkDiCloud(akun, 'matkul/etika')).toEqual([`Google Classroom → ${lama!.url}`]);
+
+  await page.getByRole('button', { name: 'Urungkan' }).click();
+  await expect.poll(() => bacaDokumen(akun.uid, 'kotakMasuk/sama')).not.toBeNull();
+  expect(await linkDiCloud(akun, 'matkul/etika')).toEqual([`Google Classroom → ${lama!.url}`]);
+});
