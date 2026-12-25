@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, type CSSProperties, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useRef, type CSSProperties, type ReactNode, type RefObject } from 'react';
 import type { Warna } from '../data/tipe';
 import { useHash } from '../halaman';
 import { Ikon, type NamaIkon } from './Ikon';
@@ -96,23 +96,23 @@ export function Halaman({ judul, keterangan, warna, kembali, tab, aksi, utama, l
 }
 
 const posisi = new Map<string, number>();
-let hashSebelumnya: string | undefined;
+let jalurSebelumnya: string | undefined;
 
 /** Pindah halaman mulai dari atas. Kembali dari rincian ke daftarnya melanjutkan posisi gulir terakhir. */
-function usePosisi(refJudul: React.RefObject<HTMLHeadingElement | null>) {
-  const hash = useHash();
+function usePosisi(refJudul: RefObject<HTMLHeadingElement | null>) {
+  // Parameter seperti ?tab= atau ?q= bukan perpindahan halaman, jadi gulir dan fokusnya dibiarkan.
+  const jalur = useHash().split('?', 1)[0]!;
   useLayoutEffect(() => {
-    const dari = hashSebelumnya;
-    hashSebelumnya = hash;
-    if (dari !== undefined && dari !== hash) {
-      const dariRincian = dari.startsWith(`${hash.split('?')[0]}/`);
-      window.scrollTo(0, dariRincian ? (posisi.get(hash) ?? 0) : 0);
+    const dari = jalurSebelumnya;
+    jalurSebelumnya = jalur;
+    if (dari !== undefined && dari !== jalur) {
+      window.scrollTo(0, dari.startsWith(`${jalur}/`) ? (posisi.get(jalur) ?? 0) : 0);
       refJudul.current?.focus({ preventScroll: true });
     }
-    const catat = () => posisi.set(hash, window.scrollY);
+    const catat = () => posisi.set(jalur, window.scrollY);
     window.addEventListener('scroll', catat, { passive: true });
     return () => window.removeEventListener('scroll', catat);
-  }, [hash, refJudul]);
+  }, [jalur, refJudul]);
 }
 
 /** Judul bagian di dalam lembaran. */

@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Samakan dengan src/gaya.css. -->
+<!-- Padanan warna di src/gaya.css. -->
 <resources>
-    <color name="latar">#F6F6F4</color>
-    <color name="aksen">#1D5C4A</color>
+    <color name="tinta">#222650</color>
+    <color name="kertas">#FFFFFF</color>
+    <color name="nangka">#FCEEAA</color>
+    <color name="jambu">#FFCBD7</color>
 </resources>
