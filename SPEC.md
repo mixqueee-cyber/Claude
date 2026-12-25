@@ -1,7 +1,7 @@
 # Spec: Kuliahku — V1
 
 > Nama "Kuliahku" hanya nama kerja, boleh diganti.
-> Status: **draf, menunggu persetujuan**. Belum ada kode sampai spec ini disetujui.
+> Status: **disetujui**. Rencana pengerjaan: [tasks/plan.md](tasks/plan.md).
 
 ## Tujuan
 
@@ -66,7 +66,7 @@ Semua data berada di bawah `users/{uid}/`.
 
 ## Teknologi
 
-Versi dicek di npm pada 23 Desember 2026.
+Versi dicek di npm pada 23 Desember 2026. Membutuhkan Node.js 24 ke atas, dan HP minimal Android 8.0. APK dan installer dibuat di GitHub Actions.
 
 | Bagian | Pilihan | Alasan |
 |---|---|---|
