@@ -117,8 +117,8 @@ function GrafikBeban({ beban, sekarang }: { beban: Beban[]; sekarang: Date }) {
   const dipilih = beban[sorot]!;
   return (
     <div>
-      {/* Melebar sampai dekat tepi kartu, supaya empat belas batangnya masih cukup lebar untuk jari. */}
-      <div className="-mx-3 flex items-end border-b border-garis sm:mx-0">
+      {/* Melebar sampai tepi kartu, supaya empat belas batangnya masih cukup lebar untuk jari. */}
+      <div className="-mx-4 flex items-end border-b border-garis sm:mx-0">
         {beban.map(({ tanggal, tugas }, nomor) => (
           <button
             key={nomor}
@@ -141,7 +141,7 @@ function GrafikBeban({ beban, sekarang }: { beban: Beban[]; sekarang: Date }) {
           </button>
         ))}
       </div>
-      <div aria-hidden="true" className="-mx-3 flex sm:mx-0 pt-1 text-[0.75rem]/tight text-redup font-stretch-[85%] tabular-nums">
+      <div aria-hidden="true" className="-mx-4 flex sm:mx-0 pt-1 text-[0.75rem]/tight text-redup font-stretch-[85%] tabular-nums">
         {beban.map(({ tanggal }, nomor) => (
           <span key={nomor} className={`min-w-0 flex-1 text-center ${nomor === sorot ? 'font-bold text-tinta' : ''}`}>
             {hariPendek(hariKe(tanggal))}

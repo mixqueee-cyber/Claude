@@ -67,7 +67,7 @@ Warna matkul: jambu, pepaya, nangka, melon, pandan, langit, telang, ubi. Untuk m
 ## Bentuk dan jarak
 
 - Sudut: `rounded-kecil` untuk label, `rounded-sedang` untuk tombol dan isian, `rounded-besar` untuk kartu dan map, `rounded-lembar` untuk lembaran.
-- Semua yang bisa diketuk minimal 44 × 44 px. Batang grafik boleh lebih sempit, minimal 24 px.
+- Semua yang bisa diketuk minimal 44 × 44 px. Batang grafik boleh lebih sempit, minimal 24 px di layar 375 px ke atas.
 - Jarak antarbagian lebih besar daripada jarak di dalam bagian.
 
 ## Komponen yang sudah ada

@@ -42,7 +42,7 @@ export function Masuk() {
       </div>
       <div className="flex text-(--tinta-pita) flex-1 flex-col justify-end px-5 pt-10 pb-34 md:flex-none">
         <h1 className="text-[3.5rem]/none font-extrabold font-stretch-[122%]">CariDut</h1>
-        <p className="mt-2 text-besar">Tugas, link, dan jadwal kuliahmu dalam satu map.</p>
+        <p className="mt-2 text-besar max-w-56 md:max-w-none">Tugas, link, dan jadwal kuliahmu dalam satu map.</p>
       </div>
       <TumpukanMap />
       <section className="relative z-1 bg-lembar px-5 pt-6 pb-[calc(2rem+env(safe-area-inset-bottom))] md:rounded-b-besar">
