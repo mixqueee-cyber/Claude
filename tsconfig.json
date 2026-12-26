@@ -16,5 +16,5 @@
     "allowJs": true,
     "noEmit": true
   },
-  "include": ["src", "tests", "e2e", "scripts", "desktop", "*.config.ts"]
+  "include": ["src", "pratinjau", "tests", "e2e", "scripts", "desktop", "*.config.ts"]
 }
