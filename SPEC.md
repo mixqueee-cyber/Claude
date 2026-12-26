@@ -57,8 +57,8 @@ Semua data berada di bawah `users/{uid}/`.
 
 | Koleksi | Isi |
 |---|---|
-| `matkul` | nama, dosen, warna, semester, jadwal (hari, mulai, selesai, ruang), daftar link, catatan |
-| `tugas` | judul, matkulId (boleh kosong), deadline (boleh kosong), status, daftar link, catatan |
+| `matkul` | nama, dosen, warna, stiker (kosong berarti mengikuti nama), semester, jadwal (hari, mulai, selesai, ruang), daftar link, catatan |
+| `tugas` | judul, matkulId (boleh kosong), deadline (boleh kosong), status, langkah (map per id: teks, selesai, urutan), daftar link, catatan |
 | `kotakMasuk` | url, teks asli, waktu disimpan |
 
 - Status tugas: `belum`, `dikerjakan`, `dikumpulkan`.
