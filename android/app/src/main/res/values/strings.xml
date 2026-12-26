@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">CariDut</string>
+    <string name="title_activity_main">CariDut</string>
+    <string name="package_name">id.caridut.app</string>
+    <string name="custom_url_scheme">id.caridut.app</string>
+</resources>

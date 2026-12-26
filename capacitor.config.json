@@ -1,0 +1,20 @@
+{
+  "appId": "id.caridut.app",
+  "appName": "CariDut",
+  "webDir": "dist",
+  "server": {
+    "errorPath": "perbarui.html"
+  },
+  "android": {
+    "minWebViewVersion": 111
+  },
+  "plugins": {
+    "SystemBars": {
+      "style": "LIGHT"
+    },
+    "LocalNotifications": {
+      "smallIcon": "ic_notifikasi",
+      "iconColor": "#222650"
+    }
+  }
+}

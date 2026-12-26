@@ -1,0 +1,38 @@
+# Dipakai oleh scripts/buat-installer.mjs dan desktop/uji/. Nomor versinya dari package.json.
+appId: id.caridut.desktop
+productName: CariDut
+
+directories:
+  buildResources: desktop
+  output: .cache/desktop
+
+files:
+  - desktop/main.mjs
+  - dist/**
+  # Semua pustaka web sudah digabung Vite ke dalam dist/.
+  - '!node_modules/**'
+extraMetadata:
+  main: desktop/main.mjs
+  description: Tugas, link, dan deadline kuliah
+  author: { name: CariDut }
+npmRebuild: false
+electronLanguages: [id, en-US]
+publish: null
+
+win:
+  target:
+    - target: nsis
+      arch: x64
+  icon: ikon.png
+  # Belum ada sertifikat, jadi Windows akan memberi peringatan. Lihat docs/pasang-laptop.md.
+  signExecutable: false
+
+nsis:
+  artifactName: CariDut-Setup-${version}.${ext}
+  oneClick: false
+  include: desktop/installer.nsh
+  installerLanguages: id_ID
+  language: '1057'
+  differentialPackage: false
+  # Hanya dibutuhkan pembaruan otomatis, yang tidak dipakai.
+  packElevateHelper: false

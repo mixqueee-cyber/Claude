@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dipakai Android 13 ke atas kalau ikon mengikuti warna tema HP. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:pathData="M31,45a4,4 0,0 1,4 -4h10a4,4 0,0 1,4 4v4h24a4,4 0,0 1,4 4v19a4,4 0,0 1,-4 4H35a4,4 0,0 1,-4 -4zM45,62.5l6.5,6.5L64,56.5"
+        android:strokeWidth="5"
+        android:strokeColor="#FFFFFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+</vector>

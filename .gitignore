@@ -1,0 +1,15 @@
+node_modules/
+dist/
+dist-pratinjau/
+.cache/
+test-results/
+playwright-report/
+*.log
+.env.local
+.env.*.local
+apk/
+installer/
+*.jks
+*.keystore
+*.p12
+*-kunci.json

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Map kuliah dengan tanda selesai. Bentuk yang sama dipakai di desktop/ikon.svg. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="@color/jambu"
+        android:pathData="M28,44a4,4 0,0 1,4 -4h25v-4a4,4 0,0 1,4 -4h15a4,4 0,0 1,4 4v36H28z" />
+    <path
+        android:fillColor="@color/kertas"
+        android:pathData="M28,46a4,4 0,0 1,4 -4h14a4,4 0,0 1,4 4v3h26a4,4 0,0 1,4 4v21a4,4 0,0 1,-4 4H32a4,4 0,0 1,-4 -4z" />
+    <path
+        android:pathData="M44,63.5l7.5,7.5L65.5,56"
+        android:strokeWidth="5.5"
+        android:strokeColor="@color/tinta"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+</vector>
