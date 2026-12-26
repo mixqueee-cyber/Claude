@@ -1,6 +1,12 @@
 # Rencana CariDut V2: Harian, Dashboard, Google Calendar
 
-Status: **usulan, menunggu persetujuan.** Belum ada kode yang diubah. Ditulis 26 Desember 2026.
+Status: **Fase 1 dan 2 selesai, menunggu penilaianmu di pratinjau.** Ditulis 26 Desember 2026.
+
+## Keputusan
+
+- **Hewan:** telur misterius berisi makhluk aneh yang diracik acak dari bagian-bagian (badan, tanduk, sayap, ekor, mata, corak, warna), dengan unsur naga lebih sering. Menggantikan usulan kucing, kelinci, dan kapibara.
+- **Kotak Masuk** pindah menjadi ikon di kanan atas.
+- **Google Calendar dibatalkan.** Kalender CariDut berdiri sendiri, dan tujuan akhirnya tetap aplikasi (APK dan installer). Fase 3 di bawah disimpan sebagai catatan kalau suatu saat dibutuhkan.
 
 ## Ringkasan
 
@@ -28,7 +34,8 @@ Kotak Masuk pindah menjadi ikon di kanan atas dengan jumlah link yang menunggu, 
 - Harinya berganti pukul 03.00, supaya yang begadang tidak kehilangan catatan hari itu.
 
 ### Hewan
-- Pilih satu di awal dan beri nama: kucing, kelinci, atau kapibara. Hewan lain terbuka dari level.
+- Pilih satu dari tiga telur di awal. Isinya baru ketahuan setelah menetas. Telur lain dibeli dengan koin, atau ditinggalkan makhluk yang sudah dewasa.
+- Peluang: 68% biasa, 25% langka, 7% ajaib. Setelah empat telur biasa berturut-turut, berikutnya pasti istimewa.
 - Tumbuh lewat lima tahap: telur (level 1), bayi (2), remaja (5), dewasa (10), bermahkota (20).
 - Setiap kebiasaan memberi **makanan** (menaikkan level) dan **koin** (membeli topi, kacamata, dan hiasan kamar).
 - Tugas kuliah ikut memberi: satu langkah checklist sedikit, mengumpulkan sebelum deadline lebih banyak.
@@ -69,7 +76,7 @@ Setiap grafik punya satu kalimat kesimpulan, misalnya "Kamis depan paling padat,
 
 **Selesai kalau** semua angka cocok dengan datanya, dan keadaan "data belum cukup" punya tampilan sendiri.
 
-## Fase 3: Website dan Google Calendar
+## Fase 3: Website dan Google Calendar (dibatalkan)
 
 ### Kenapa website lebih dulu
 Google menolak login dari WebView di dalam aplikasi, seperti yang dipakai APK sekarang ([sumber](https://developers.googleblog.com/2021/06/upcoming-security-changes-to-googles-oauth-2.0-authorization-endpoint.html)). Di APK dan di aplikasi laptop, login Google harus dibuat terpisah. Di website cukup satu kali untuk keduanya. Website juga bisa dipasang ke layar utama HP dan laptop, tidak perlu mengunduh exe, dan selalu versi terbaru.
@@ -111,9 +118,3 @@ Jadwal kuliah berulang butuh tanggal awal dan akhir semester, jadi ada pengatura
 ## Tidak dikerjakan di V2
 - Bermain dengan hewan teman, papan peringkat, dan membeli dengan uang sungguhan.
 - Kehadiran, nilai, dan IPK. Bisa menyusul, dan tempatnya nanti di Pantauan.
-
-## Yang perlu diputuskan
-1. Hewan pertama: kucing, kelinci, dan kapibara?
-2. Kotak Masuk pindah ke ikon di atas?
-3. Dibungkus sebagai website dulu, APK dan exe menyusul kalau masih perlu?
-4. Google Calendar dua arah seperti di atas, atau cukup CariDut → Google?

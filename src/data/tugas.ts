@@ -12,7 +12,10 @@ export function tambahLink(uid: string, id: string, tautan: Tautan): Promise<voi
 }
 
 export function ubahStatus(uid: string, id: string, status: StatusTugas): Promise<void> {
-  return updateDoc(dokumen(uid, 'tugas', id), { status });
+  return updateDoc(dokumen(uid, 'tugas', id), {
+    status,
+    dikumpulkanPada: status === 'dikumpulkan' ? new Date() : null,
+  });
 }
 
 export function hapusTugas(uid: string, id: string): Promise<void> {

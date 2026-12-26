@@ -4,6 +4,7 @@ import { DataGagal } from './fitur/akun/DataGagal';
 import { Masuk } from './fitur/akun/Masuk';
 import { useAkun } from './fitur/akun/useAkun';
 import { Cari } from './fitur/cari/Cari';
+import { Harian } from './fitur/harian/Harian';
 import { HariIni } from './fitur/hari-ini/HariIni';
 import { Jadwal } from './fitur/jadwal/Jadwal';
 import { KotakMasuk } from './fitur/kotak-masuk/KotakMasuk';
@@ -19,6 +20,7 @@ import { Navigasi } from './ui/Navigasi';
 const ISI: Record<IdHalaman, ComponentType<Rute>> = {
   'hari-ini': HariIni,
   jadwal: Jadwal,
+  harian: Harian,
   tugas: HalamanTugas,
   matkul: MataKuliah,
   'kotak-masuk': KotakMasuk,

@@ -2,8 +2,9 @@
 
 Aplikasi pribadi untuk kuliah sehari-hari: menyimpan link tugas, deadline, jadwal kelas, dan catatan. Jalan di HP Android dan laptop, tersinkron lewat cloud, dan tetap bisa dipakai tanpa internet.
 
-- **Hari Ini:** kuliah dan tugas yang perlu dikerjakan sekarang.
+- **Hari Ini:** kuliah dan tugas yang perlu dikerjakan sekarang, dan pantauan beberapa minggu.
 - **Jadwal:** kuliah seminggu penuh dan kalender deadline.
+- **Harian:** kebiasaan yang memberi makan makhluk aneh dari telur misterius.
 - **Tugas:** deadline, status, checklist, link, dan catatan, disaring per matkul.
 - **Mata Kuliah:** jadwal, link, dan catatan untuk tiap matkul.
 - **Kotak Masuk:** simpan link dulu, rapikan belakangan. Di HP bisa lewat menu Bagikan.

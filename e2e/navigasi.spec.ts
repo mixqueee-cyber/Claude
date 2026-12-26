@@ -1,10 +1,10 @@
 import { expect, masuk, test } from './uji';
 
-const HALAMAN = ['Hari Ini', 'Tugas', 'Mata Kuliah', 'Kotak Masuk'];
+const HALAMAN = ['Hari Ini', 'Jadwal', 'Harian', 'Tugas', 'Mata Kuliah'];
 // Judul Hari Ini adalah nama harinya.
 const judul = (nama: string) => (nama === 'Hari Ini' ? /^(Senin|Selasa|Rabu|Kamis|Jumat|Sabtu|Minggu)$/ : nama);
 
-test('keempat halaman bisa dibuka dari menu', async ({ page, akun }) => {
+test('kelima halaman bisa dibuka dari menu', async ({ page, akun }) => {
   await masuk(page, akun);
   await expect(page.getByRole('heading', { level: 1, name: judul('Hari Ini') })).toBeVisible();
 
@@ -20,7 +20,8 @@ test('tombol kembali dan muat ulang tetap di halaman yang benar', async ({ page,
   await masuk(page, akun);
   const menu = page.getByRole('navigation', { name: 'Utama' });
   await menu.getByRole('link', { name: 'Tugas' }).click();
-  await menu.getByRole('link', { name: 'Kotak Masuk' }).click();
+  await page.getByRole('link', { name: 'Kotak Masuk' }).click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Kotak Masuk' })).toBeVisible();
   await page.goBack();
   await expect(page.getByRole('heading', { level: 1, name: 'Tugas' })).toBeVisible();
   await page.reload();
@@ -45,4 +46,21 @@ test('menu di bawah untuk HP dan di samping untuk laptop, tanpa geser mendatar',
   }
   const lebarIsi = await page.evaluate(() => document.documentElement.scrollWidth);
   expect(lebarIsi).toBeLessThanOrEqual(layar.width);
+});
+
+test('tidak ada tombol di pita yang tertutup gambar', async ({ page, akun }) => {
+  await masuk(page, akun);
+  for (const jalur of ['hari-ini', 'jadwal', 'harian', 'tugas', 'matkul', 'kotak-masuk']) {
+    await page.goto(`/#/${jalur}`);
+    await page.waitForTimeout(600);
+    const tertutup = await page.getByRole('banner').evaluate((pita) =>
+      [...pita.querySelectorAll('a, button')]
+        .filter((tombol) => {
+          const { x, y, width, height } = tombol.getBoundingClientRect();
+          return width > 0 && !tombol.contains(document.elementFromPoint(x + width / 2, y + height / 2));
+        })
+        .map((tombol) => tombol.getAttribute('aria-label') ?? tombol.textContent),
+    );
+    expect(tertutup, jalur).toEqual([]);
+  }
 });

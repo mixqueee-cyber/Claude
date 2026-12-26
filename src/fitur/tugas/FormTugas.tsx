@@ -9,8 +9,8 @@ import { EditorTautan } from '../../ui/Tautan';
 import { Tombol } from '../../ui/Tombol';
 import { JAM_BAWAAN, dariIsian, deadlineLengkap, keIsian } from './deadline';
 
-/** Yang bisa diubah di form. Status dan langkah tidak termasuk, jadi mengubah tugas tidak pernah mengembalikan keduanya. */
-export type IsiForm = Omit<IsiTugas, 'status' | 'langkah'>;
+/** Yang bisa diubah di form. Kemajuannya tidak termasuk, jadi mengubah tugas tidak pernah mengembalikannya. */
+export type IsiForm = Omit<IsiTugas, 'status' | 'langkah' | 'dikumpulkanPada'>;
 
 type Isi = { judul: string; awal: IsiForm; batal: () => void; simpan: (isi: IsiForm) => void; /** Isian tambahan sebelum catatan. */ children?: ReactNode };
 

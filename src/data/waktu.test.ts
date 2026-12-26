@@ -20,7 +20,7 @@ const tugas = (id: string, deadline: Date | null, sisa: Partial<Tugas> = {}): Tu
   matkulId: null,
   deadline,
   status: 'belum',
-  langkah: [],
+  dikumpulkanPada: null, langkah: [],
   link: [],
   catatan: '',
   belumTerkirim: false,

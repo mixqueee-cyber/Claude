@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { version } from '../../../package.json';
 import { auth } from '../../data/firebase';
-import { useData } from '../../data/PenyediaData';
+import { useTertahan } from '../../data/PenyediaData';
 import { kembali } from '../../halaman';
 import { bisaNotifikasi, kirimUji, mintaIzin, statusIzin, type StatusIzin } from '../../perangkat/notifikasi';
 import { Dialog } from '../../ui/Dialog';
@@ -13,8 +13,7 @@ import { usePengaturanPengingat } from '../pengingat/pengaturan';
 import { PengaturanPengingat } from './PengaturanPengingat';
 
 export function Pengaturan() {
-  const { matkul, tugas, kotakMasuk } = useData();
-  const tertahan = [...matkul, ...tugas, ...kotakMasuk].filter(({ belumTerkirim }) => belumTerkirim).length;
+  const tertahan = useTertahan();
   const [bertanya, setBertanya] = useState(false);
 
   return (

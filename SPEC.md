@@ -26,11 +26,13 @@ Masalah yang diselesaikan:
 
 | Halaman | Isi | Aksi utama |
 |---|---|---|
-| **Hari Ini** (pembuka) | Kuliah hari ini, tugas terlambat, deadline 7 hari ke depan, jumlah isi Kotak Masuk | Tandai status, buka tugas |
+| **Hari Ini** (pembuka), tab Hari ini | Kuliah hari ini, tugas terlambat, deadline 7 hari ke depan, jumlah isi Kotak Masuk | Tandai status, buka tugas |
+| **Hari Ini**, tab Pantauan | Beban dua minggu ke depan, peta kebiasaan lima minggu, tugas tepat waktu per minggu, dan ringkasan per matkul | Buka tugas atau matkul |
+| **Harian** | Kebiasaan yang diatur sendiri, makhluk yang tumbuh dari kebiasaan dan tugas, kandang, telur, dan hiasan | Centang kebiasaan |
 | **Jadwal** | Kuliah seminggu digambar sesuai jamnya, dan kalender deadline sebulan | Buka matkul, tambah tugas di sebuah tanggal |
 | **Tugas** | Semua tugas, disaring per status dan matkul, diurutkan dari deadline terdekat | Tambah, ubah, cari tugas |
 | **Mata Kuliah** | Per matkul: jadwal, dosen, link penting, tugas, catatan | Tambah link atau tugas |
-| **Kotak Masuk** | Link yang disimpan cepat dan belum dirapikan | Pindahkan ke tugas atau matkul |
+| **Kotak Masuk** (ikon di kanan atas) | Link yang disimpan cepat dan belum dirapikan | Pindahkan ke tugas atau matkul |
 
 Di dalam tugas ada checklist langkah. Mencentang langkah pertama mengubah statusnya menjadi "Dikerjakan".
 
@@ -58,8 +60,14 @@ Semua data berada di bawah `users/{uid}/`.
 | Koleksi | Isi |
 |---|---|
 | `matkul` | nama, dosen, warna, stiker (kosong berarti mengikuti nama), semester, jadwal (hari, mulai, selesai, ruang), daftar link, catatan |
-| `tugas` | judul, matkulId (boleh kosong), deadline (boleh kosong), status, langkah (map per id: teks, selesai, urutan), daftar link, catatan |
+| `tugas` | judul, matkulId (boleh kosong), deadline (boleh kosong), status, langkah (map per id: teks, selesai, urutan), dikumpulkanPada, daftar link, catatan |
 | `kotakMasuk` | url, teks asli, waktu disimpan |
+| `rutinitas` | kebiasaan: nama, stiker, hari, waktu, bobot, target, arsip, urutan |
+| `harian/{tanggal}` | per kebiasaan: jumlah, makanan, koin, dan makhluk yang memakannya; bonus dari tugas |
+| `makhluk` | benih yang menentukan wujudnya, nama, menetas, kapan dipilih, harga, hiasan |
+| `hiasan` | hiasan yang sudah dibeli |
+
+Level dan koin dihitung dari `harian`, tidak pernah disimpan sebagai angka. Harinya berganti pukul 03.00.
 
 - Status tugas: `belum`, `dikerjakan`, `dikumpulkan`.
 - Setiap link punya `label` dan `url`. Hanya `http` dan `https` yang diterima.

@@ -73,7 +73,17 @@ const satu = (jenis: 'set' | 'update' | 'delete') => async (tujuan: Dokumen, bar
   kumpulan[jenis](tujuan, baru);
   await kumpulan.commit();
 };
-export const setDoc = satu('set');
+const gabungkan = (lama: Isi, baru: Isi): Isi => {
+  const hasil = { ...lama };
+  for (const [kunci, nilai] of Object.entries(baru)) {
+    const isian = nilai !== null && typeof nilai === 'object' && !Array.isArray(nilai) && !(nilai instanceof Date);
+    if (nilai === HAPUS) delete hasil[kunci];
+    else hasil[kunci] = isian ? gabungkan((lama[kunci] as Isi) ?? {}, nilai as Isi) : nilai;
+  }
+  return hasil;
+};
+export const setDoc = (tujuan: Dokumen, baru: Isi, pilihan?: { merge?: boolean }) =>
+  satu('set')(tujuan, pilihan?.merge ? gabungkan(ambil(tujuan.nama).get(tujuan.id) ?? {}, baru) : baru);
 export const updateDoc = satu('update');
 export const deleteDoc = satu('delete');
 

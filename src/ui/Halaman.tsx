@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, type CSSProperties, type ReactNode, type RefObject } from 'react';
+import { useData } from '../data/PenyediaData';
 import type { Warna } from '../data/tipe';
 import { useHash } from '../halaman';
 import { Ikon, type NamaIkon } from './Ikon';
@@ -14,12 +15,14 @@ type Isi = {
   kembali?: { nama: string; ke: () => void };
   /** Baris tab map dari `BarisTab`. */
   tab?: ReactNode;
-  /** Pengganti tombol cari dan pengaturan di kanan atas. */
+  /** Pengganti tombol Kotak Masuk, cari, dan pengaturan di kanan atas. */
   aksi?: ReactNode;
   /** Aksi utama. Mengambang di HP, di samping judul di laptop. */
   utama?: { teks: string; href: string; ikon?: NamaIkon };
   /** Gambar yang berdiri di tepi lembaran, atau di atas baris tab. Hanya hiasan. */
   gambar?: ReactNode;
+  /** Isi pita yang tinggi di bawah judul, misalnya kandang makhluk. */
+  panggung?: ReactNode;
   /** Stiker matkul di kanan pita. */
   stiker?: ReactNode;
   /** Isi memakai seluruh lebar laptop, misalnya untuk dua kolom. */
@@ -28,7 +31,7 @@ type Isi = {
 };
 
 /** Kerangka setiap halaman: pita berwarna di atas, tab map, lalu lembaran putih berisi konten. */
-export function Halaman({ judul, keterangan, warna, kembali, tab, aksi, utama, gambar, stiker, lebar, children }: Isi) {
+export function Halaman({ judul, keterangan, warna, kembali, tab, aksi, utama, gambar, panggung, stiker, lebar, children }: Isi) {
   const refJudul = useRef<HTMLHeadingElement>(null);
   usePosisi(refJudul);
 
@@ -45,7 +48,7 @@ export function Halaman({ judul, keterangan, warna, kembali, tab, aksi, utama, g
   return (
     <div className="flex min-h-dvh flex-col bg-(--pita) transition-colors duration-200 md:pl-52">
       <header
-        className={`relative flex flex-col px-4 pt-[calc(1.25rem+env(safe-area-inset-top))] md:px-8 ${gambar ? TINGGI_BERGAMBAR[tab ? 'tab' : 'polos'] : ''}`}
+        className={`relative flex flex-col px-4 pt-[calc(1.25rem+env(safe-area-inset-top))] md:px-8 ${gambar ? TINGGI_BERGAMBAR[tab || kembali ? 'tinggi' : 'polos'] : ''}`}
       >
         {kembali && (
           <button
@@ -62,16 +65,18 @@ export function Halaman({ judul, keterangan, warna, kembali, tab, aksi, utama, g
             <h1
               ref={refJudul}
               tabIndex={-1}
-              className={`font-extrabold text-balance font-stretch-[118%] ${panjang ? 'text-judul-panjang' : 'text-judul'}`}
+              className={`font-extrabold text-balance font-stretch-[118%] ${panjang ? 'text-judul-panjang' : 'text-judul max-sm:text-[min(2.125rem,8.3vw)]'}`}
             >
               {judul}
             </h1>
             {keterangan && <p className={gambar ? 'mt-1 max-w-[calc(100vw-13rem)] md:max-w-none' : 'mt-1'}>{keterangan}</p>}
           </div>
-          <div className="-mt-1 -mr-2 flex shrink-0 items-center md:mr-0 md:gap-1">
+          {/* Di atas gambar, supaya tombolnya selalu bisa ditekan walaupun gambarnya bersinggungan. */}
+          <div className="relative z-1 -mt-1 -mr-2 flex shrink-0 items-center md:mr-0 md:gap-1">
             {stiker}
             {aksi ?? (
               <>
+                <IkonKotakMasuk />
                 <TautanIkon ikon="cari" nama="Cari" href="#/cari" />
                 <TautanIkon ikon="pengaturan" nama="Pengaturan" href="#/pengaturan" />
               </>
@@ -88,9 +93,10 @@ export function Halaman({ judul, keterangan, warna, kembali, tab, aksi, utama, g
             )}
           </div>
         </div>
+        {panggung}
         {gambar && (
           <div
-            className={`gambar-halaman absolute right-3 w-38 md:w-50 ${utama ? 'md:right-60' : 'md:right-32'} ${tab ? 'bottom-11 md:bottom-0' : 'bottom-0'}`}
+            className={`gambar-halaman absolute right-3 w-38 md:w-50 ${utama ? 'md:right-74' : 'md:right-46'} ${tab ? 'bottom-11 md:bottom-0' : 'bottom-0'}`}
           >
             {gambar}
           </div>
@@ -110,7 +116,24 @@ export function Halaman({ judul, keterangan, warna, kembali, tab, aksi, utama, g
 }
 
 // Tinggi pita saat ada gambar, supaya kepala Dut tidak menabrak tombol cari dan pengaturan di HP.
-const TINGGI_BERGAMBAR = { polos: 'min-h-40 md:min-h-36', tab: 'min-h-50 md:min-h-37' } as const;
+const TINGGI_BERGAMBAR = { polos: 'min-h-40 md:min-h-36', tinggi: 'min-h-50 md:min-h-37' } as const;
+
+function IkonKotakMasuk() {
+  const jumlah = useData().kotakMasuk.length;
+  return (
+    <span className="relative">
+      <TautanIkon ikon="kotak-masuk" nama={jumlah > 0 ? `Kotak Masuk, ${jumlah} link` : 'Kotak Masuk'} href="#/kotak-masuk" />
+      {jumlah > 0 && (
+        <span
+          aria-hidden="true"
+          className="pantul pointer-events-none absolute top-0.5 right-0 grid h-4.5 min-w-4.5 place-items-center rounded-full bg-tinta px-1 text-[0.75rem]/none font-bold text-kertas tabular-nums"
+        >
+          {jumlah > 99 ? '99+' : jumlah}
+        </span>
+      )}
+    </span>
+  );
+}
 
 const posisi = new Map<string, number>();
 let jalurSebelumnya: string | undefined;

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useData } from '../../data/PenyediaData';
+import { beriBonusLangkah, cabutBonusLangkah, ID_AWAL, makhlukAktif } from '../../data/harian';
 import {
   centangLangkah,
   hapusLangkah,
@@ -9,7 +10,7 @@ import {
   ubahTeksLangkah,
 } from '../../data/langkah';
 import { stikerDari } from '../../data/stiker';
-import { hapusTugas, kembalikanTugas, tambahLink, ubahStatus } from '../../data/tugas';
+import { hapusTugas, kembalikanTugas, tambahLink } from '../../data/tugas';
 import type { StatusTugas, Tugas } from '../../data/tipe';
 import { useSekarang } from '../../data/waktu';
 import { kembali } from '../../halaman';
@@ -23,6 +24,7 @@ import { useKabar, useTulis } from '../../ui/Kabar';
 import { DaftarTautan } from '../../ui/Tautan';
 import { TautanIkon, TautanTombol, Tombol } from '../../ui/Tombol';
 import { IkonStatus, NAMA_STATUS } from '../../ui/Tugas';
+import { useGantiStatus } from '../../ui/useGantiStatus';
 import { deadlineLengkap, deadlineSingkat } from './deadline';
 
 const KEMBALI = { nama: 'Kembali', ke: () => kembali('#/tugas') };
@@ -46,18 +48,9 @@ function Rincian({ tugas }: { tugas: Tugas }) {
   const { uid, matkul } = useData();
   const tulis = useTulis();
   const kabari = useKabar();
+  const gantiStatus = useGantiStatus();
   const [menambahLink, setMenambahLink] = useState(false);
   const milik = matkul.find(({ id }) => id === tugas.matkulId);
-
-  function gantiStatus(status: StatusTugas) {
-    tulis(ubahStatus(uid, tugas.id, status));
-    if (status !== 'dikumpulkan') return;
-    kabari({
-      teks: 'Mantap, satu tugas selesai!',
-      rayakan: true,
-      aksi: { label: 'Urungkan', lakukan: () => tulis(ubahStatus(uid, tugas.id, tugas.status)) },
-    });
-  }
 
   function hapus() {
     tulis(hapusTugas(uid, tugas.id));
@@ -90,10 +83,10 @@ function Rincian({ tugas }: { tugas: Tugas }) {
         </span>
       }
     >
-      <PilihStatus nilai={tugas.status} ubah={gantiStatus} />
+      <PilihStatus nilai={tugas.status} ubah={(status) => gantiStatus(tugas, status)} />
 
       <div className="grid grid-cols-[minmax(0,1fr)] gap-x-12 lg:grid-cols-[minmax(0,1fr)_22rem]">
-        <Langkah tugas={tugas} kumpulkan={() => gantiStatus('dikumpulkan')} />
+        <Langkah tugas={tugas} kumpulkan={() => gantiStatus(tugas, 'dikumpulkan')} />
         <div className="lg:row-span-2">
           {tugas.deadline && (
             <Bagian judul="Deadline">
@@ -135,7 +128,7 @@ function Rincian({ tugas }: { tugas: Tugas }) {
 }
 
 function Langkah({ tugas, kumpulkan }: { tugas: Tugas; kumpulkan: () => void }) {
-  const { uid } = useData();
+  const { uid, harian, makhluk } = useData();
   const tulis = useTulis();
   const [mengubah, setMengubah] = useState(false);
   const { selesai, semua } = hitungLangkah(tugas);
@@ -166,7 +159,10 @@ function Langkah({ tugas, kumpulkan }: { tugas: Tugas; kumpulkan: () => void }) 
         }}
         ubahTeks={(id, teks) => tulis(ubahTeksLangkah(uid, tugas.id, id, teks))}
         hapus={(id) => tulis(hapusLangkah(uid, tugas.id, id))}
-        centang={(id, nilai) => tulis(centangLangkah(uid, tugas, id, nilai))}
+        centang={(id, nilai) => {
+          tulis(centangLangkah(uid, tugas, id, nilai));
+          tulis(nilai ? beriBonusLangkah(uid, id, makhlukAktif(makhluk)?.id ?? ID_AWAL) : cabutBonusLangkah(uid, harian, id));
+        }}
       >
         {semua > 0 && selesai === semua && tugas.status !== 'dikumpulkan' && (
           <div className="muncul mb-3 flex items-center gap-3 rounded-besar bg-abu py-2 pr-3 pl-2">

@@ -5,7 +5,7 @@ import { simpanMatkul } from '../../data/matkul';
 import { adaPerubahan } from '../../data/bandingkan';
 import { useData } from '../../data/PenyediaData';
 import { tulisPerubahan } from '../../data/perubahan';
-import { WARNA, type IsiMatkul, type Matkul, type Warna } from '../../data/tipe';
+import { STIKER, WARNA, type IsiMatkul, type Matkul, type Warna } from '../../data/tipe';
 import { kembali } from '../../halaman';
 import { Bagian, gayaWarna, Halaman } from '../../ui/Halaman';
 import { useTulis } from '../../ui/Kabar';
@@ -154,7 +154,7 @@ export function FormMatkul({ matkul }: { matkul?: Matkul }) {
             <PilihWarna nilai={isi.warna} ubah={(warna) => ubah({ warna })} />
           </div>
           <div className="md:col-span-2" style={gayaWarna(isi.warna)}>
-            <PilihStiker nilai={stikerDari(isi)} ubah={(stiker) => ubah({ stiker })} />
+            <PilihStiker pilihan={STIKER} nilai={stikerDari(isi)} ubah={(stiker) => ubah({ stiker })} />
           </div>
         </div>
 

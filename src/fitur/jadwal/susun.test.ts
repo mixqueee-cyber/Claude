@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'vitest';
+import { kunciTanggal } from '../../data/tanggal';
 import type { Jadwal, Matkul, Tugas } from '../../data/tipe';
-import { bacaTanggal, hariTampil, kisiBulan, kunciTanggal, mingguDari, rentangKisi, susunHari, tugasPerTanggal } from './susun';
+import { bacaTanggal, hariTampil, kisiBulan, mingguDari, rentangKisi, susunHari, tugasPerTanggal } from './susun';
 
 const matkul = (id: string, ...jadwal: [Jadwal['hari'], string, string][]) =>
   ({ id, nama: id, jadwal: jadwal.map(([hari, mulai, selesai]) => ({ hari, mulai, selesai, ruang: '' })) }) as Matkul;

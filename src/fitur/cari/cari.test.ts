@@ -8,7 +8,7 @@ const tugas = (id: string, sisa: Partial<Tugas> = {}): Tugas => ({
   matkulId: null,
   deadline: null,
   status: 'belum',
-  langkah: [],
+  dikumpulkanPada: null, langkah: [],
   link: [],
   catatan: '',
   belumTerkirim: false,

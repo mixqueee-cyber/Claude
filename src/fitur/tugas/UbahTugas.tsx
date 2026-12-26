@@ -22,8 +22,8 @@ export function UbahTugas({ id, param }: { id: string; param: URLSearchParams })
   function simpan(isi: IsiForm) {
     const kini = tugas.find((satu) => satu.id === id);
     const sebelum = keForm(awal!);
-    const { status, langkah } = kini ?? awal!;
-    const tulisUlang = () => simpanTugas(uid, id, { ...isi, status, langkah });
+    const { status, langkah, dikumpulkanPada } = kini ?? awal!;
+    const tulisUlang = () => simpanTugas(uid, id, { ...isi, status, langkah, dikumpulkanPada });
     if (!kini) tulis(tulisUlang());
     else if (adaPerubahan(sebelum, isi)) {
       tulis(tulisPerubahan(uid, 'tugas', id, { awal: sebelum, baru: isi, kini: keForm(kini), pulihkan: tulisUlang }));

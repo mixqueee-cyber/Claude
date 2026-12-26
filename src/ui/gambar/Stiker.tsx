@@ -1,5 +1,7 @@
 import type { CSSProperties, ReactNode } from 'react';
-import type { Stiker as NamaStiker } from '../../data/tipe';
+import type { Stiker as StikerMatkul, StikerHarian } from '../../data/tipe';
+
+export type NamaStiker = StikerMatkul | StikerHarian;
 
 // Digambar di kotak 64 x 64. Garis putih di sekelilingnya dibuat dari salinan gambar yang ditebalkan.
 const m = 'var(--gambar-merah)';
@@ -105,6 +107,85 @@ const GAMBAR: Record<NamaStiker, ReactNode> = {
       <path fill={h} d="M18 13c6-4 12-4 15 0 2 4-3 6-6 8-3 3 1 6-3 8-5 2-9-1-13-4 1-5 3-9 7-12zM40 25c5-3 10-1 13 2 0 6-3 12-8 15-5 0-4-5-6-8s-3-6 1-9z" />
       <path {...garis} d="M10 48c6 6 14 8 22 8s16-2 22-8" />
       <path {...garis} d="M32 56v4M23 60h18" />
+    </>
+  ),
+  air: (
+    <>
+      <path fill={p} d="M12 8h40l-5 46c0 4-3 5-6 5H23c-3 0-6-1-6-5z" />
+      <path fill={b} d="M14 24c6-4 12 3 18 0s12-3 18 0l-3 29c0 4-3 6-6 6H23c-3 0-6-2-6-6z" />
+      <path {...garis} stroke={p} d="M23 34l1 12" />
+      <path {...garis} stroke={m} strokeWidth={4.5} d="M36 26L43 3h8" />
+    </>
+  ),
+  apel: (
+    <>
+      <path fill={m} d="M32 18c6-6 24-6 25 11 1 14-10 29-18 29-4 0-5-2-7-2s-3 2-7 2C17 58 6 43 7 29 8 12 26 12 32 18z" />
+      <path {...garis} d="M32 18c0-6 1-9 4-13" />
+      <path fill={h} d="M35 13c4-9 13-9 17-6-2 7-10 11-17 6z" />
+      <path {...garis} stroke={p} d="M16 28c0-4 2-7 6-8" />
+    </>
+  ),
+  barbel: (
+    <>
+      <path fill={t} d="M12 29h40v7H12z" />
+      <rect fill={u} x="10" y="14" width="10" height="37" rx="4" />
+      <rect fill={u} x="44" y="14" width="10" height="37" rx="4" />
+      <rect fill={k} x="3" y="21" width="8" height="23" rx="3.5" />
+      <rect fill={k} x="53" y="21" width="8" height="23" rx="3.5" />
+    </>
+  ),
+  sepatu: (
+    <>
+      <path fill={o} d="M8 17c7 5 14 4 19-2 5 13 14 17 27 20 6 1 7 6 7 11H6c-3-9-1-20 2-29z" />
+      <path fill={p} d="M5 45h56c1 6-1 9-5 9H11c-5 0-7-3-6-9z" />
+      <path {...garis} stroke={p} d="M27 27l7-5M33 33l6-6" />
+      <path {...garis} d="M9 50h46" strokeWidth={2.5} />
+    </>
+  ),
+  bulan: (
+    <>
+      <path fill={k} d="M37 6a27 27 0 1 0 21 38A23 23 0 0 1 37 6z" />
+      <path fill={u} d="M48 9q1.5 5 6.5 6.5-5 1.5-6.5 6.5-1.5-5-6.5-6.5 5-1.5 6.5-6.5zM55 26q1 3 4 4-3 1-4 4-1-3-4-4 3-1 4-4z" />
+    </>
+  ),
+  pensil: (
+    <>
+      <path fill={k} d="M42 7l15 15-34 34-16 1 1-16z" />
+      <path fill={o} d="M49.5 14.5L57 22 23 56l-6-6z" />
+      <path fill={m} d="M42 7l4-3c2-2 5-2 7 0l7 7c2 2 2 5 0 7l-3 4z" />
+      <path fill={p} d="M8 41l15 15-16 1z" />
+      <path fill={t} d="M7.5 49l7 7.5-7 .5z" />
+    </>
+  ),
+  sapu: (
+    <>
+      <path {...garis} strokeWidth={5} stroke={o} d="M53 5L33 30" />
+      <path fill={h} d="M26 24l15 12-5 6-15-12z" />
+      <path fill={k} d="M21 30l15 12c-2 9-8 16-17 17-6-1-11-4-15-9 8-3 14-10 17-20z" />
+      <path {...garis} stroke={o} strokeWidth={2.8} d="M23 38c-3 7-7 12-12 16M29 43c-2 6-5 11-9 15" />
+    </>
+  ),
+  daun: (
+    <>
+      <path fill={h} d="M57 6c3 27-8 45-28 45C16 51 8 43 8 33 8 17 27 8 57 6z" />
+      <path {...garis} stroke={p} d="M46 17C32 23 22 32 15 44M31 27l-1-9M23 34l-9-3M33 27l10 3M25 34l10 5" strokeWidth={3} />
+      <path {...garis} d="M15 44c-3 5-5 9-6 14" />
+    </>
+  ),
+  hp: (
+    <>
+      <rect fill={t} x="15" y="4" width="34" height="56" rx="7" />
+      <rect fill={b} x="19" y="11" width="26" height="40" rx="2" />
+      <path fill={p} d="M26 24h12c3 0 4 2 4 4v5c0 3-2 4-4 4h-5l-5 5v-5h-2c-2 0-4-1-4-4v-5c0-2 1-4 4-4z" />
+      <path {...garis} stroke={m} strokeWidth={5} d="M8 12l48 42" />
+    </>
+  ),
+  bebek: (
+    <>
+      <path fill={k} d="M31 7c10 0 16 7 16 15 0 4-2 7-3 9 7 1 12-2 15-6 4 15-3 32-24 32H22C9 57 3 49 5 39c2-8 9-11 17-10-4-3-6-7-6-11C16 11 23 7 31 7z" />
+      <path fill={o} d="M17 19c-6-1-12 1-14 5 4 4 11 4 16 1z" />
+      <circle fill={t} cx="26" cy="17" r="3.2" />
+      <path {...garis} stroke={o} d="M24 42c4 7 14 8 21 1" />
     </>
   ),
   hati: (

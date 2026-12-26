@@ -1,12 +1,13 @@
 import { useRef, type KeyboardEvent } from 'react';
 import { useData } from '../../data/PenyediaData';
+import { kunciTanggal } from '../../data/tanggal';
 import type { Hari, Tugas } from '../../data/tipe';
 import { hariPendek, NAMA_HARI } from '../../data/waktu';
 import { gantiKe } from '../../halaman';
 import { gayaWarna } from '../../ui/Halaman';
 import { TautanTombol, Tombol, TombolIkon } from '../../ui/Tombol';
 import { BarisTugas } from '../../ui/Tugas';
-import { bacaTanggal, geserHari, kisiBulan, kunciTanggal, tugasPerTanggal } from './susun';
+import { bacaTanggal, geserHari, kisiBulan, tugasPerTanggal } from './susun';
 
 const BULAN = new Intl.DateTimeFormat('id-ID', { month: 'long', year: 'numeric' });
 const LENGKAP = new Intl.DateTimeFormat('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });

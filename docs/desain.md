@@ -4,7 +4,7 @@
 
 ## Aturan
 
-1. **Pita atas = tempat kamu berada.** Hari Ini kuning, Jadwal ungu, Tugas merah muda, Mata Kuliah hijau, Kotak Masuk biru. Saat membuka sebuah matkul atau tugasnya, pita memakai warna matkul itu. Cari dan Pengaturan netral.
+1. **Pita atas = tempat kamu berada.** Hari Ini kuning, Jadwal ungu, Harian biru keunguan, Tugas merah muda, Mata Kuliah hijau, Kotak Masuk biru. Saat membuka sebuah matkul atau tugasnya, pita memakai warna matkul itu. Cari dan Pengaturan netral.
 2. **Warna di lembaran = mata kuliah.** Tidak ada warna pastel yang dipakai sebagai hiasan di dalam lembaran.
 3. **Hanya satu warna keras: `bahaya`.** Dipakai untuk tugas yang terlambat dan tindakan menghapus.
 4. **Tinta biru tua** untuk semua teks dan satu tombol utama per layar.
@@ -20,6 +20,14 @@ Tokohnya **Dut**, map gendut dari ikon aplikasi. Semua gambar dibuat dari kode d
 - Layar kosong selalu bergambar: `santai` kalau memang belum ada isinya, `beres` kalau semuanya sudah selesai, `cari` kalau tidak ditemukan.
 - Warna `--gambar-*` hanya untuk gambar, tidak untuk tulisan atau tombol.
 - Gambar selalu hiasan dan tidak dibacakan pembaca layar. Semua keterangan harus tetap ada sebagai tulisan.
+
+## Makhluk
+
+Dirangkai di `src/ui/makhluk/Makhluk.tsx` dari benih di `src/data/makhluk.ts`. Semua badan berpusat di titik yang sama, jadi bagian baru cukup digambar sekali dan langsung cocok dengan semua badan. Menambah pilihan di **akhir** daftar pun mengubah wujud makhluk yang sudah ada, jadi jangan mengubah daftar itu setelah aplikasinya dipakai sungguhan.
+
+## Grafik
+
+Hanya di Pantauan. Setiap grafik dibuka dengan satu kalimat kesimpulan, dan rinciannya tampil di satu baris tetap di bawahnya saat diketuk atau ditunjuk. Warnanya `--grafik-*`, sudah diperiksa untuk buta warna. Merah `bahaya` tetap berarti telat.
 
 ## Huruf
 

@@ -155,7 +155,7 @@ test('saringan dan urutan daftar, tetap sama setelah pindah halaman', async ({ p
   await tab(page, 'Dikumpulkan').click();
   await expect(baris(page, 'Kuis bab 3')).toBeVisible();
 
-  await page.getByRole('navigation', { name: 'Utama' }).getByRole('link', { name: 'Kotak Masuk' }).click();
+  await page.getByRole('link', { name: 'Kotak Masuk, 3 link' }).click();
   await expect(page.getByRole('heading', { level: 1, name: 'Kotak Masuk' })).toBeVisible();
   await page.getByRole('navigation', { name: 'Utama' }).getByRole('link', { name: 'Tugas' }).click();
   await expect(tab(page, 'Dikumpulkan')).toHaveAttribute('aria-selected', 'true');

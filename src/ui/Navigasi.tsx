@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { useData } from '../data/PenyediaData';
+import { useTertahan } from '../data/PenyediaData';
 import { HALAMAN, type IdHalaman } from '../halaman';
 import { Ikon } from './Ikon';
 
@@ -53,8 +53,7 @@ export function Navigasi({ aktif }: { aktif: IdHalaman }) {
 
 /** Muncul hanya kalau ada perubahan yang benar-benar tertahan, bukan sekejap di setiap penyimpanan. */
 function StatusSinkron() {
-  const { matkul, tugas, kotakMasuk } = useData();
-  const jumlah = [...matkul, ...tugas, ...kotakMasuk].filter((satu) => satu.belumTerkirim).length;
+  const jumlah = useTertahan();
   const [tampil, setTampil] = useState(false);
 
   useEffect(() => {

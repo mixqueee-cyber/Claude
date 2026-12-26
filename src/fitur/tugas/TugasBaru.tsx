@@ -23,7 +23,7 @@ export function TugasBaru({ param }: { param: URLSearchParams }) {
   const tanggal = bacaTanggal(param.get('tanggal'));
 
   function simpan(isiForm: IsiForm) {
-    const isi = { ...isiForm, status: 'belum', langkah } as const;
+    const isi = { ...isiForm, status: 'belum', dikumpulkanPada: null, langkah } as const;
     tulis(asal ? jadikanTugas(uid, asal, id, isi) : simpanTugas(uid, id, isi));
     kabari({ teks: 'Tugas tersimpan.', aksi: { label: 'Lihat', lakukan: () => buka(`#/tugas/${id}`) } });
     kembali('#/tugas');

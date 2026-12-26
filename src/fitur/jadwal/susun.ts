@@ -1,3 +1,4 @@
+import { kunciTanggal } from '../../data/tanggal';
 import type { Hari, Matkul, Tugas } from '../../data/tipe';
 import { hariKe, jadwalPada, urutkanTugas, type Kelas } from '../../data/waktu';
 
@@ -56,12 +57,6 @@ export function susunHari(matkul: Matkul[], hari: Hari, mulaiKisi: number): Kota
   }
   return kotak;
 }
-
-const duaAngka = (angka: number) => String(angka).padStart(2, '0');
-
-/** "2026-12-30", menurut tanggal setempat. */
-export const kunciTanggal = (tanggal: Date) =>
-  `${String(tanggal.getFullYear()).padStart(4, '0')}-${duaAngka(tanggal.getMonth() + 1)}-${duaAngka(tanggal.getDate())}`;
 
 /** Kebalikan `kunciTanggal`. Tanggal yang tidak ada di kalender, seperti 31 Februari, menghasilkan `null`. */
 export function bacaTanggal(teks: string | null): Date | null {

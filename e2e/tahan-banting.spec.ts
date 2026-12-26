@@ -119,7 +119,7 @@ test('nama panjang tidak pernah melebarkan halaman, dan menu selalu terlihat', a
   const nama = 'Perencanaan-Pembangunan-Wilayah-dan-Kota-Berkelanjutan-Lanjutan-Semester-Genap';
   await siapkan(page, akun);
   await isiAkun(akun.uid, { matkul: { etika: { ...SEMESTER.matkul!.etika!, nama } } });
-  for (const jalur of ['hari-ini', 'jadwal', 'jadwal?tab=kalender&tanggal=2026-12-26', 'tugas', 'tugas/makalah', 'tugas/makalah/ubah', 'matkul', 'matkul/etika', 'matkul/etika?tab=jadwal', 'matkul/etika/ubah', 'kotak-masuk', 'cari?q=perencanaan', 'pengaturan']) {
+  for (const jalur of ['hari-ini', 'jadwal', 'jadwal?tab=kalender&tanggal=2026-12-26', 'tugas', 'tugas/makalah', 'tugas/makalah/ubah', 'matkul', 'matkul/etika', 'matkul/etika?tab=jadwal', 'matkul/etika/ubah', 'hari-ini?tab=pantauan', 'harian', 'harian?tab=kandang', 'harian/baru', 'harian/atur', 'kotak-masuk', 'cari?q=perencanaan', 'pengaturan']) {
     await page.goto(`/#/${jalur}`);
     await page.waitForTimeout(150);
     expect(await page.evaluate(() => document.documentElement.scrollWidth), jalur).toBe(360);

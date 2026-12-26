@@ -12,7 +12,7 @@ const tugas = (id: string, deadline: Date | null, status: Tugas['status'] = 'bel
   matkulId: null,
   deadline,
   status,
-  langkah: [],
+  dikumpulkanPada: null, langkah: [],
   link: [],
   catatan: '',
   belumTerkirim: false,

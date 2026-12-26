@@ -1,20 +1,31 @@
 import type { ReactNode } from 'react';
 import { useData } from '../../data/PenyediaData';
 import { hariKe, namaHari, useSekarang } from '../../data/waktu';
+import { gantiKe, type Rute } from '../../halaman';
+import { BarisTab, PanelTab, type Tab } from '../../ui/BarisTab';
 import { Adegan, adeganWaktu } from '../../ui/gambar/Adegan';
 import { Bagian, Halaman } from '../../ui/Halaman';
 import { Ikon } from '../../ui/Ikon';
 import { TautanTombol } from '../../ui/Tombol';
 import { BarisTugas } from '../../ui/Tugas';
+import { KartuHarian } from './KartuHarian';
 import { Kuliah } from './Kuliah';
+import { Pantauan } from './Pantauan';
 import { perluDikerjakan, ringkasHari } from './pilih';
 
 const TANGGAL = new Intl.DateTimeFormat('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
 
 /** Layar pembuka: apa yang harus dihadiri dan dikerjakan hari ini. */
-export function HariIni() {
+type IdTab = 'hari-ini' | 'pantauan';
+const TAB: Tab<IdTab>[] = [
+  { id: 'hari-ini', judul: 'Hari ini' },
+  { id: 'pantauan', judul: 'Pantauan' },
+];
+
+export function HariIni({ param }: Rute) {
   const { matkul, tugas } = useData();
   const sekarang = useSekarang();
+  const tab: IdTab = param.get('tab') === 'pantauan' ? 'pantauan' : 'hari-ini';
   const baruMulai = matkul.length === 0 && tugas.length === 0;
 
   return (
@@ -29,17 +40,32 @@ export function HariIni() {
       warna="nangka"
       gambar={<Adegan nama={adeganWaktu(sekarang)} />}
       lebar
+      tab={
+        <BarisTab
+          nama="Rentang"
+          tab={TAB}
+          aktif={tab}
+          pilih={(baru) => gantiKe(baru === 'pantauan' ? '#/hari-ini?tab=pantauan' : '#/hari-ini')}
+        />
+      }
     >
-      <div className="grid grid-cols-[minmax(0,1fr)] gap-x-12 lg:grid-cols-2">
-        {baruMulai ? (
-          <MulaiDariSini />
+      <PanelTab aktif={tab}>
+        {tab === 'pantauan' ? (
+          <Pantauan sekarang={sekarang} />
         ) : (
-          <>
-            <Kuliah sekarang={sekarang} />
-            <PerluDikerjakan sekarang={sekarang} />
-          </>
+          <div className="grid grid-cols-[minmax(0,1fr)] gap-x-12 lg:grid-cols-2">
+            {baruMulai ? (
+              <MulaiDariSini />
+            ) : (
+              <>
+                <KartuHarian sekarang={sekarang} />
+                <Kuliah sekarang={sekarang} />
+                <PerluDikerjakan sekarang={sekarang} />
+              </>
+            )}
+          </div>
         )}
-      </div>
+      </PanelTab>
     </Halaman>
   );
 }
@@ -103,7 +129,11 @@ function MulaiDariSini() {
       <Langkah
         judul="Selamatkan link yang tercecer"
         aksi={
-          kotakMasuk.length > 0 ? <BarisKotakMasuk /> : <TautanTombol href="#/kotak-masuk">Simpan link pertama</TautanTombol>
+          kotakMasuk.length > 0 ? (
+            <BarisKotakMasuk />
+          ) : (
+            <TautanTombol href="#/kotak-masuk">Simpan link pertama</TautanTombol>
+          )
         }
       >
         Tempel link dari grup WhatsApp atau Google Classroom ke Kotak Masuk. Merapikannya bisa belakangan.

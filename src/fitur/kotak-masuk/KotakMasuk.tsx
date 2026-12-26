@@ -6,11 +6,12 @@ import { namaLink } from '../../data/namaLink';
 import { useData } from '../../data/PenyediaData';
 import type { LinkMasuk } from '../../data/tipe';
 import { useSekarang } from '../../data/waktu';
+import { kembali } from '../../halaman';
 import { Adegan } from '../../ui/gambar/Adegan';
 import { Halaman, Kosong } from '../../ui/Halaman';
 import { useKabar, useTulis } from '../../ui/Kabar';
 import { ISIAN, Kolom } from '../../ui/Kolom';
-import { Tombol, TombolIkon } from '../../ui/Tombol';
+import { TautanIkon, Tombol, TombolIkon } from '../../ui/Tombol';
 import { Rapikan, type Tujuan } from './Rapikan';
 import { alamatRapi, kalimatDari, usulNama, waktuSimpan } from './teksLink';
 
@@ -57,6 +58,13 @@ export function KotakMasuk() {
     <Halaman
       judul="Kotak Masuk"
       warna="langit"
+      kembali={{ nama: 'Kembali', ke: () => kembali('#/hari-ini') }}
+      aksi={
+        <>
+          <TautanIkon ikon="cari" nama="Cari" href="#/cari" />
+          <TautanIkon ikon="pengaturan" nama="Pengaturan" href="#/pengaturan" />
+        </>
+      }
       gambar={<Adegan nama="kotak-masuk" />}
       keterangan={kotakMasuk.length > 0 ? `${kotakMasuk.length} link menunggu dirapikan` : 'Semua link sudah rapi'}
     >

@@ -1,9 +1,18 @@
 import { bacaLink } from './link';
 import {
+  BOBOT,
+  HIASAN,
   STIKER,
+  STIKER_HARIAN,
+  WAKTU,
   WARNA,
+  type CatatanHarian,
+  type Hadiah,
   type Hari,
+  type HiasanMilik,
+  type IsiMakhluk,
   type IsiMatkul,
+  type IsiRutinitas,
   type IsiTugas,
   type Jadwal,
   type Langkah,
@@ -77,6 +86,7 @@ export function bacaTugas(id: string, isi: Mentah): IsiTugas & { id: string } {
     matkulId: teks(isi.matkulId) || null,
     deadline: tanggal(isi.deadline),
     status: STATUS.find((status) => status === isi.status) ?? 'belum',
+    dikumpulkanPada: tanggal(isi.dikumpulkanPada),
     langkah: bacaLangkah(isi.langkah),
     link: daftar(isi.link, bacaTautan),
     catatan: teks(isi.catatan),
@@ -87,4 +97,65 @@ export function bacaLinkMasuk(id: string, isi: Mentah): Omit<LinkMasuk, 'belumTe
   const hasil = bacaLink(teks(isi.url));
   if (!('url' in hasil)) return null;
   return { id, url: hasil.url, teks: teks(isi.teks), disimpanPada: tanggal(isi.disimpanPada) ?? new Date(0) };
+}
+
+const angka = (nilai: unknown) => (typeof nilai === 'number' && Number.isFinite(nilai) && nilai > 0 ? nilai : 0);
+
+const salahSatu = <T extends string>(pilihan: readonly T[], nilai: unknown): T | undefined =>
+  pilihan.find((satu) => satu === nilai);
+
+export function bacaRutinitas(id: string, isi: Mentah): (IsiRutinitas & { id: string }) | null {
+  if (!teks(isi.nama)) return null;
+  const hari = Array.isArray(isi.hari) ? ([1, 2, 3, 4, 5, 6, 7] as const).filter((satu) => (isi.hari as unknown[]).includes(satu)) : [];
+  return {
+    id,
+    nama: teks(isi.nama),
+    stiker: salahSatu(STIKER_HARIAN, isi.stiker) ?? 'hati',
+    hari: hari.length > 0 ? [...hari] : [1, 2, 3, 4, 5, 6, 7],
+    waktu: salahSatu(WAKTU, isi.waktu) ?? 'bebas',
+    bobot: salahSatu(BOBOT, isi.bobot) ?? 'sedang',
+    target: Math.max(1, Math.floor(angka(isi.target))),
+    arsip: isi.arsip === true,
+    urutan: angka(isi.urutan),
+  };
+}
+
+const bacaHadiah = (isi: Mentah): Hadiah => ({ makanan: angka(isi.makanan), koin: angka(isi.koin), untuk: teks(isi.untuk) });
+
+function petakan<T>(nilai: unknown, baca: (isi: Mentah) => T): Record<string, T> {
+  if (typeof nilai !== 'object' || nilai === null) return {};
+  return Object.fromEntries(
+    Object.entries(nilai).flatMap(([kunci, isi]) =>
+      typeof isi === 'object' && isi !== null ? [[kunci, baca(isi as Mentah)] as const] : [],
+    ),
+  );
+}
+
+export function bacaHarian(id: string, isi: Mentah): CatatanHarian | null {
+  if (!/^\d{4}-\d\d-\d\d$/.test(id)) return null;
+  return {
+    id,
+    isi: petakan(isi.isi, (satu) => ({ ...bacaHadiah(satu), jumlah: angka(satu.jumlah) })),
+    bonus: petakan(isi.bonus, bacaHadiah),
+  };
+}
+
+export function bacaMakhluk(id: string, isi: Mentah): (IsiMakhluk & { id: string }) | null {
+  if (!teks(isi.benih)) return null;
+  const didapat = tanggal(isi.didapat) ?? new Date(0);
+  return {
+    id,
+    benih: teks(isi.benih),
+    nama: teks(isi.nama),
+    menetas: isi.menetas === true,
+    didapat,
+    dipilihPada: tanggal(isi.dipilihPada) ?? didapat,
+    harga: angka(isi.harga),
+    hiasan: salahSatu(HIASAN, isi.hiasan) ?? null,
+  };
+}
+
+export function bacaHiasan(id: string, isi: Mentah): HiasanMilik | null {
+  const nama = salahSatu(HIASAN, id);
+  return nama ? { id: nama, harga: angka(isi.harga) } : null;
 }

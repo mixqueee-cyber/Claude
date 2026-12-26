@@ -5,12 +5,12 @@ import type { Warna } from './data/tipe';
 export const HALAMAN = [
   { id: 'hari-ini', judul: 'Hari Ini', warna: 'nangka' },
   { id: 'jadwal', judul: 'Jadwal', warna: 'ubi' },
+  { id: 'harian', judul: 'Harian', warna: 'telang' },
   { id: 'tugas', judul: 'Tugas', warna: 'jambu' },
   { id: 'matkul', judul: 'Mata Kuliah', warna: 'pandan' },
-  { id: 'kotak-masuk', judul: 'Kotak Masuk', warna: 'langit' },
 ] as const satisfies readonly { id: string; judul: string; warna: Warna }[];
 
-export type IdHalaman = (typeof HALAMAN)[number]['id'] | 'cari' | 'pengaturan';
+export type IdHalaman = (typeof HALAMAN)[number]['id'] | 'kotak-masuk' | 'cari' | 'pengaturan';
 
 /**
  * `#/tugas/abc/ubah?dari=cari` menjadi `{ halaman: 'tugas', bagian: ['abc', 'ubah'], param }`.
@@ -18,7 +18,7 @@ export type IdHalaman = (typeof HALAMAN)[number]['id'] | 'cari' | 'pengaturan';
  */
 export type Rute = { halaman: IdHalaman; bagian: string[]; param: URLSearchParams };
 
-const LAINNYA: readonly string[] = ['cari', 'pengaturan'];
+const LAINNYA: readonly string[] = ['kotak-masuk', 'cari', 'pengaturan'];
 
 export function uraiHash(hash: string): Rute {
   const [jalur = '', cari = ''] = hash.replace(/^#\/?/, '').split('?', 2);

@@ -21,6 +21,7 @@ describe('bacaTugas', () => {
       matkulId: 'm1',
       deadline: new Date('2026-12-26T16:59:00Z'),
       status: 'dikerjakan',
+      dikumpulkanPada: null,
       langkah: [{ id: 'a', teks: 'Cari jurnal', selesai: true, urutan: 1 }],
       link: [{ label: 'Soal', url: 'https://contoh.id/a' }],
       catatan: 'APA',
@@ -34,7 +35,7 @@ describe('bacaTugas', () => {
       matkulId: null,
       deadline: null,
       status: 'belum',
-      langkah: [],
+      dikumpulkanPada: null, langkah: [],
       link: [],
       catatan: '',
     });

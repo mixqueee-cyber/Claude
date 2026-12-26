@@ -1,7 +1,7 @@
 import { collection, doc, onSnapshot, type FirestoreError } from 'firebase/firestore';
 import { db } from './firebase';
 
-export type NamaKoleksi = 'matkul' | 'tugas' | 'kotakMasuk';
+export type NamaKoleksi = 'matkul' | 'tugas' | 'kotakMasuk' | 'rutinitas' | 'harian' | 'makhluk' | 'hiasan';
 
 export const koleksi = (uid: string, nama: NamaKoleksi) => collection(db, 'users', uid, nama);
 export const dokumen = (uid: string, nama: NamaKoleksi, id: string) => doc(koleksi(uid, nama), id);

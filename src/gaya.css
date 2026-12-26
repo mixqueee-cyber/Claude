@@ -40,6 +40,13 @@
   --gambar-ungu: oklch(0.72 0.115 306);
   --gambar-oranye: oklch(0.79 0.13 58);
 
+  /* Grafik di Pantauan. Sudah diperiksa untuk buta warna dan kontras di atas putih, jangan diganti tanpa diperiksa lagi. */
+  --grafik-utama: oklch(0.55 0.15 272);
+  --grafik-1: oklch(0.745 0.105 272);
+  --grafik-2: oklch(0.62 0.145 272);
+  --grafik-3: oklch(0.49 0.14 272);
+  --grafik-4: oklch(0.34 0.105 272);
+
   --shadow-*: initial;
 
   --radius-*: initial;
@@ -418,6 +425,10 @@
     transform-origin: top;
     animation: tumbuh 0.38s cubic-bezier(0.2, 1, 0.35, 1) backwards;
   }
+  .tumbuh-naik {
+    transform-origin: bottom;
+    animation: tumbuh 0.45s cubic-bezier(0.2, 1, 0.35, 1) backwards;
+  }
   .tempel {
     animation: tempel 0.42s cubic-bezier(0.3, 1.5, 0.5, 1) backwards;
     animation-delay: 0.12s;
@@ -540,6 +551,138 @@
   }
   100% {
     transform: translate(calc(var(--x) * 1.15), calc(var(--y) + 90px)) rotate(calc(var(--putar) * 1.6));
+    opacity: 0;
+  }
+}
+
+/* Makhluk di halaman Harian. Sama seperti Dut: bergerak belasan detik, lalu diam. */
+@layer components {
+  .makhluk * {
+    transform-box: view-box;
+  }
+  .napas-makhluk {
+    transform-origin: 70px 132px;
+    animation: napas 3.2s ease-in-out 6;
+  }
+  .melayang-makhluk {
+    animation: melayang-makhluk 3.4s ease-in-out 6;
+  }
+  .kedip-makhluk {
+    transform-origin: 70px 56px;
+    animation: kedip 4.4s 4;
+  }
+  .kepak {
+    animation: kepak 1.1s ease-in-out 16;
+  }
+  .kepak.kiri {
+    animation-name: kepak-kiri;
+  }
+  .kibas {
+    animation: kibas 1.8s ease-in-out 10;
+  }
+  .api-roket {
+    transform-box: fill-box;
+    transform-origin: top;
+    animation: api 0.28s ease-in-out 60 alternate;
+  }
+  .ayun-mahkota {
+    animation: ayun-mahkota 2.6s ease-in-out 7;
+  }
+  .telur {
+    transform-origin: 70px 132px;
+    animation: goyang-telur 4.5s ease-in-out 4;
+  }
+  .telur-gelisah {
+    transform-origin: 70px 132px;
+    animation: gelisah 1.4s ease-in-out 12;
+  }
+  .sedang-menetas {
+    transform-origin: 50% 94%;
+    animation: gelisah 0.32s ease-in-out 4;
+  }
+  .senang {
+    transform-origin: 50% 94%;
+    animation: senang 0.55s cubic-bezier(0.3, 1.4, 0.5, 1);
+  }
+  .naik-hilang {
+    animation: naik-hilang 1.1s ease-out forwards;
+  }
+}
+
+@keyframes melayang-makhluk {
+  50% {
+    transform: translateY(-6px);
+  }
+}
+@keyframes kepak {
+  50% {
+    transform: rotate(-16deg);
+  }
+}
+@keyframes kepak-kiri {
+  50% {
+    transform: rotate(16deg);
+  }
+}
+@keyframes kibas {
+  50% {
+    transform: rotate(-9deg);
+  }
+}
+@keyframes api {
+  to {
+    transform: scaleY(1.35);
+  }
+}
+@keyframes ayun-mahkota {
+  50% {
+    transform: translate(70px, 0) translateY(-4px) translateX(-70px);
+  }
+}
+@keyframes goyang-telur {
+  0%,
+  70%,
+  100% {
+    transform: rotate(0);
+  }
+  78% {
+    transform: rotate(-5deg);
+  }
+  86% {
+    transform: rotate(5deg);
+  }
+  93% {
+    transform: rotate(-3deg);
+  }
+}
+@keyframes gelisah {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  20%,
+  60% {
+    transform: rotate(-7deg);
+  }
+  40%,
+  80% {
+    transform: rotate(7deg);
+  }
+}
+@keyframes senang {
+  30% {
+    transform: scale(1.08, 0.88);
+  }
+  60% {
+    transform: translateY(-14px) scale(0.96, 1.06);
+  }
+}
+@keyframes naik-hilang {
+  15% {
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-46px);
     opacity: 0;
   }
 }

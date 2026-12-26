@@ -1,4 +1,4 @@
-import type { Hari, IsiMatkul, IsiTugas, Jadwal } from '../src/data/tipe';
+import type { CatatanHarian, Hari, IsiMakhluk, IsiMatkul, IsiRutinitas, IsiTugas, Jadwal } from '../src/data/tipe';
 
 // Bentuknya sama dengan yang tersimpan di cloud: langkah sebagai map per id.
 const keDokumen = ({ langkah, ...isi }: IsiTugas) => ({
@@ -10,6 +10,9 @@ export type Data = {
   matkul: Record<string, IsiMatkul>;
   tugas: Record<string, ReturnType<typeof keDokumen>>;
   kotakMasuk: Record<string, { url: string; teks: string; disimpanPada: Date }>;
+  rutinitas: Record<string, IsiRutinitas>;
+  harian: Record<string, Omit<CatatanHarian, 'id'>>;
+  makhluk: Record<string, IsiMakhluk>;
 };
 
 /** Data contoh yang selalu terasa "minggu ini": kuliah hari ini ada tiga, dan deadline dihitung dari sekarang. */
@@ -30,9 +33,39 @@ export function contoh(): Data {
   const langkah = (...teks: string[]) =>
     teks.map((satu, nomor) => ({ id: `l${nomor}`, teks: satu.replace(/^x /, ''), selesai: satu.startsWith('x '), urutan: nomor + 1 }));
   const tugas = (judul: string, matkulId: string | null, deadline: Date | null, status: IsiTugas['status'], sisa: Partial<IsiTugas> = {}) => keDokumen({
-    judul, matkulId, deadline, status, langkah: [], link: [], catatan: '', ...sisa,
+    judul, matkulId, deadline, status, dikumpulkanPada: null, langkah: [], link: [], catatan: '', ...sisa,
   });
+  const kebiasaan = (nama: string, stiker: IsiRutinitas['stiker'], waktu: IsiRutinitas['waktu'], target: number, urutan: number): IsiRutinitas => ({
+    nama, stiker, waktu, target, urutan, hari: [1, 2, 3, 4, 5, 6, 7], bobot: 'sedang', arsip: false,
+  });
+  const rutinitas = {
+    air: kebiasaan('Minum 8 gelas air', 'air', 'bebas', 8, 1),
+    baca: kebiasaan('Baca 10 menit', 'buku', 'malam', 1, 2),
+    olahraga: kebiasaan('Olahraga', 'barbel', 'pagi', 1, 3),
+    catatan: kebiasaan('Rapikan catatan kuliah', 'pensil', 'siang', 1, 4),
+  };
+  // Lima minggu ke belakang, dengan beberapa hari bolong. Tiga hari terakhir dimakan telur yang baru.
+  const harian: Data['harian'] = {};
+  for (let mundur = 35; mundur >= 0; mundur--) {
+    const tanggal = pada(-mundur);
+    const kunci = [tanggal.getFullYear(), tanggal.getMonth() + 1, tanggal.getDate()].map((n) => String(n).padStart(2, '0')).join('-');
+    const untuk = mundur <= 3 ? 'baru' : 'awal';
+    const isi: CatatanHarian['isi'] = {};
+    Object.entries(rutinitas).forEach(([id, { target }], nomor) => {
+      const jadi = mundur === 0 ? nomor === 2 : Math.abs(Math.sin(mundur * 12.9 + nomor * 78.2) * 43758.5) % 1 > 0.27 && mundur !== 12;
+      if (jadi) isi[id] = { jumlah: target, makanan: 10, koin: 2, untuk };
+      else if (mundur === 0 && id === 'air') isi[id] = { jumlah: 3, makanan: 0, koin: 0, untuk };
+    });
+    harian[kunci] = { isi, bonus: {} };
+  }
+
   return {
+    rutinitas,
+    harian,
+    makhluk: {
+      awal: { benih: 'contoh-3', nama: 'Moci', menetas: true, didapat: pada(-36), dipilihPada: pada(-36), harga: 0, hiasan: null },
+      baru: { benih: 'contoh-6', nama: '', menetas: false, didapat: pada(-4), dipilihPada: pada(-4), harga: 0, hiasan: null },
+    },
     matkul: {
       etika: matkul('Etika Bisnis', 'Ratna Wulandari, M.M.', 'pepaya', [kelas(0, '08:00', '09:40', 'R. 304'), kelas(2, '13:00', '14:40', 'R. 304')], {
         link: [
@@ -60,9 +93,16 @@ export function contoh(): Data {
       regresi: tugas('Laporan praktikum regresi', 'statistika', pada(3, '08:00'), 'belum'),
       pitch: tugas('Pitch deck kelompok 4', 'wirausaha', pada(5, '10:00'), 'dikerjakan', { langkah: langkah('x Bagi tugas', 'Isi slide 1 sampai 4', 'Latihan presentasi'), link: [{ label: 'Canva', url: 'https://www.canva.com/design/contoh' }] }),
       ringkasan: tugas('Ringkasan bab 7 sampai 9 beserta latihan soal', 'akuntansi', pada(17), 'belum'),
+      vocab: tugas('Vocabulary log', 'inggris', pada(5, '16:00'), 'belum'),
+      neraca: tugas('Latihan neraca lajur', 'akuntansi', pada(9), 'belum'),
       buku: tugas('Kembalikan buku ke perpustakaan', null, null, 'belum'),
-      kuis: tugas('Kuis bab 3', 'statistika', pada(-7, '10:00'), 'dikumpulkan'),
-      esai: tugas('Esai refleksi', 'etika', pada(-14), 'dikumpulkan'),
+      kuis: tugas('Kuis bab 3', 'statistika', pada(-7, '10:00'), 'dikumpulkan', { dikumpulkanPada: pada(-7, '09:20') }),
+      esai: tugas('Esai refleksi', 'etika', pada(-14), 'dikumpulkan', { dikumpulkanPada: pada(-15, '20:10') }),
+      jurnal: tugas('Jurnal penyesuaian', 'akuntansi', pada(-9), 'dikumpulkan', { dikumpulkanPada: pada(-8, '07:15') }),
+      survei: tugas('Survei pelanggan', 'wirausaha', pada(-20), 'dikumpulkan', { dikumpulkanPada: pada(-21, '15:00') }),
+      listening: tugas('Listening practice 4', 'inggris', pada(-22), 'dikumpulkan', { dikumpulkanPada: pada(-23, '19:00') }),
+      kontrak: tugas('Analisis kontrak dagang', 'hukum', pada(-29), 'dikumpulkan', { dikumpulkanPada: pada(-27, '21:00') }),
+      presentasi: tugas('Presentasi bab 1', 'etika', pada(-30, '09:00'), 'dikumpulkan', { dikumpulkanPada: pada(-31, '22:00') }),
     },
     kotakMasuk: {
       form: { url: 'https://forms.gle/contoh', teks: 'https://forms.gle/contoh', disimpanPada: pada(0, '09:12') },

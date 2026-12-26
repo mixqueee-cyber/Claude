@@ -1,3 +1,4 @@
+import { kunciTanggal } from '../../data/tanggal';
 import type { CSSProperties } from 'react';
 import { useData } from '../../data/PenyediaData';
 import { stikerDari } from '../../data/stiker';
@@ -8,7 +9,7 @@ import { Stiker } from '../../ui/gambar/Stiker';
 import { gayaWarna, Kosong } from '../../ui/Halaman';
 import { penggal } from '../../ui/suku';
 import { TautanTombol } from '../../ui/Tombol';
-import { hariTampil, kunciTanggal, mingguDari, rentangKisi, susunHari, tugasPerTanggal, type Kotak } from './susun';
+import { hariTampil, mingguDari, rentangKisi, susunHari, tugasPerTanggal, type Kotak } from './susun';
 
 /** Seluruh kuliah dalam satu minggu, digambar sesuai jamnya. Semua hari muat di layar HP tanpa digeser. */
 export function Mingguan({ sekarang }: { sekarang: Date }) {

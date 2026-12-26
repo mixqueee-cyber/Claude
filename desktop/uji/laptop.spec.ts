@@ -50,7 +50,7 @@ const menu = (halaman: Page) => halaman.getByRole('navigation', { name: 'Utama' 
 const daftar = (halaman: Page) => halaman.getByRole('list', { name: 'Link tersimpan' }).getByRole('listitem');
 
 async function bukaKotakMasuk(halaman: Page) {
-  await menu(halaman).getByRole('link', { name: 'Kotak Masuk' }).click();
+  await halaman.getByRole('link', { name: /^Kotak Masuk/ }).click();
 }
 
 async function simpan(halaman: Page, url: string) {
@@ -159,10 +159,11 @@ test('semua halaman tampil tanpa ada yang diblokir CSP', async ({ laptop, akun }
   });
   await halaman.reload();
   await isiFormMasuk(halaman, akun);
-  for (const nama of ['Hari Ini', 'Tugas', 'Mata Kuliah', 'Kotak Masuk']) {
+  for (const nama of ['Hari Ini', 'Jadwal', 'Harian', 'Tugas', 'Mata Kuliah']) {
     await menu(halaman).getByRole('link', { name: nama }).click();
     await expect(menu(halaman).getByRole('link', { name: nama })).toHaveAttribute('aria-current', 'page');
   }
+  await bukaKotakMasuk(halaman);
   await expect(daftar(halaman)).toHaveCount(3);
   await expect.poll(() => halaman.evaluate(() => document.fonts.check('16px "Anek Latin"'))).toBe(true);
   expect(diblokir).toEqual([]);

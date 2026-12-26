@@ -1,6 +1,5 @@
 import { useId } from 'react';
-import { STIKER, type Stiker as NamaStiker } from '../../data/tipe';
-import { Stiker } from './Stiker';
+import { Stiker, type NamaStiker } from './Stiker';
 
 const NAMA: Record<NamaStiker, string> = {
   buku: 'Buku',
@@ -14,17 +13,29 @@ const NAMA: Record<NamaStiker, string> = {
   laptop: 'Laptop',
   palet: 'Palet',
   globe: 'Globe',
-  hati: 'Jantung',
+  hati: 'Hati',
+  air: 'Air minum',
+  apel: 'Apel',
+  barbel: 'Barbel',
+  sepatu: 'Sepatu',
+  bulan: 'Bulan',
+  pensil: 'Pensil',
+  sapu: 'Sapu',
+  daun: 'Daun',
+  hp: 'HP disimpan',
+  bebek: 'Bebek mandi',
 };
 
-/** Memilih gambar tempel matkul. Yang terpilih di awal mengikuti namanya. */
-export function PilihStiker({ nilai, ubah }: { nilai: NamaStiker; ubah: (stiker: NamaStiker) => void }) {
+type Isi<T extends NamaStiker> = { pilihan: readonly T[]; nilai: T; ubah: (stiker: T) => void };
+
+/** Memilih gambar tempel. Bungkus dengan `gayaWarna` untuk warna kotaknya. */
+export function PilihStiker<T extends NamaStiker>({ pilihan, nilai, ubah }: Isi<T>) {
   const nama = useId();
   return (
     <fieldset className="min-w-0">
       <legend className="mb-1.5 font-semibold">Stiker</legend>
       <div className="grid grid-cols-6 gap-1.5 md:grid-cols-12">
-        {STIKER.map((satu) => (
+        {pilihan.map((satu) => (
           <label
             key={satu}
             title={NAMA[satu]}

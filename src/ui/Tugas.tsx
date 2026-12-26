@@ -1,11 +1,10 @@
 import { useData } from '../data/PenyediaData';
-import { ubahStatus } from '../data/tugas';
 import type { StatusTugas, Tugas } from '../data/tipe';
 import { jamDari, labelDeadline, tanggalPendek } from '../data/waktu';
 import { hitungLangkah } from '../data/langkah';
 import { Kemajuan } from './DaftarLangkah';
-import { useKabar, useTulis } from './Kabar';
 import { LabelMatkul } from './Matkul';
+import { useGantiStatus } from './useGantiStatus';
 
 export const NAMA_STATUS: Record<StatusTugas, string> = {
   belum: 'Belum',
@@ -42,9 +41,7 @@ export function IkonStatus({ status }: { status: StatusTugas }) {
 
 /** Mengganti status dengan satu ketukan: belum, dikerjakan, dikumpulkan, lalu kembali ke belum. */
 export function TombolStatus({ tugas }: { tugas: Tugas }) {
-  const { uid } = useData();
-  const tulis = useTulis();
-  const kabari = useKabar();
+  const gantiStatus = useGantiStatus();
   const berikutnya = BERIKUTNYA[tugas.status];
 
   return (
@@ -53,15 +50,7 @@ export function TombolStatus({ tugas }: { tugas: Tugas }) {
       aria-label={`${tugas.judul}: ${NAMA_STATUS[tugas.status].toLowerCase()}. Tandai ${NAMA_STATUS[berikutnya].toLowerCase()}`}
       title={`Tandai ${NAMA_STATUS[berikutnya].toLowerCase()}`}
       className="grid size-11 shrink-0 place-items-center rounded-sedang transition-[scale] hover:bg-abu active:scale-80"
-      onClick={() => {
-        tulis(ubahStatus(uid, tugas.id, berikutnya));
-        if (berikutnya !== 'dikumpulkan') return;
-        kabari({
-          teks: `${tugas.judul} ditandai dikumpulkan.`,
-          rayakan: true,
-          aksi: { label: 'Urungkan', lakukan: () => tulis(ubahStatus(uid, tugas.id, tugas.status)) },
-        });
-      }}
+      onClick={() => gantiStatus(tugas, berikutnya)}
     >
       <span key={tugas.status} className="pantul">
         <IkonStatus status={tugas.status} />

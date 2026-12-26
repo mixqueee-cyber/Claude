@@ -32,7 +32,7 @@ function buatTugas(isi: Partial<Tugas> = {}): Tugas {
     matkulId: 'manajemen',
     deadline: DEADLINE,
     status: 'belum',
-    langkah: [],
+    dikumpulkanPada: null, langkah: [],
     link: [],
     catatan: '',
     belumTerkirim: false,
