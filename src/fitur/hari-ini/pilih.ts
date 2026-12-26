@@ -1,5 +1,13 @@
 import type { Hari, Matkul, Tugas } from '../../data/tipe';
-import { hariKe, jadwalPada, kelompokkanTugas, type JudulKelompok, type Kelas } from '../../data/waktu';
+import {
+  hariKe,
+  jadwalPada,
+  keadaanKelas,
+  kelompokkanTugas,
+  selisihHari,
+  type JudulKelompok,
+  type Kelas,
+} from '../../data/waktu';
 
 const MENDESAK: readonly JudulKelompok[] = ['Terlambat', 'Hari ini', 'Besok', '7 hari ke depan'];
 
@@ -19,4 +27,16 @@ export function kuliahBerikutnya(matkul: Matkul[], sekarang: Date): (Kelas & { j
     if (pertama) return { ...pertama, jarak };
   }
   return undefined;
+}
+
+/** Satu kalimat pembuka: sisa kuliah hari ini, lalu yang paling mendesak dari tugas. */
+export function ringkasHari(matkul: Matkul[], tugas: Tugas[], sekarang: Date): string {
+  const sisa = jadwalPada(matkul, hariKe(sekarang)).filter(({ jadwal }) => keadaanKelas(jadwal, sekarang) !== 'selesai');
+  const aktif = tugas.filter(({ status, deadline }) => status !== 'dikumpulkan' && deadline);
+  const telat = aktif.filter(({ deadline }) => deadline! < sekarang).length;
+  const hariIni = aktif.filter(({ deadline }) => deadline! >= sekarang && selisihHari(sekarang, deadline!) === 0).length;
+
+  const kuliah = sisa.length > 0 ? `${sisa.length} kuliah lagi` : '';
+  const kerja = telat > 0 ? `${telat} tugas telat` : hariIni > 0 ? `${hariIni} deadline hari ini` : '';
+  return [kuliah, kerja].filter(Boolean).join(', ') || 'Hari ini santai';
 }

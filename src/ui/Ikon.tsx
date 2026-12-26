@@ -1,5 +1,6 @@
 const BENTUK = {
-  'hari-ini': 'M4 6h16v14H4zM4 10.5h16M8.5 3.5v4M15.5 3.5v4',
+  'hari-ini': 'M16 12a4 4 0 1 1-8 0a4 4 0 0 1 8 0M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4',
+  jadwal: 'M4 6h16v14H4zM4 10.5h16M8.5 3.5v4M15.5 3.5v4M8 14h3M13.5 14h3M8 17h3',
   tugas: 'M4 6l2 2 3-3M4 14l2 2 3-3M12.5 7H20M12.5 15H20',
   matkul: 'M3.5 19V6h6l2 2.5h9V19z',
   'kotak-masuk': 'M4 13l3-8h10l3 8v6H4zM4 13h5l1 2h4l1-2h5',
@@ -7,6 +8,7 @@ const BENTUK = {
   pengaturan: 'M4 7h10M18 7h2M4 17h2M10 17h10M18 7a2 2 0 1 1-4 0a2 2 0 0 1 4 0M10 17a2 2 0 1 1-4 0a2 2 0 0 1 4 0',
   tambah: 'M12 5v14M5 12h14',
   kembali: 'M14.5 5.5L8 12l6.5 6.5',
+  lanjut: 'M9.5 5.5L16 12l-6.5 6.5',
   ubah: 'M5 19l1-4L16 5l3 3L9 18zM14 7l3 3',
   hapus: 'M5 7h14M9.5 7V4.5h5V7M7 7l1 13h8l1-13M10.5 10.5v6M13.5 10.5v6',
   tutup: 'M6 6l12 12M18 6L6 18',

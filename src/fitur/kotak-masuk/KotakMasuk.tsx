@@ -6,6 +6,7 @@ import { namaLink } from '../../data/namaLink';
 import { useData } from '../../data/PenyediaData';
 import type { LinkMasuk } from '../../data/tipe';
 import { useSekarang } from '../../data/waktu';
+import { Adegan } from '../../ui/gambar/Adegan';
 import { Halaman, Kosong } from '../../ui/Halaman';
 import { useKabar, useTulis } from '../../ui/Kabar';
 import { ISIAN, Kolom } from '../../ui/Kolom';
@@ -53,10 +54,15 @@ export function KotakMasuk() {
   }
 
   return (
-    <Halaman judul="Kotak Masuk" warna="langit">
+    <Halaman
+      judul="Kotak Masuk"
+      warna="langit"
+      gambar={<Adegan nama="kotak-masuk" />}
+      keterangan={kotakMasuk.length > 0 ? `${kotakMasuk.length} link menunggu dirapikan` : 'Semua link sudah rapi'}
+    >
       <FormLink simpan={(url, teks) => tulis(simpanLink(uid, url, teks))} />
       {kotakMasuk.length === 0 ? (
-        <Kosong>Kotak Masuk kosong. Tempel link tugas atau materi di atas, rapikan belakangan.</Kosong>
+        <Kosong gambar={<Adegan nama="beres" />}>Kotak Masuk kosong. Tempel link tugas atau materi di atas, rapikan belakangan.</Kosong>
       ) : (
         <ul aria-label="Link tersimpan" className="mt-4 divide-y divide-garis">
           {kotakMasuk.map((link) => (

@@ -4,12 +4,22 @@
 
 ## Aturan
 
-1. **Pita atas = tempat kamu berada.** Hari Ini kuning, Tugas merah muda, Mata Kuliah hijau, Kotak Masuk biru. Saat membuka sebuah matkul atau tugasnya, pita memakai warna matkul itu. Cari dan Pengaturan netral.
+1. **Pita atas = tempat kamu berada.** Hari Ini kuning, Jadwal ungu, Tugas merah muda, Mata Kuliah hijau, Kotak Masuk biru. Saat membuka sebuah matkul atau tugasnya, pita memakai warna matkul itu. Cari dan Pengaturan netral.
 2. **Warna di lembaran = mata kuliah.** Tidak ada warna pastel yang dipakai sebagai hiasan di dalam lembaran.
 3. **Hanya satu warna keras: `bahaya`.** Dipakai untuk tugas yang terlambat dan tindakan menghapus.
 4. **Tinta biru tua** untuk semua teks dan satu tombol utama per layar.
 5. **Keadaan tidak boleh hanya dibedakan warna.** Status tugas berbentuk lingkaran kosong, setengah, dan penuh; pilihan aktif memakai garis tebal.
 6. **Datar.** Tanpa bayangan, gradien, efek kaca, dan emoji. Garis tipis memisahkan baris; kotak hanya dipakai kalau isinya memang satu benda, seperti map.
+
+## Gambar
+
+Tokohnya **Dut**, map gendut dari ikon aplikasi. Semua gambar dibuat dari kode di `src/ui/gambar/`, jadi tetap tampil saat offline dan ukurannya kecil.
+
+- **`Adegan`** adalah Dut dengan satu kegiatan, digambar berdiri di garis bawah. Letaknya di tepi lembaran, atau di atas baris tab. Satu halaman satu adegan, dan kegiatannya harus cocok dengan halamannya. Di Hari Ini, adegannya mengikuti jam: pagi, siang, malam.
+- **`Stiker`** menandai mata kuliah. Dipilihkan dari namanya (`src/data/stiker.ts`) sampai pengguna memilih sendiri.
+- Layar kosong selalu bergambar: `santai` kalau memang belum ada isinya, `beres` kalau semuanya sudah selesai, `cari` kalau tidak ditemukan.
+- Warna `--gambar-*` hanya untuk gambar, tidak untuk tulisan atau tombol.
+- Gambar selalu hiasan dan tidak dibacakan pembaca layar. Semua keterangan harus tetap ada sebagai tulisan.
 
 ## Huruf
 
@@ -39,7 +49,7 @@ Warna matkul: jambu, pepaya, nangka, melon, pandan, langit, telang, ubi. Untuk m
 
 ## Komponen yang sudah ada
 
-Pakai ini dulu sebelum membuat yang baru: `Halaman`, `Bagian`, `Kosong`, `BarisTab` + `PanelTab`, `Tombol`, `TautanTombol`, `TombolIkon`, `TautanIkon`, `Kolom` + `ISIAN`, `Dialog`, `useKabar`, `useTulis`, `LabelMatkul`, `PilihMatkul`, `chip`, `BarisTugas`, `TombolStatus`, `LabelWaktu`, `DaftarTautan`, `EditorTautan`, `Catatan`, `Ikon`.
+Pakai ini dulu sebelum membuat yang baru: `Halaman`, `Bagian`, `Kosong`, `BarisTab` + `PanelTab`, `Tombol`, `TautanTombol`, `TombolIkon`, `TautanIkon`, `Kolom` + `ISIAN`, `Dialog`, `useKabar`, `useTulis`, `LabelMatkul`, `PilihMatkul`, `chip`, `BarisTugas`, `TombolStatus`, `LabelWaktu`, `DaftarTautan`, `EditorTautan`, `DaftarLangkah`, `Kemajuan`, `Adegan`, `Stiker`, `StikerPita`, `PilihStiker`, `Catatan`, `Ikon`.
 
 ## Kata-kata
 
@@ -50,4 +60,7 @@ Pakai ini dulu sebelum membuat yang baru: `Halaman`, `Bagian`, `Kosong`, `BarisT
 
 ## Gerak
 
-Hanya untuk menjelaskan perubahan: dialog naik dari bawah, pemberitahuan muncul, warna pita berganti. Semuanya singkat dan mati kalau perangkat meminta gerak dikurangi.
+- **Saat sesuatu muncul atau berubah:** baris daftar datang berurutan, kotak jadwal tumbuh, stiker ditempel, centang tergambar, warna pita memudar. Di bawah setengah detik dan tidak pernah menunda ketukan.
+- **Saat tugas dikumpulkan:** Dut melompat dengan potongan kertas di atas pemberitahuan, lalu pergi sendiri.
+- **Dut di pita** bergerak belasan detik lalu diam, supaya tidak menghabiskan baterai. Mengetuknya membuatnya bergerak lagi. Jangan memakai `infinite`.
+- Semuanya mati kalau perangkat meminta gerak dikurangi.

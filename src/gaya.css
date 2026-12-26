@@ -32,6 +32,14 @@
   --color-telang: oklch(0.885 0.053 272);
   --color-ubi: oklch(0.893 0.06 318);
 
+  /* Hanya untuk gambar di src/ui/gambar. Lebih pekat dari warna matkul supaya gambarnya terbaca di atasnya. */
+  --gambar-merah: oklch(0.72 0.145 12);
+  --gambar-kuning: oklch(0.86 0.14 90);
+  --gambar-hijau: oklch(0.75 0.115 162);
+  --gambar-biru: oklch(0.74 0.105 242);
+  --gambar-ungu: oklch(0.72 0.115 306);
+  --gambar-oranye: oklch(0.79 0.13 58);
+
   --shadow-*: initial;
 
   --radius-*: initial;
@@ -54,10 +62,18 @@
   --text-kecil--line-height: 1.3;
 }
 
+/* Didaftarkan sebagai warna supaya perpindahan antarhalaman bisa memudar, bukan berganti mendadak. */
+@property --pita {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #ebecf2;
+}
+
 @layer base {
   :root {
     /* Warna halaman yang sedang dibuka. Diatur oleh src/ui/Halaman.tsx. */
-    --pita: var(--color-abu);
+    --pita: oklch(0.945 0.008 276);
+    transition: --pita 0.35s ease-out;
     /* Tinggi menu bawah di HP. Diukur oleh src/ui/Navigasi.tsx karena ikut membesar bersama ukuran huruf. */
     --tinggi-menu: 4rem;
     color-scheme: light;
@@ -95,6 +111,8 @@
   ::after {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
   }
 }
 
@@ -140,5 +158,388 @@
       padding-left: 1rem;
       color: var(--color-redup);
     }
+  }
+}
+
+/* Gambar: bentuk dan geraknya. */
+@layer components {
+  .garis-dut {
+    fill: none;
+    stroke: var(--color-tinta);
+    stroke-width: 4.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .garis-dut.tipis {
+    stroke-width: 3;
+  }
+  .tepi-stiker * {
+    fill: var(--color-kertas) !important;
+    stroke: var(--color-kertas) !important;
+    stroke-width: 9;
+    stroke-linejoin: round;
+  }
+
+  .adegan * {
+    transform-box: view-box;
+  }
+  .napas {
+    transform-origin: 52px 92px;
+    animation: napas 3.6s ease-in-out 5;
+  }
+  .kedip {
+    transform-origin: 52px 65px;
+    animation: kedip 4.4s 4;
+  }
+  .lambai {
+    transform-origin: 94px 62px;
+    animation: lambai 2.8s ease-in-out 4;
+  }
+  .ayun-kiri,
+  .ayun-kanan {
+    transform-origin: 52px 88px;
+    animation: ayun 2.2s ease-in-out 8 alternate;
+  }
+  .ayun-kanan {
+    animation-delay: -1.1s;
+  }
+  .terbit {
+    animation: terbit 1.1s cubic-bezier(0.2, 0.9, 0.3, 1.1) both;
+  }
+  .putar-lambat {
+    animation: putar 60s linear;
+  }
+  .detik {
+    animation: putar 60s steps(60) 2;
+  }
+  .uap {
+    animation: uap 2.6s ease-in-out 7;
+  }
+  .melayang {
+    animation: melayang 9s ease-in-out 2 alternate;
+  }
+  .melayang.balik {
+    animation-duration: 12s;
+    animation-direction: alternate-reverse;
+  }
+  .kelip {
+    animation: kelip 3s ease-in-out 6;
+  }
+  .coret {
+    stroke-dasharray: 1;
+    animation: coret 0.35s ease-out both;
+  }
+  .goyang {
+    animation: goyang 1.6s ease-in-out 8;
+  }
+  .terbang {
+    offset-path: path('M4 62C22 18 52 14 62 38S42 66 40 48 66 20 92 44');
+    animation: terbang 5.5s ease-in-out 3;
+  }
+  .cari-cari {
+    animation: cari-cari 4s ease-in-out 4;
+  }
+  .serpih {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: serpih 2.4s ease-in-out 6 alternate;
+  }
+  .lompat {
+    animation: lompat 1.4s ease-in-out 6;
+  }
+  .zzz {
+    animation: zzz 3s ease-in-out 6;
+  }
+}
+
+@keyframes napas {
+  50% {
+    transform: scale(1.012, 0.975);
+  }
+}
+@keyframes kedip {
+  0%,
+  94%,
+  100% {
+    transform: scaleY(1);
+  }
+  97% {
+    transform: scaleY(0.1);
+  }
+}
+@keyframes lambai {
+  0%,
+  40%,
+  100% {
+    transform: rotate(0);
+  }
+  10%,
+  30% {
+    transform: rotate(16deg);
+  }
+  20% {
+    transform: rotate(-8deg);
+  }
+}
+@keyframes ayun {
+  from {
+    transform: translateX(-2px) rotate(3deg);
+  }
+  to {
+    transform: translateX(2px) rotate(-3deg);
+  }
+}
+@keyframes terbit {
+  from {
+    transform: translateY(46px);
+  }
+}
+@keyframes putar {
+  to {
+    transform: rotate(1turn);
+  }
+}
+@keyframes uap {
+  0%,
+  100% {
+    transform: translateY(2px);
+    opacity: 0;
+  }
+  50% {
+    transform: translateY(-2px);
+    opacity: 1;
+  }
+}
+@keyframes melayang {
+  from {
+    transform: translateX(-5px);
+  }
+  to {
+    transform: translateX(8px);
+  }
+}
+@keyframes kelip {
+  50% {
+    opacity: 0.35;
+  }
+}
+@keyframes coret {
+  from {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+}
+@keyframes goyang {
+  50% {
+    transform: rotate(9deg);
+  }
+}
+@keyframes terbang {
+  0% {
+    offset-distance: 0%;
+    opacity: 0;
+  }
+  8%,
+  80% {
+    opacity: 1;
+  }
+  90%,
+  100% {
+    offset-distance: 100%;
+    opacity: 0;
+  }
+}
+@keyframes cari-cari {
+  30% {
+    transform: translate(-5px, 2px);
+  }
+  65% {
+    transform: translate(4px, -3px);
+  }
+}
+@keyframes serpih {
+  to {
+    transform: translateY(7px) rotate(35deg);
+  }
+}
+@keyframes lompat {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+  }
+  30% {
+    transform: translateY(-9px);
+  }
+}
+@keyframes zzz {
+  0%,
+  100% {
+    transform: translateY(4px);
+    opacity: 0.25;
+  }
+  50% {
+    transform: translateY(-3px);
+    opacity: 1;
+  }
+}
+
+/* Gerak di antarmuka: singkat, dan hanya saat sesuatu muncul atau berubah. */
+@layer components {
+  .muncul {
+    animation: muncul 0.32s cubic-bezier(0.2, 0.8, 0.3, 1) backwards;
+  }
+  /* Baris-baris di satu daftar muncul berurutan. Setelah yang ketujuh bersamaan, supaya tidak menunggu. */
+  li.muncul:nth-child(2) {
+    animation-delay: 35ms;
+  }
+  li.muncul:nth-child(3) {
+    animation-delay: 70ms;
+  }
+  li.muncul:nth-child(4) {
+    animation-delay: 105ms;
+  }
+  li.muncul:nth-child(5) {
+    animation-delay: 140ms;
+  }
+  li.muncul:nth-child(6) {
+    animation-delay: 175ms;
+  }
+  li.muncul:nth-child(n + 7) {
+    animation-delay: 210ms;
+  }
+  .gambar-halaman {
+    animation: naik 0.5s cubic-bezier(0.2, 1.2, 0.35, 1) backwards;
+  }
+  .map-muncul {
+    animation: map-muncul 0.42s cubic-bezier(0.2, 1, 0.35, 1) backwards;
+  }
+  .tumbuh {
+    transform-origin: top;
+    animation: tumbuh 0.38s cubic-bezier(0.2, 1, 0.35, 1) backwards;
+  }
+  .tempel {
+    animation: tempel 0.42s cubic-bezier(0.3, 1.5, 0.5, 1) backwards;
+    animation-delay: 0.12s;
+  }
+  .pantul {
+    animation: pantul 0.38s cubic-bezier(0.3, 1.6, 0.5, 1);
+  }
+  .dari-kanan {
+    animation: dari-kanan 0.28s cubic-bezier(0.2, 0.8, 0.3, 1);
+  }
+  .dari-kiri {
+    animation: dari-kiri 0.28s cubic-bezier(0.2, 0.8, 0.3, 1);
+  }
+  .muncul-dut {
+    animation:
+      naik 0.45s cubic-bezier(0.2, 1.4, 0.4, 1) backwards,
+      lompat 0.9s ease-in-out 0.45s 2,
+      pergi 0.35s ease-in 2.6s forwards;
+  }
+  .kejut {
+    animation: kejut 0.4s cubic-bezier(0.3, 1.4, 0.5, 1);
+  }
+  .ledak {
+    animation: ledak 1.15s cubic-bezier(0.15, 0.7, 0.4, 1) both;
+  }
+
+  .centang {
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .centang rect {
+    fill: var(--color-kertas);
+    stroke: var(--color-tinta);
+    stroke-width: 2;
+    transition: fill 0.15s;
+  }
+  .centang path {
+    stroke: var(--color-kertas);
+    stroke-width: 2.75;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    opacity: 0;
+    transition: stroke-dashoffset 0.22s ease-out;
+  }
+  .centang[data-selesai='true'] rect {
+    fill: var(--color-tinta);
+  }
+  .centang[data-selesai='true'] path {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes muncul {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@keyframes naik {
+  from {
+    transform: translateY(38%);
+    opacity: 0;
+  }
+}
+@keyframes map-muncul {
+  from {
+    transform: translateY(26px);
+    opacity: 0;
+  }
+}
+@keyframes tumbuh {
+  from {
+    transform: scaleY(0.35);
+    opacity: 0;
+  }
+}
+@keyframes tempel {
+  from {
+    transform: scale(1.5) rotate(-14deg);
+    opacity: 0;
+  }
+}
+@keyframes pantul {
+  0% {
+    transform: scale(0.72);
+  }
+}
+@keyframes dari-kanan {
+  from {
+    transform: translateX(26px);
+    opacity: 0;
+  }
+}
+@keyframes dari-kiri {
+  from {
+    transform: translateX(-26px);
+    opacity: 0;
+  }
+}
+@keyframes pergi {
+  to {
+    transform: translateY(105%);
+  }
+}
+@keyframes kejut {
+  35% {
+    transform: translateY(-9px);
+  }
+}
+@keyframes ledak {
+  0% {
+    transform: translate(0, 0) scale(0.4);
+    opacity: 1;
+  }
+  55% {
+    transform: translate(var(--x), var(--y)) rotate(var(--putar));
+    opacity: 1;
+  }
+  100% {
+    transform: translate(calc(var(--x) * 1.15), calc(var(--y) + 90px)) rotate(calc(var(--putar) * 1.6));
+    opacity: 0;
   }
 }

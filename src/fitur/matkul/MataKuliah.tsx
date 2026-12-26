@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useData } from '../../data/PenyediaData';
 import type { Rute } from '../../halaman';
+import { Adegan } from '../../ui/gambar/Adegan';
 import { Halaman, Kosong } from '../../ui/Halaman';
 import { TautanTombol } from '../../ui/Tombol';
 import { DaftarMatkul } from './DaftarMatkul';
@@ -29,7 +30,7 @@ function SatuMatkul({ id, mengubah, tab }: { id: string; mengubah: boolean; tab:
 function TidakAda() {
   return (
     <Halaman judul="Matkul tidak ditemukan">
-      <Kosong aksi={<TautanTombol href="#/matkul">Lihat semua matkul</TautanTombol>}>
+      <Kosong gambar={<Adegan nama="cari" />} aksi={<TautanTombol href="#/matkul">Lihat semua matkul</TautanTombol>}>
         Matkul ini sudah dihapus, atau alamatnya keliru.
       </Kosong>
     </Halaman>

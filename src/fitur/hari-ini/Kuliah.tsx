@@ -1,6 +1,8 @@
 import { useData } from '../../data/PenyediaData';
 import { hariKe, jadwalPada, keadaanKelas, namaHari, tampilJam, type Kelas } from '../../data/waktu';
 import { Bagian, gayaWarna } from '../../ui/Halaman';
+import { stikerDari } from '../../data/stiker';
+import { Stiker } from '../../ui/gambar/Stiker';
 import { TautanTombol } from '../../ui/Tombol';
 import { kuliahBerikutnya } from './pilih';
 
@@ -56,7 +58,7 @@ type Isi = Kelas & { keadaan: ReturnType<typeof keadaanKelas> };
 function BarisKelas({ matkul, jadwal, keadaan }: Isi) {
   const selesai = keadaan === 'selesai';
   return (
-    <li className={`grid grid-cols-[minmax(3.25rem,max-content)_minmax(0,1fr)] gap-2.5 ${selesai ? 'text-redup' : ''}`}>
+    <li className={`muncul grid grid-cols-[minmax(3.25rem,max-content)_minmax(0,1fr)] gap-2.5 ${selesai ? 'text-redup' : ''}`}>
       <p className="pt-2 tabular-nums">
         <time dateTime={jadwal.mulai} className={`block text-besar ${selesai ? 'font-medium' : 'font-bold'}`}>
           {tampilJam(jadwal.mulai)}
@@ -69,7 +71,7 @@ function BarisKelas({ matkul, jadwal, keadaan }: Isi) {
       <a
         href={`#/matkul/${matkul.id}`}
         style={gayaWarna(matkul.warna)}
-        className={`group block min-w-0 rounded-besar px-3 py-2 ${selesai ? 'bg-(--w)/45' : 'bg-(--w)'}`}
+        className={`group relative block min-w-0 rounded-besar py-2 pr-16 pl-3 ${selesai ? 'bg-(--w)/45' : 'bg-(--w)'}`}
       >
         <span className="flex items-baseline justify-between gap-3">
           <span className={`min-w-0 leading-snug group-hover:underline ${selesai ? 'font-semibold' : 'font-bold'}`}>
@@ -77,6 +79,10 @@ function BarisKelas({ matkul, jadwal, keadaan }: Isi) {
           </span>
           {selesai && <span className="shrink-0 text-kecil">Selesai</span>}
         </span>
+        <Stiker
+          nama={stikerDari(matkul)}
+          className={`tempel absolute top-1/2 right-2.5 -mt-6 size-12 rotate-6 ${selesai ? 'opacity-50' : ''}`}
+        />
         {(jadwal.ruang || matkul.dosen) && (
           <span className="mt-0.5 flex flex-wrap gap-x-3 text-kecil">
             {jadwal.ruang && <span className="font-semibold">{jadwal.ruang}</span>}

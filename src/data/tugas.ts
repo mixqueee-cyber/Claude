@@ -1,9 +1,10 @@
 import { arrayUnion, deleteDoc, setDoc, updateDoc } from 'firebase/firestore';
 import { dokumen } from './koleksi';
+import { keDokumenTugas } from './langkah';
 import type { IsiTugas, StatusTugas, Tautan, Tugas } from './tipe';
 
 export function simpanTugas(uid: string, id: string, isi: IsiTugas): Promise<void> {
-  return setDoc(dokumen(uid, 'tugas', id), isi);
+  return setDoc(dokumen(uid, 'tugas', id), keDokumenTugas(isi));
 }
 
 export function tambahLink(uid: string, id: string, tautan: Tautan): Promise<void> {

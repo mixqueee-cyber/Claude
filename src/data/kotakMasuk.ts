@@ -1,6 +1,7 @@
 import { arrayRemove, arrayUnion, deleteDoc, setDoc, writeBatch } from 'firebase/firestore';
 import { db } from './firebase';
 import { dokumen, idBaru } from './koleksi';
+import { keDokumenTugas } from './langkah';
 import type { IsiTugas, LinkMasuk, Tautan } from './tipe';
 
 export function simpanLink(uid: string, url: string, teks: string, id = idBaru(uid, 'kotakMasuk')): Promise<void> {
@@ -46,7 +47,7 @@ export function batalkanPindah(
 /** Menyimpan tugas baru yang berasal dari sebuah link di Kotak Masuk. Kalau link-nya dibuang di form, asalnya tetap ada. */
 export function jadikanTugas(uid: string, asal: LinkMasuk, tugasId: string, isi: IsiTugas): Promise<void> {
   const kumpulan = writeBatch(db);
-  kumpulan.set(dokumen(uid, 'tugas', tugasId), isi);
+  kumpulan.set(dokumen(uid, 'tugas', tugasId), keDokumenTugas(isi));
   if (isi.link.some(({ url }) => url === asal.url)) kumpulan.delete(dokumen(uid, 'kotakMasuk', asal.id));
   return kumpulan.commit();
 }

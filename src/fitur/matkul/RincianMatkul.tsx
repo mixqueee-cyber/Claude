@@ -8,6 +8,9 @@ import { gantiKe } from '../../halaman';
 import { BarisGeser } from '../../ui/BarisGeser';
 import { BarisTab, PanelTab } from '../../ui/BarisTab';
 import { Halaman, Kosong } from '../../ui/Halaman';
+import { stikerDari } from '../../data/stiker';
+import { Adegan } from '../../ui/gambar/Adegan';
+import { StikerPita } from '../../ui/gambar/Stiker';
 import { useKabar, useTulis } from '../../ui/Kabar';
 import { useKetikan } from '../../ui/ketikan';
 import { TautanIkon } from '../../ui/Tombol';
@@ -55,7 +58,8 @@ export function RincianMatkul({ matkul, tab, terhapus }: Isi) {
     if (terhapus) tulis(simpanMatkul(uid, id, { ...isi, catatan }));
     else {
       const awal = { ...isi, catatan: catatanAwal };
-      tulis(tulisPerubahan(uid, 'matkul', id, { awal, baru: { ...isi, catatan }, kini: isi }));
+      const baru = { ...isi, catatan };
+      tulis(tulisPerubahan(uid, 'matkul', id, { awal, baru, kini: isi, pulihkan: () => simpanMatkul(uid, id, baru) }));
       if (isi.catatan !== catatanAwal && !catatan.includes(isi.catatan)) {
         kabari({ teks: 'Catatan ini juga diubah di perangkat lain. Kedua versinya disimpan.' });
       }
@@ -70,6 +74,7 @@ export function RincianMatkul({ matkul, tab, terhapus }: Isi) {
       judul={matkul.nama || 'Tanpa nama'}
       keterangan={[matkul.dosen, matkul.semester].filter(Boolean).join(' · ')}
       warna={matkul.warna}
+      stiker={<StikerPita nama={stikerDari(matkul)} />}
       kembali={{ nama: 'Mata Kuliah', ke: () => pulangKe('#/matkul') }}
       aksi={<TautanIkon ikon="ubah" nama="Ubah matkul" href={`#/matkul/${id}/ubah`} />}
       utama={tabAktif === 'tugas' ? { teks: 'Tugas', href: `#/tugas/baru?matkul=${id}` } : undefined}
@@ -106,7 +111,7 @@ function TugasMatkul({ aktif, dikumpulkan }: { aktif: Tugas[]; dikumpulkan: Tuga
           {aktif.map(baris)}
         </ul>
       ) : (
-        <Kosong>
+        <Kosong gambar={<Adegan nama={dikumpulkan.length > 0 ? 'beres' : 'santai'} />}>
           {dikumpulkan.length > 0
             ? 'Semua tugas matkul ini sudah dikumpulkan.'
             : 'Belum ada tugas untuk matkul ini. Begitu dosen memberi tugas, catat dengan tombol Tugas.'}

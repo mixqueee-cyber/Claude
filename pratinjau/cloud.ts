@@ -6,7 +6,7 @@ type Koleksi = { nama: string };
 type Dokumen = Koleksi & { id: string };
 
 const tersimpan = (globalThis as { __data?: Data }).__data ?? contoh();
-const isi = new Map(Object.entries(tersimpan).map(([nama, semua]) => [nama, new Map<string, Isi>(Object.entries(semua))]));
+const isi = new Map(Object.entries(tersimpan).map(([nama, semua]) => [nama, new Map<string, Isi>(Object.entries(semua as Record<string, Isi>))]));
 const pendengar = new Map<string, Set<() => void>>();
 const ambil = (nama: string) => isi.get(nama) ?? isi.set(nama, new Map()).get(nama)!;
 const kabari = (nama: string) => pendengar.get(nama)?.forEach((satu) => satu());
@@ -27,6 +27,9 @@ class Gabung {
 export const arrayUnion = (...tambah: unknown[]) => new Gabung(tambah, []);
 export const arrayRemove = (...buang: unknown[]) => new Gabung([], buang);
 
+const HAPUS = Symbol('hapus');
+export const deleteField = () => HAPUS;
+
 export const collection = (_db: unknown, ..._jalur: string[]): Koleksi => ({ nama: _jalur.at(-1)! });
 export const doc = ({ nama }: Koleksi, id: string = crypto.randomUUID()): Dokumen => ({ nama, id });
 
@@ -36,9 +39,14 @@ function tulis({ nama, id }: Dokumen, baru: Isi) {
 function ubah({ nama, id }: Dokumen, sebagian: Isi) {
   const lama = ambil(nama).get(id);
   if (!lama) throw new FirestoreError('not-found');
-  const baru = { ...lama };
-  for (const [kunci, nilai] of Object.entries(sebagian)) {
-    if (!(nilai instanceof Gabung)) baru[kunci] = nilai;
+  const baru = structuredClone(lama);
+  for (const [jalur, nilai] of Object.entries(sebagian)) {
+    // "langkah.abc.selesai" berarti kolom di dalam kolom, sama seperti di Firestore.
+    const bagian = jalur.split('.');
+    const kunci = bagian.pop()!;
+    const induk = bagian.reduce<Isi>((di, nama) => (di[nama] ??= {}) as Isi, baru);
+    if (nilai === HAPUS) delete induk[kunci];
+    else if (!(nilai instanceof Gabung)) induk[kunci] = nilai;
     else {
       const kini = ((baru[kunci] as unknown[]) ?? []).filter((satu) => !nilai.buang.some((lain) => sama(satu, lain)));
       baru[kunci] = [...kini, ...nilai.tambah.filter((satu) => !kini.some((lain) => sama(satu, lain)))];

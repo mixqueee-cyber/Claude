@@ -1,7 +1,13 @@
 import { createContext, use, useCallback, useEffect, useState, type ReactNode } from 'react';
+import { Rayakan } from './gambar/Rayakan';
 import { TombolIkon } from './Tombol';
 
-export type Kabar = { teks: string; aksi?: { label: string; lakukan: () => void } };
+export type Kabar = {
+  teks: string;
+  aksi?: { label: string; lakukan: () => void };
+  /** Dut ikut senang, untuk tugas yang selesai. */
+  rayakan?: boolean;
+};
 
 const KonteksKabar = createContext<(kabar: Kabar) => void>(() => {});
 
@@ -39,8 +45,9 @@ export function PenyediaKabar({ children }: { children: ReactNode }) {
         {kabar && (
           <div
             key={kabar.nomor}
-            className="pointer-events-auto flex flex-wrap items-center justify-end gap-x-2 rounded-sedang bg-tinta py-1 pr-1 pl-4 text-kertas transition-[opacity,translate] duration-200 starting:translate-y-2 starting:opacity-0"
+            className="pointer-events-auto relative flex flex-wrap items-center justify-end gap-x-2 rounded-sedang bg-tinta py-1 pr-1 pl-4 text-kertas transition-[opacity,translate] duration-200 starting:translate-y-2 starting:opacity-0"
           >
+            {kabar.rayakan && <Rayakan />}
             <p className="min-w-0 flex-1 basis-[9em] py-2"><span className="line-clamp-3">{kabar.teks}</span></p>
             {kabar.aksi && (
               <button

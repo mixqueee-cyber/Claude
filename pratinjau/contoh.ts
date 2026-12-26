@@ -1,8 +1,14 @@
 import type { Hari, IsiMatkul, IsiTugas, Jadwal } from '../src/data/tipe';
 
+// Bentuknya sama dengan yang tersimpan di cloud: langkah sebagai map per id.
+const keDokumen = ({ langkah, ...isi }: IsiTugas) => ({
+  ...isi,
+  langkah: Object.fromEntries(langkah.map(({ id, ...satu }) => [id, satu])),
+});
+
 export type Data = {
   matkul: Record<string, IsiMatkul>;
-  tugas: Record<string, IsiTugas>;
+  tugas: Record<string, ReturnType<typeof keDokumen>>;
   kotakMasuk: Record<string, { url: string; teks: string; disimpanPada: Date }>;
 };
 
@@ -13,17 +19,22 @@ export function contoh(): Data {
     const [j, m] = jam.split(':').map(Number);
     return new Date(kini.getFullYear(), kini.getMonth(), kini.getDate() + hari, j, m);
   };
-  const hari = (geser: number) => (((kini.getDay() + 6 + geser) % 7) + 1) as Hari;
+  const hariIni = ((kini.getDay() + 6) % 7) + 1;
+  // Tiga kuliah selalu jatuh hari ini. Sisanya di hari kerja yang lain, supaya minggunya terlihat wajar.
+  const lain = [1, 2, 3, 4, 5].filter((satu) => satu !== hariIni);
+  const hari = (geser: number) => (geser === 0 ? hariIni : lain[(geser - 1) % lain.length]) as Hari;
   const kelas = (geser: number, mulai: string, selesai: string, ruang: string): Jadwal => ({ hari: hari(geser), mulai, selesai, ruang });
   const matkul = (nama: string, dosen: string, warna: IsiMatkul['warna'], jadwal: Jadwal[], sisa: Partial<IsiMatkul> = {}): IsiMatkul => ({
-    nama, dosen, warna, semester: 'Semester 5', jadwal, link: [], catatan: '', ...sisa,
+    nama, dosen, warna, stiker: null, semester: 'Semester 5', jadwal, link: [], catatan: '', ...sisa,
   });
-  const tugas = (judul: string, matkulId: string | null, deadline: Date | null, status: IsiTugas['status'], sisa: Partial<IsiTugas> = {}): IsiTugas => ({
-    judul, matkulId, deadline, status, link: [], catatan: '', ...sisa,
+  const langkah = (...teks: string[]) =>
+    teks.map((satu, nomor) => ({ id: `l${nomor}`, teks: satu.replace(/^x /, ''), selesai: satu.startsWith('x '), urutan: nomor + 1 }));
+  const tugas = (judul: string, matkulId: string | null, deadline: Date | null, status: IsiTugas['status'], sisa: Partial<IsiTugas> = {}) => keDokumen({
+    judul, matkulId, deadline, status, langkah: [], link: [], catatan: '', ...sisa,
   });
   return {
     matkul: {
-      etika: matkul('Etika Bisnis', 'Ratna Wulandari, M.M.', 'pepaya', [kelas(0, '08:00', '09:40', 'R. 304')], {
+      etika: matkul('Etika Bisnis', 'Ratna Wulandari, M.M.', 'pepaya', [kelas(0, '08:00', '09:40', 'R. 304'), kelas(2, '13:00', '14:40', 'R. 304')], {
         link: [
           { label: 'Google Classroom', url: 'https://classroom.google.com/c/contoh' },
           { label: 'Folder materi', url: 'https://drive.google.com/drive/folders/contoh' },
@@ -31,7 +42,7 @@ export function contoh(): Data {
         catatan: 'Format semua makalah **APA**, spasi 1,5.\n\n- UTS 30%\n- Makalah 40%\n- UAS 30%',
       }),
       statistika: matkul('Statistika II', 'Hendra Saputra, Ph.D.', 'langit', [kelas(0, '13:00', '15:30', 'Lab Komputer 2'), kelas(3, '10:00', '11:40', 'R. 210')]),
-      wirausaha: matkul('Kewirausahaan', 'Bayu Aji', 'ubi', [kelas(0, '16:00', '17:40', 'Aula Barat')]),
+      wirausaha: matkul('Kewirausahaan', 'Bayu Aji', 'ubi', [kelas(0, '16:00', '17:40', 'Aula Barat'), kelas(4, '08:00', '09:40', 'R. 108')]),
       akuntansi: matkul('Akuntansi Manajemen', 'Dewi Lestari, M.Ak.', 'melon', [kelas(1, '07:30', '09:10', 'R. 101')]),
       inggris: matkul('Bahasa Inggris Bisnis', '', 'jambu', [kelas(2, '10:00', '11:40', 'R. 205')]),
       hukum: matkul('Hukum Dagang', 'Surya Pratama, S.H., M.H.', 'telang', [kelas(4, '13:00', '14:40', 'R. 302')]),
@@ -39,6 +50,7 @@ export function contoh(): Data {
     tugas: {
       resume: tugas('Resume jurnal inovasi', 'wirausaha', pada(-2), 'belum'),
       makalah: tugas('Makalah Etika Bisnis', 'etika', pada(1), 'dikerjakan', {
+        langkah: langkah('x Cari 5 jurnal', 'x Tulis bab 1 dan 2', 'Tulis bab 3', 'Cek format APA', 'Kumpulkan di Classroom'),
         link: [
           { label: 'Soal', url: 'https://classroom.google.com/c/contoh/a/soal' },
           { label: 'Google Docs', url: 'https://docs.google.com/document/d/contoh' },
@@ -46,7 +58,7 @@ export function contoh(): Data {
         catatan: 'Minimal 10 halaman, format APA.\nTopik: whistleblowing di BUMN.',
       }),
       regresi: tugas('Laporan praktikum regresi', 'statistika', pada(3, '08:00'), 'belum'),
-      pitch: tugas('Pitch deck kelompok 4', 'wirausaha', pada(5, '10:00'), 'dikerjakan', { link: [{ label: 'Canva', url: 'https://www.canva.com/design/contoh' }] }),
+      pitch: tugas('Pitch deck kelompok 4', 'wirausaha', pada(5, '10:00'), 'dikerjakan', { langkah: langkah('x Bagi tugas', 'Isi slide 1 sampai 4', 'Latihan presentasi'), link: [{ label: 'Canva', url: 'https://www.canva.com/design/contoh' }] }),
       ringkasan: tugas('Ringkasan bab 7 sampai 9 beserta latihan soal', 'akuntansi', pada(17), 'belum'),
       buku: tugas('Kembalikan buku ke perpustakaan', null, null, 'belum'),
       kuis: tugas('Kuis bab 3', 'statistika', pada(-7, '10:00'), 'dikumpulkan'),

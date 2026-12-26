@@ -4,7 +4,7 @@ import type { Matkul, Tautan, Tugas } from '../../data/tipe';
 import { urutkanTugas } from '../../data/waktu';
 
 /** Bagian lain dari sebuah hasil, selain judulnya, yang ikut dicari. */
-export type Medan = { sumber: 'Dosen' | 'Link' | 'Catatan' | 'Alamat' | 'Teks asli'; teks: string };
+export type Medan = { sumber: 'Dosen' | 'Langkah' | 'Link' | 'Catatan' | 'Alamat' | 'Teks asli'; teks: string };
 
 /** `alasan` berisi tempat ditemukannya kata yang tidak ada di judul. */
 export type Cocok<T> = { isi: T; alasan: Medan[] };
@@ -108,7 +108,11 @@ export function cari(kata: string[], { matkul, tugas, kotakMasuk }: Pick<Data, '
       terurut.map((satu) => ({
         isi: satu,
         judul: satu.judul,
-        medan: [...medanLink(satu.link), ...medanCatatan(satu.catatan)],
+        medan: [
+          ...satu.langkah.map(({ teks }) => ({ sumber: 'Langkah' as const, teks })),
+          ...medanLink(satu.link),
+          ...medanCatatan(satu.catatan),
+        ],
         pemilik: matkulDari(satu)?.nama,
         selesai: satu.status === 'dikumpulkan',
       })),

@@ -3,6 +3,7 @@ import { useData } from '../../data/PenyediaData';
 import type { Matkul, Tugas } from '../../data/tipe';
 import { useSekarang } from '../../data/waktu';
 import { gantiKe, kembali, type Rute } from '../../halaman';
+import { Adegan } from '../../ui/gambar/Adegan';
 import { Bagian, gayaWarna, Halaman } from '../../ui/Halaman';
 import { ISIAN, Kolom } from '../../ui/Kolom';
 import { LabelMatkul } from '../../ui/Matkul';
@@ -72,9 +73,14 @@ export function Cari({ param }: Rute) {
         {kata.length > 0 && (jumlah > 0 ? `${jumlah} hasil` : `Tidak ada yang cocok dengan “${ketikan.trim()}”.`)}
       </p>
 
+      {jumlah === 0 && (
+        <div className="mb-4 w-44 border-b-[3px] border-garis">
+          <Adegan nama="cari" />
+        </div>
+      )}
       {kata.length === 0 ? (
         <p className="max-w-md">
-          Yang dicari: judul tugas, nama matkul dan dosen, nama dan alamat link, juga isi catatan. Boleh beberapa kata
+          Yang dicari: judul tugas, nama matkul dan dosen, nama dan alamat link, langkah, juga isi catatan. Boleh beberapa kata
           sekaligus, misalnya “makalah etika”.
         </p>
       ) : jumlah === 0 ? (

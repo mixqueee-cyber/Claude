@@ -1,9 +1,10 @@
-import { arrayRemove, arrayUnion, FirestoreError, setDoc, writeBatch } from 'firebase/firestore';
+import { arrayRemove, arrayUnion, FirestoreError, writeBatch } from 'firebase/firestore';
 import { bandingkan, gabungCatatan } from './bandingkan';
 import { db } from './firebase';
 import { dokumen } from './koleksi';
 
 type Isi = { catatan: string };
+
 /**
  * Menyimpan hasil form tanpa menimpa perubahan dari perangkat lain. Isi daftar ditambah dan dibuang satu per satu,
  * jadi link yang masuk dari tempat lain selama form terbuka, atau selama offline, tetap ada.
@@ -12,7 +13,7 @@ export function tulisPerubahan<T extends Isi>(
   uid: string,
   koleksi: 'tugas' | 'matkul',
   id: string,
-  { awal, baru, kini }: { awal: T; baru: T; kini: T },
+  { awal, baru, kini, pulihkan }: { awal: T; baru: T; kini: T; /** Menulis ulang dokumen yang ternyata sudah dihapus. */ pulihkan: () => Promise<void> },
 ): Promise<void> {
   const { kolom, daftar } = bandingkan(awal, baru);
   if ('catatan' in kolom) kolom.catatan = gabungCatatan(awal.catatan, baru.catatan, kini.catatan);
@@ -26,7 +27,7 @@ export function tulisPerubahan<T extends Isi>(
   }
   return kumpulan.commit().catch((galat: unknown) => {
     // Dihapus dari perangkat lain selagi diubah di sini. Ketikan pengguna lebih berharga daripada penghapusannya.
-    if (galat instanceof FirestoreError && galat.code === 'not-found') return setDoc(tujuan, { ...kini, ...baru });
+    if (galat instanceof FirestoreError && galat.code === 'not-found') return pulihkan();
     throw galat;
   });
 }

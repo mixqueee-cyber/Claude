@@ -4,6 +4,7 @@ import type { Warna } from './data/tipe';
 /** Halaman yang ada di menu. Setiap halaman punya warnanya sendiri. */
 export const HALAMAN = [
   { id: 'hari-ini', judul: 'Hari Ini', warna: 'nangka' },
+  { id: 'jadwal', judul: 'Jadwal', warna: 'ubi' },
   { id: 'tugas', judul: 'Tugas', warna: 'jambu' },
   { id: 'matkul', judul: 'Mata Kuliah', warna: 'pandan' },
   { id: 'kotak-masuk', judul: 'Kotak Masuk', warna: 'langit' },

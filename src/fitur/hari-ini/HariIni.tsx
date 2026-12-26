@@ -1,12 +1,13 @@
 import type { ReactNode } from 'react';
 import { useData } from '../../data/PenyediaData';
 import { hariKe, namaHari, useSekarang } from '../../data/waktu';
+import { Adegan, adeganWaktu } from '../../ui/gambar/Adegan';
 import { Bagian, Halaman } from '../../ui/Halaman';
 import { Ikon } from '../../ui/Ikon';
 import { TautanTombol } from '../../ui/Tombol';
 import { BarisTugas } from '../../ui/Tugas';
 import { Kuliah } from './Kuliah';
-import { perluDikerjakan } from './pilih';
+import { perluDikerjakan, ringkasHari } from './pilih';
 
 const TANGGAL = new Intl.DateTimeFormat('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
 
@@ -17,7 +18,18 @@ export function HariIni() {
   const baruMulai = matkul.length === 0 && tugas.length === 0;
 
   return (
-    <Halaman judul={namaHari(hariKe(sekarang))} keterangan={TANGGAL.format(sekarang)} warna="nangka" lebar>
+    <Halaman
+      judul={namaHari(hariKe(sekarang))}
+      keterangan={
+        <>
+          {TANGGAL.format(sekarang)}
+          <span className="mt-1.5 block font-semibold">{ringkasHari(matkul, tugas, sekarang)}</span>
+        </>
+      }
+      warna="nangka"
+      gambar={<Adegan nama={adeganWaktu(sekarang)} />}
+      lebar
+    >
       <div className="grid grid-cols-[minmax(0,1fr)] gap-x-12 lg:grid-cols-2">
         {baruMulai ? (
           <MulaiDariSini />
@@ -46,6 +58,9 @@ function PerluDikerjakan({ sekarang }: { sekarang: Date }) {
         </ul>
       ) : (
         <div className="pb-5">
+          <div className="mb-4 w-52 border-b-[3px] border-garis">
+            <Adegan nama="beres" />
+          </div>
           <p className="mb-3">Tidak ada yang terlambat, dan tidak ada deadline dalam 7 hari ke depan.</p>
           <TautanTombol href="#/tugas">Lihat semua tugas</TautanTombol>
         </div>

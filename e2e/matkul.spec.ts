@@ -19,9 +19,9 @@ test('daftar: kelas terdekat dulu, jumlah tugas, dan semester', async ({ page, a
     /Hari ini 13\.00.*Statistika II.*1 tugas/,
     /Hari ini 16\.00.*Kewirausahaan.*2 tugas/,
     /Sen 07\.30.*Pengantar Akuntansi Manajemen Lanjutan.*1 tugas/,
-    /Rab 10\.00.*Bahasa Inggris Bisnis$/,
+    /Rab 10\.00.*Bahasa Inggris Bisnis.*Tidak ada tugas/,
     /Jum 08\.00.*Etika Bisnis.*1 tugas/,
-    /Tanpa jadwal.*Hukum Dagang$/,
+    /Tanpa jadwal.*Hukum Dagang.*Tidak ada tugas/,
   ]);
   await expect(page.getByRole('banner')).toContainText('Semester 5');
 

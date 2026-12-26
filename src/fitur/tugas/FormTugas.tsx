@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type SubmitEvent } from 'react';
+import { useEffect, useRef, useState, type ReactNode, type SubmitEvent } from 'react';
 import { useData } from '../../data/PenyediaData';
 import type { IsiTugas } from '../../data/tipe';
 import { Halaman } from '../../ui/Halaman';
@@ -9,13 +9,13 @@ import { EditorTautan } from '../../ui/Tautan';
 import { Tombol } from '../../ui/Tombol';
 import { JAM_BAWAAN, dariIsian, deadlineLengkap, keIsian } from './deadline';
 
-/** Yang bisa diisi di form. Status tidak termasuk, jadi mengubah tugas tidak pernah mengembalikan statusnya. */
-export type IsiForm = Omit<IsiTugas, 'status'>;
+/** Yang bisa diubah di form. Status dan langkah tidak termasuk, jadi mengubah tugas tidak pernah mengembalikan keduanya. */
+export type IsiForm = Omit<IsiTugas, 'status' | 'langkah'>;
 
-type Isi = { judul: string; awal: IsiForm; batal: () => void; simpan: (isi: IsiForm) => void };
+type Isi = { judul: string; awal: IsiForm; batal: () => void; simpan: (isi: IsiForm) => void; /** Isian tambahan sebelum catatan. */ children?: ReactNode };
 
 /** `awal` hanya dibaca saat form dibuka. Perubahan dari perangkat lain tidak menimpa yang sedang diketik. */
-export function FormTugas({ judul: judulHalaman, awal, batal, simpan }: Isi) {
+export function FormTugas({ judul: judulHalaman, awal, batal, simpan, children }: Isi) {
   const { matkul } = useData();
   const [judul, setJudul] = useState(awal.judul);
   const [matkulId, setMatkulId] = useState(awal.matkulId);
@@ -131,6 +131,8 @@ export function FormTugas({ judul: judulHalaman, awal, batal, simpan }: Isi) {
           <legend className={link.length > 0 ? 'mb-1.5 font-semibold' : 'sr-only'}>Link</legend>
           <EditorTautan link={link} ubah={setLink} />
         </fieldset>
+
+        {children}
 
         <Kolom label="Catatan" opsional petunjuk="Awali baris dengan - untuk membuat daftar. Apit dengan ** supaya tebal.">
           {(atribut) => (

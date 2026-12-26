@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
 import type { Jadwal, Matkul, Tugas } from '../../data/tipe';
-import { kuliahBerikutnya, perluDikerjakan } from './pilih';
+import { kuliahBerikutnya, perluDikerjakan, ringkasHari } from './pilih';
 
 // Jumat, 25 Desember 2026.
 const jumat = (jam: number, menit = 0) => new Date(2026, 11, 25, jam, menit);
@@ -12,6 +12,7 @@ const tugas = (id: string, deadline: Date | null, status: Tugas['status'] = 'bel
   matkulId: null,
   deadline,
   status,
+  langkah: [],
   link: [],
   catatan: '',
   belumTerkirim: false,
@@ -22,6 +23,7 @@ const matkul = (id: string, ...jadwal: [Jadwal['hari'], string][]): Matkul => ({
   nama: id,
   dosen: '',
   warna: 'langit',
+  stiker: null,
   semester: '',
   link: [],
   catatan: '',
@@ -81,5 +83,21 @@ describe('kuliahBerikutnya', () => {
 
   test('tidak ada kalau belum ada jadwal', () => {
     expect(ringkas([matkul('hukum')], SABTU)).toBeUndefined();
+  });
+});
+
+describe('ringkasHari', () => {
+  const kuliah = [matkul('pagi', [5, '08:00']), matkul('sore', [5, '16:00'])].map((satu) => ({
+    ...satu,
+    jadwal: satu.jadwal.map((jadwal) => ({ ...jadwal, selesai: jadwal.mulai === '08:00' ? '09:40' : '17:40' })),
+  }));
+
+  test('menyebut kuliah yang tersisa dan tugas yang paling mendesak', () => {
+    expect(ringkasHari(kuliah, [tugas('a', jumat(7)), tugas('b', jumat(23, 59))], jumat(13))).toBe('1 kuliah lagi, 1 tugas telat');
+    expect(ringkasHari(kuliah, [tugas('b', jumat(23, 59))], jumat(7))).toBe('2 kuliah lagi, 1 deadline hari ini');
+  });
+
+  test('hari yang kosong disebut santai, yang sudah dikumpulkan tidak dihitung', () => {
+    expect(ringkasHari(kuliah, [tugas('a', jumat(7), 'dikumpulkan')], jumat(20))).toBe('Hari ini santai');
   });
 });

@@ -1,9 +1,10 @@
 import { useState } from 'react';
 import { useData } from '../../data/PenyediaData';
 import type { Matkul, Tugas } from '../../data/tipe';
-import { kelompokkanTugas, useSekarang } from '../../data/waktu';
+import { kelompokkanTugas, selisihHari, useSekarang } from '../../data/waktu';
 import { BarisGeser } from '../../ui/BarisGeser';
 import { BarisTab, PanelTab, type Tab } from '../../ui/BarisTab';
+import { Adegan } from '../../ui/gambar/Adegan';
 import { Bagian, Halaman, Kosong, gayaWarna } from '../../ui/Halaman';
 import { chip } from '../../ui/Matkul';
 import { Tombol } from '../../ui/Tombol';
@@ -33,6 +34,11 @@ export function DaftarTugas() {
   const dipilih = pilihanMatkul.find(({ id }) => id === saringan.matkulId);
   const tampil = saringTugas(tugas, status, dipilih?.id ?? null);
 
+  const mingguIni = tugas.filter(
+    ({ deadline, status: satu }) => deadline && satu !== 'dikumpulkan' && selisihHari(sekarang, deadline) <= 7,
+  ).length;
+  const ringkasan = tugas.length === 0 ? undefined : mingguIni > 0 ? `${mingguIni} menunggu sampai minggu depan` : 'Minggu ini aman';
+
   const tab: Tab<SaringanStatus>[] = [
     { id: 'aktif', judul: 'Aktif', jumlah: saringTugas(tugas, 'aktif', null).length },
     { id: 'belum', judul: 'Belum' },
@@ -44,6 +50,8 @@ export function DaftarTugas() {
     <Halaman
       judul="Tugas"
       warna="jambu"
+      gambar={<Adegan nama="tugas" />}
+      keterangan={ringkasan}
       utama={{ teks: 'Tugas', href: '#/tugas/baru' }}
       tab={
         // Jarak tab dirapatkan di HP supaya keempatnya muat di layar 360 px.
@@ -162,13 +170,13 @@ type IsiKosong = {
 function DaftarKosong({ status, belumAdaTugas, matkul, semuaMatkul }: IsiKosong) {
   if (matkul) {
     return (
-      <Kosong aksi={<Tombol onClick={semuaMatkul}>Tampilkan semua matkul</Tombol>}>
+      <Kosong gambar={<Adegan nama="santai" />} aksi={<Tombol onClick={semuaMatkul}>Tampilkan semua matkul</Tombol>}>
         Tidak ada tugas {matkul.nama} {SEBUTAN[status]}.
       </Kosong>
     );
   }
   if (belumAdaTugas) {
-    return <Kosong>Belum ada tugas. Catat yang pertama dengan tombol + Tugas. Cukup isi judulnya, sisanya bisa menyusul.</Kosong>;
+    return <Kosong gambar={<Adegan nama="santai" />}>Belum ada tugas. Catat yang pertama dengan tombol + Tugas. Cukup isi judulnya, sisanya bisa menyusul.</Kosong>;
   }
-  return <Kosong>{PESAN_KOSONG[status]}</Kosong>;
+  return <Kosong gambar={<Adegan nama={status === 'aktif' ? 'beres' : 'santai'} />}>{PESAN_KOSONG[status]}</Kosong>;
 }

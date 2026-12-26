@@ -23,7 +23,7 @@ export function Navigasi({ aktif }: { aktif: IdHalaman }) {
       className="fixed inset-x-0 bottom-0 z-10 border-t border-garis bg-kertas px-2 pb-[env(safe-area-inset-bottom)] md:inset-y-0 md:right-auto md:flex md:w-52 md:flex-col md:border-0 md:bg-transparent md:pt-7 md:pr-0 md:pl-4"
     >
       <p className="hidden pb-6 pl-3 text-[1.625rem]/none font-extrabold font-stretch-[118%] md:block">CariDut</p>
-      <ul className="grid grid-cols-4 pb-2 md:grid-cols-1 md:gap-1 md:pb-0">
+      <ul className="grid grid-cols-5 pb-2 md:grid-cols-1 md:gap-1 md:pb-0">
         {HALAMAN.map(({ id, judul }) => {
           const dipilih = id === aktif;
           return (
@@ -31,13 +31,15 @@ export function Navigasi({ aktif }: { aktif: IdHalaman }) {
               <a
                 href={`#/${id}`}
                 aria-current={dipilih ? 'page' : undefined}
-                className={`-mt-px flex min-h-14 flex-col items-center justify-center gap-0.5 rounded-b-besar text-[0.8125rem]/tight transition-colors md:mt-0 md:min-h-11 md:flex-row md:justify-start md:gap-3 md:rounded-l-besar md:rounded-r-none md:px-3 md:text-isi ${
+                className={`-mt-px flex min-h-14 flex-col items-center justify-center gap-0.5 rounded-b-besar text-[0.8125rem]/tight whitespace-nowrap font-stretch-[84%] transition-colors active:scale-95 md:mt-0 md:min-h-11 md:flex-row md:justify-start md:gap-3 md:rounded-l-besar md:rounded-r-none md:px-3 md:text-isi md:font-stretch-[100%] ${
                   dipilih
                     ? 'bg-(--pita) font-bold md:bg-kertas'
                     : 'font-medium text-redup hover:text-tinta md:font-semibold md:text-tinta/80'
                 }`}
               >
-                <Ikon nama={id} />
+                <span className={dipilih ? 'pantul' : ''}>
+                  <Ikon nama={id} />
+                </span>
                 {judul}
               </a>
             </li>

@@ -1,7 +1,11 @@
 import { useData } from '../../data/PenyediaData';
 import type { Matkul } from '../../data/tipe';
 import { kelasBerikutnya, useSekarang } from '../../data/waktu';
+import { stikerDari } from '../../data/stiker';
+import { Adegan } from '../../ui/gambar/Adegan';
+import { Stiker } from '../../ui/gambar/Stiker';
 import { Bagian, gayaWarna, Halaman, Kosong } from '../../ui/Halaman';
+import { useLayar } from '../../ui/useLayar';
 import { kelompokkanSemester, urutkanMatkul } from './urutan';
 
 export function DaftarMatkul() {
@@ -15,10 +19,12 @@ export function DaftarMatkul() {
       judul="Mata Kuliah"
       warna="pandan"
       keterangan={satuSemester?.semester}
+      gambar={<Adegan nama="matkul" />}
+      lebar
       utama={{ teks: 'Matkul', href: '#/matkul/baru' }}
     >
       {matkul.length === 0 && (
-        <Kosong>
+        <Kosong gambar={<Adegan nama="santai" />}>
           Belum ada matkul. Tambahkan dengan tombol Matkul: namanya saja sudah cukup, jadwal dan link bisa menyusul.
         </Kosong>
       )}
@@ -41,27 +47,43 @@ const SUDUT_MAP = ['rounded-tl-none', '', 'rounded-tr-none'] as const;
 
 /** Setiap map menutupi bagian bawah map sebelumnya. Garis putih memisahkan map yang warnanya sama. */
 function TumpukanMap({ matkul, sekarang }: { matkul: Matkul[]; sekarang: Date }) {
+  // Di laptop dibagi dua tumpukan supaya semuanya terlihat tanpa menggulir.
+  const separuh = useLayar('(min-width: 64rem)') && matkul.length > 3 ? Math.ceil(matkul.length / 2) : matkul.length;
+  return (
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-x-10 lg:max-w-none lg:grid-cols-2">
+      <Tumpukan matkul={matkul.slice(0, separuh)} sekarang={sekarang} />
+      {separuh < matkul.length && <Tumpukan matkul={matkul.slice(separuh)} sekarang={sekarang} />}
+    </div>
+  );
+}
+
+function Tumpukan({ matkul, sekarang }: { matkul: Matkul[]; sekarang: Date }) {
   const { tugas } = useData();
   return (
     <ul className="-mx-0.5 pt-7">
       {matkul.map((satu, nomor) => {
         const jumlah = tugas.filter(({ matkulId, status }) => matkulId === satu.id && status !== 'dikumpulkan').length;
         return (
-          <li key={satu.id} className="-mt-2.5 first:mt-0 last:*:pb-6">
+          <li key={satu.id} className="map-muncul -mt-2.5 first:mt-0 last:*:pb-7" style={{ animationDelay: `${nomor * 55}ms` }}>
             <a
               href={`#/matkul/${satu.id}`}
               style={gayaWarna(satu.warna)}
-              className={`group relative flex items-baseline justify-between gap-4 rounded-besar border-2 border-kertas bg-(--w) px-4 pt-3 pb-13 focus-visible:outline-offset-[-7px] ${SUDUT_MAP[nomor % 3]}`}
+              className={`group relative block min-h-26 rounded-besar border-2 border-kertas bg-(--w) pt-3 pb-13 pl-4 transition-[translate] hover:-translate-y-1.5 active:-translate-y-0.5 ${nomor % 3 === 1 ? 'pr-34' : 'pr-20'} focus-visible:outline-offset-[-7px] ${SUDUT_MAP[nomor % 3]}`}
             >
               <span
                 className={`absolute bottom-full rounded-t-besar border-2 border-b-0 border-kertas bg-(--w) px-3 pt-1.5 pb-1 text-kecil font-semibold tabular-nums ${LETAK_KUPING[nomor % 3]}`}
               >
                 {kelasBerikutnya(satu, sekarang) ?? 'Tanpa jadwal'}
               </span>
-              <span className="min-w-0 text-besar font-extrabold font-stretch-[112%] group-hover:underline">
+              <span className="block text-besar font-extrabold font-stretch-[112%] group-hover:underline">
                 {satu.nama}
               </span>
-              {jumlah > 0 && <span className="shrink-0 text-kecil font-semibold">{jumlah} tugas</span>}
+              <span className="mt-0.5 block text-kecil">{jumlah > 0 ? `${jumlah} tugas menunggu` : 'Tidak ada tugas'}</span>
+              {/* Kuping map berikutnya di kanan menutupi pojok ini, jadi stikernya digeser. */}
+              <Stiker
+                nama={stikerDari(satu)}
+                className={`absolute top-2.5 size-15 transition-[rotate] group-hover:rotate-0 ${nomor % 2 ? '-rotate-6' : 'rotate-6'} ${nomor % 3 === 1 ? 'right-18' : 'right-3'}`}
+              />
             </a>
           </li>
         );

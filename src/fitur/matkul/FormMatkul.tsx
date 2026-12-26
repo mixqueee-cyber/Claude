@@ -11,6 +11,8 @@ import { Bagian, gayaWarna, Halaman } from '../../ui/Halaman';
 import { useTulis } from '../../ui/Kabar';
 import { useKetikan } from '../../ui/ketikan';
 import { ISIAN, Kolom } from '../../ui/Kolom';
+import { stikerDari } from '../../data/stiker';
+import { PilihStiker } from '../../ui/gambar/PilihStiker';
 import { chip } from '../../ui/Matkul';
 import { EditorTautan } from '../../ui/Tautan';
 import { Tombol } from '../../ui/Tombol';
@@ -29,6 +31,7 @@ const isiBaru = (semua: Matkul[]): IsiMatkul => ({
   nama: '',
   dosen: '',
   warna: warnaBerikutnya(semua),
+  stiker: null,
   semester: semesterTerakhir ?? kelompokkanSemester(semua)[0]?.semester ?? '',
   jadwal: [],
   link: [],
@@ -77,6 +80,7 @@ export function FormMatkul({ matkul }: { matkul?: Matkul }) {
       nama: isi.nama.trim(),
       dosen: isi.dosen.trim(),
       warna: isi.warna,
+      stiker: isi.stiker,
       semester: isi.semester.trim(),
       jadwal: isi.jadwal === awal.jadwal ? awal.jadwal : isi.jadwal.map((satu) => ({ ...satu, ruang: satu.ruang.trim() })),
       link: isi.link,
@@ -93,7 +97,7 @@ export function FormMatkul({ matkul }: { matkul?: Matkul }) {
       pulangKe(`#/matkul/${id}`);
       return;
     }
-    tulis(tulisPerubahan(uid, 'matkul', id, { awal, baru: rapi, kini: isiDari(tersimpan) }));
+    tulis(tulisPerubahan(uid, 'matkul', id, { awal, baru: rapi, kini: isiDari(tersimpan), pulihkan: () => simpanMatkul(uid, id, rapi) }));
     setMenunggu({ sebelum: tersimpan });
   }
 
@@ -148,6 +152,9 @@ export function FormMatkul({ matkul }: { matkul?: Matkul }) {
           </Kolom>
           <div className="md:col-span-2">
             <PilihWarna nilai={isi.warna} ubah={(warna) => ubah({ warna })} />
+          </div>
+          <div className="md:col-span-2" style={gayaWarna(isi.warna)}>
+            <PilihStiker nilai={stikerDari(isi)} ubah={(stiker) => ubah({ stiker })} />
           </div>
         </div>
 

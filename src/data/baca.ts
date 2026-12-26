@@ -1,10 +1,12 @@
 import { bacaLink } from './link';
 import {
+  STIKER,
   WARNA,
   type Hari,
   type IsiMatkul,
   type IsiTugas,
   type Jadwal,
+  type Langkah,
   type LinkMasuk,
   type StatusTugas,
   type Tautan,
@@ -44,12 +46,23 @@ function bacaJadwal(isi: Mentah): Jadwal | null {
   return { hari: hari as Hari, mulai, selesai, ruang: teks(isi.ruang) };
 }
 
+/** Langkah yang dihapus di satu perangkat dan dicentang di perangkat lain bisa tersisa tanpa teks. Itu dilewati. */
+function bacaLangkah(nilai: unknown): Langkah[] {
+  if (typeof nilai !== 'object' || nilai === null) return [];
+  return Object.entries(nilai as Record<string, Mentah | null>)
+    .flatMap(([id, isi]) =>
+      isi && teks(isi.teks) ? [{ id, teks: teks(isi.teks), selesai: isi.selesai === true, urutan: Number(isi.urutan) || 0 }] : [],
+    )
+    .toSorted((a, b) => a.urutan - b.urutan || a.id.localeCompare(b.id));
+}
+
 export function bacaMatkul(id: string, isi: Mentah): IsiMatkul & { id: string } {
   return {
     id,
     nama: teks(isi.nama),
     dosen: teks(isi.dosen),
     warna: WARNA.find((warna) => warna === isi.warna) ?? WARNA[0],
+    stiker: STIKER.find((stiker) => stiker === isi.stiker) ?? null,
     semester: teks(isi.semester),
     jadwal: daftar(isi.jadwal, bacaJadwal),
     link: daftar(isi.link, bacaTautan),
@@ -64,6 +77,7 @@ export function bacaTugas(id: string, isi: Mentah): IsiTugas & { id: string } {
     matkulId: teks(isi.matkulId) || null,
     deadline: tanggal(isi.deadline),
     status: STATUS.find((status) => status === isi.status) ?? 'belum',
+    langkah: bacaLangkah(isi.langkah),
     link: daftar(isi.link, bacaTautan),
     catatan: teks(isi.catatan),
   };

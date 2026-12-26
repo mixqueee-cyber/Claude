@@ -5,6 +5,7 @@ import { Masuk } from './fitur/akun/Masuk';
 import { useAkun } from './fitur/akun/useAkun';
 import { Cari } from './fitur/cari/Cari';
 import { HariIni } from './fitur/hari-ini/HariIni';
+import { Jadwal } from './fitur/jadwal/Jadwal';
 import { KotakMasuk } from './fitur/kotak-masuk/KotakMasuk';
 import { LinkDariLuar } from './fitur/kotak-masuk/LinkDariLuar';
 import { MataKuliah } from './fitur/matkul/MataKuliah';
@@ -17,6 +18,7 @@ import { Navigasi } from './ui/Navigasi';
 
 const ISI: Record<IdHalaman, ComponentType<Rute>> = {
   'hari-ini': HariIni,
+  jadwal: Jadwal,
   tugas: HalamanTugas,
   matkul: MataKuliah,
   'kotak-masuk': KotakMasuk,

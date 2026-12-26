@@ -1,6 +1,7 @@
 import { useRef } from 'react';
 import { flushSync } from 'react-dom';
 import { Catatan } from '../../ui/Catatan';
+import { Adegan } from '../../ui/gambar/Adegan';
 import { Kosong } from '../../ui/Halaman';
 import { ISIAN, Kolom } from '../../ui/Kolom';
 import { Tombol } from '../../ui/Tombol';
@@ -63,7 +64,7 @@ export function CatatanMatkul({ isi, draf, ubahDraf, simpan }: Isi) {
       <div className="mt-6">{tombol}</div>
     </>
   ) : (
-    <Kosong aksi={tombol}>
+    <Kosong gambar={<Adegan nama="santai" />} aksi={tombol}>
       Belum ada catatan. Cocok untuk hal yang sering dicari lagi: bobot nilai, format makalah, atau kontak dosen.
     </Kosong>
   );

@@ -22,10 +22,11 @@ export function UbahTugas({ id, param }: { id: string; param: URLSearchParams })
   function simpan(isi: IsiForm) {
     const kini = tugas.find((satu) => satu.id === id);
     const sebelum = keForm(awal!);
-    if (!kini) tulis(simpanTugas(uid, id, { ...isi, status: awal!.status }));
+    const { status, langkah } = kini ?? awal!;
+    const tulisUlang = () => simpanTugas(uid, id, { ...isi, status, langkah });
+    if (!kini) tulis(tulisUlang());
     else if (adaPerubahan(sebelum, isi)) {
-      const { id: _, belumTerkirim: __, ...isiKini } = kini;
-      tulis(tulisPerubahan(uid, 'tugas', id, { awal: sebelum, baru: isi, kini: isiKini }));
+      tulis(tulisPerubahan(uid, 'tugas', id, { awal: sebelum, baru: isi, kini: keForm(kini), pulihkan: tulisUlang }));
     }
     selesai();
   }

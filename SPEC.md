@@ -27,11 +27,14 @@ Masalah yang diselesaikan:
 | Halaman | Isi | Aksi utama |
 |---|---|---|
 | **Hari Ini** (pembuka) | Kuliah hari ini, tugas terlambat, deadline 7 hari ke depan, jumlah isi Kotak Masuk | Tandai status, buka tugas |
+| **Jadwal** | Kuliah seminggu digambar sesuai jamnya, dan kalender deadline sebulan | Buka matkul, tambah tugas di sebuah tanggal |
 | **Tugas** | Semua tugas, disaring per status dan matkul, diurutkan dari deadline terdekat | Tambah, ubah, cari tugas |
 | **Mata Kuliah** | Per matkul: jadwal, dosen, link penting, tugas, catatan | Tambah link atau tugas |
 | **Kotak Masuk** | Link yang disimpan cepat dan belum dirapikan | Pindahkan ke tugas atau matkul |
 
-Pencarian mencakup judul tugas, nama matkul, label dan alamat link, serta isi catatan.
+Di dalam tugas ada checklist langkah. Mencentang langkah pertama mengubah statusnya menjadi "Dikerjakan".
+
+Pencarian mencakup judul tugas, langkahnya, nama matkul, label dan alamat link, serta isi catatan.
 
 ## Alur penting
 

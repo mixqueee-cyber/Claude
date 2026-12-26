@@ -11,6 +11,7 @@ const matkul = (nama: string, sisa: Partial<Matkul> = {}): Matkul => ({
   nama,
   dosen: '',
   warna: 'jambu',
+  stiker: null,
   semester: '',
   jadwal: [],
   link: [],

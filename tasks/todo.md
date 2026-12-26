@@ -174,5 +174,11 @@ Bergantung: 12–18 · Ukuran: M · File: `src/ui/`, halaman yang bermasalah
 
 Bergantung: 6, 19 · Ukuran: S · File: `README.md`, nomor versi
 
+### Tambahan setelah kamu melihat pratinjau
+- [x] Jadwal seminggu dan kalender deadline
+- [x] Checklist langkah di dalam tugas
+- [x] Gambar (Dut dan stiker matkul) dan gerak
+- [ ] Kamu setuju dengan tampilan dan isinya. Setelah itu baru dibungkus lagi menjadi aplikasi atau website
+
 ### ✅ Titik cek D
 - [ ] Kamu menyatakan V1 selesai. Daftar V2 disusun dari pemakaian nyata

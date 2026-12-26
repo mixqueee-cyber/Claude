@@ -3,7 +3,8 @@
 Aplikasi pribadi untuk kuliah sehari-hari: menyimpan link tugas, deadline, jadwal kelas, dan catatan. Jalan di HP Android dan laptop, tersinkron lewat cloud, dan tetap bisa dipakai tanpa internet.
 
 - **Hari Ini:** kuliah dan tugas yang perlu dikerjakan sekarang.
-- **Tugas:** deadline, status, link, dan catatan, disaring per matkul.
+- **Jadwal:** kuliah seminggu penuh dan kalender deadline.
+- **Tugas:** deadline, status, checklist, link, dan catatan, disaring per matkul.
 - **Mata Kuliah:** jadwal, link, dan catatan untuk tiap matkul.
 - **Kotak Masuk:** simpan link dulu, rapikan belakangan. Di HP bisa lewat menu Bagikan.
 - **Pengingat di HP:** H-3, H-1, dan 3 jam sebelum deadline, ditambah ringkasan pagi.
@@ -28,6 +29,7 @@ Butuh Node.js 24 dan Java 25. Cloud-nya tiruan, jadi data asli tidak tersentuh.
 ```
 npm install
 npm run dev              # jalankan di browser, akun uji dibuat otomatis
+npm run build:pratinjau  # satu file HTML dengan data contoh, untuk melihat tampilannya
 npm test                 # tes unit dan aturan akses
 npm run e2e              # tes alur di browser
 npm run typecheck        # cek tipe

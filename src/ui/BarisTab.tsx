@@ -35,7 +35,7 @@ export function BarisTab<Id extends string>({ nama, tab, aktif, pilih }: Isi<Id>
             tabIndex={dipilih ? 0 : -1}
             onClick={() => pilih(id)}
             className={`min-h-11 rounded-t-besar px-3 whitespace-nowrap transition-colors md:px-4 ${
-              dipilih ? 'bg-kertas font-bold' : 'font-semibold text-tinta/80 hover:bg-tinta/10'
+              dipilih ? 'bg-kertas font-bold' : 'bg-kertas/40 font-semibold text-tinta/85 hover:bg-kertas/65'
             }`}
           >
             {judul}
@@ -49,7 +49,7 @@ export function BarisTab<Id extends string>({ nama, tab, aktif, pilih }: Isi<Id>
 
 export function PanelTab({ aktif, children }: { aktif: string; children: React.ReactNode }) {
   return (
-    <div id="panel-tab" role="tabpanel" aria-labelledby={`tab-${aktif}`}>
+    <div key={aktif} className="muncul" id="panel-tab" role="tabpanel" aria-labelledby={`tab-${aktif}`}>
       {children}
     </div>
   );
