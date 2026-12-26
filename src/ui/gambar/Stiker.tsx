@@ -4,14 +4,14 @@ import type { Stiker as StikerMatkul, StikerHarian } from '../../data/tipe';
 export type NamaStiker = StikerMatkul | StikerHarian;
 
 // Digambar di kotak 64 x 64. Garis putih di sekelilingnya dibuat dari salinan gambar yang ditebalkan.
-const m = 'var(--gambar-merah)';
-const k = 'var(--gambar-kuning)';
-const h = 'var(--gambar-hijau)';
-const b = 'var(--gambar-biru)';
-const u = 'var(--gambar-ungu)';
-const o = 'var(--gambar-oranye)';
+const m = 'var(--isi-merah)';
+const k = 'var(--isi-kuning)';
+const h = 'var(--isi-hijau)';
+const b = 'var(--isi-biru)';
+const u = 'var(--isi-ungu)';
+const o = 'var(--isi-oranye)';
 const t = 'var(--color-tinta)';
-const p = 'var(--color-kertas)';
+const p = 'var(--isi-kertas)';
 const garis = { fill: 'none', stroke: t, strokeWidth: 3.5, strokeLinecap: 'round', strokeLinejoin: 'round' } as const;
 
 const GAMBAR: Record<NamaStiker, ReactNode> = {
@@ -54,15 +54,15 @@ const GAMBAR: Record<NamaStiker, ReactNode> = {
       <path fill={b} d="M12 8h26c6 0 9 3 9 9v11c0 6-3 9-9 9H23L12 46V37c-5 0-8-3-8-9V17c0-6 3-9 8-9z" />
       <path fill={k} d="M31 26h21c5 0 8 3 8 8v9c0 5-3 8-8 8v8l-10-8H31c-5 0-8-3-8-8v-9c0-5 3-8 8-8z" />
       <path {...garis} d="M33 38.5h.1M41.5 38.5h.1M50 38.5h.1" strokeWidth={5} />
-      <path {...garis} stroke={p} d="M13 18h22" />
+      <path {...garis} stroke="#fff" d="M13 18h22" />
     </>
   ),
   lampu: (
     <>
       <path fill={k} d="M32 5c12 0 20 8 20 19 0 9-6 13-9 20H21c-3-7-9-11-9-20C12 13 20 5 32 5z" />
-      <path {...garis} stroke={o} d="M25 25l5 5v13M39 25l-5 5v13" />
+      <path {...garis} stroke="var(--gambar-oranye)" d="M25 25l5 5v13M39 25l-5 5v13" />
       <path fill={t} d="M22 46h20v4c0 5-4 9-10 9s-10-4-10-9z" />
-      <path {...garis} stroke={p} strokeWidth={2.5} d="M25 51h14" />
+      <path {...garis} stroke="#fff" strokeWidth={2.5} d="M25 51h14" />
     </>
   ),
   labu: (
@@ -79,7 +79,7 @@ const GAMBAR: Record<NamaStiker, ReactNode> = {
     <>
       <circle fill={p} cx="32" cy="32" r="27" />
       {[0, 60, 120].map((putar) => (
-        <ellipse key={putar} fill="none" stroke={[b, m, u][putar / 60]} strokeWidth="3.5" cx="32" cy="32" rx="25" ry="9.5" transform={`rotate(${putar} 32 32)`} />
+        <ellipse key={putar} fill="none" stroke={`var(--gambar-${['biru', 'merah', 'ungu'][putar / 60]})`} strokeWidth="3.5" cx="32" cy="32" rx="25" ry="9.5" transform={`rotate(${putar} 32 32)`} />
       ))}
       <circle fill={k} cx="32" cy="32" r="6.5" />
     </>
@@ -88,7 +88,7 @@ const GAMBAR: Record<NamaStiker, ReactNode> = {
     <>
       <rect fill={t} x="10" y="11" width="44" height="33" rx="5" />
       <rect fill={b} x="14" y="15" width="36" height="25" rx="2" />
-      <path {...garis} stroke={p} d="M25 22l-6 5.5 6 5.5M39 22l6 5.5-6 5.5M34 21l-4 13" strokeWidth={3} />
+      <path {...garis} stroke="#fff" d="M25 22l-6 5.5 6 5.5M39 22l6 5.5-6 5.5M34 21l-4 13" strokeWidth={3} />
       <path fill={u} d="M3 46h58v2c0 4-3 6-7 6H10c-4 0-7-2-7-6z" />
     </>
   ),
@@ -113,8 +113,8 @@ const GAMBAR: Record<NamaStiker, ReactNode> = {
     <>
       <path fill={p} d="M12 8h40l-5 46c0 4-3 5-6 5H23c-3 0-6-1-6-5z" />
       <path fill={b} d="M14 24c6-4 12 3 18 0s12-3 18 0l-3 29c0 4-3 6-6 6H23c-3 0-6-2-6-6z" />
-      <path {...garis} stroke={p} d="M23 34l1 12" />
-      <path {...garis} stroke={m} strokeWidth={4.5} d="M36 26L43 3h8" />
+      <path {...garis} stroke="#fff" d="M23 34l1 12" />
+      <path {...garis} stroke="var(--gambar-merah)" strokeWidth={4.5} d="M36 26L43 3h8" />
     </>
   ),
   apel: (
@@ -122,7 +122,7 @@ const GAMBAR: Record<NamaStiker, ReactNode> = {
       <path fill={m} d="M32 18c6-6 24-6 25 11 1 14-10 29-18 29-4 0-5-2-7-2s-3 2-7 2C17 58 6 43 7 29 8 12 26 12 32 18z" />
       <path {...garis} d="M32 18c0-6 1-9 4-13" />
       <path fill={h} d="M35 13c4-9 13-9 17-6-2 7-10 11-17 6z" />
-      <path {...garis} stroke={p} d="M16 28c0-4 2-7 6-8" />
+      <path {...garis} stroke="#fff" d="M16 28c0-4 2-7 6-8" />
     </>
   ),
   barbel: (
@@ -138,7 +138,7 @@ const GAMBAR: Record<NamaStiker, ReactNode> = {
     <>
       <path fill={o} d="M8 17c7 5 14 4 19-2 5 13 14 17 27 20 6 1 7 6 7 11H6c-3-9-1-20 2-29z" />
       <path fill={p} d="M5 45h56c1 6-1 9-5 9H11c-5 0-7-3-6-9z" />
-      <path {...garis} stroke={p} d="M27 27l7-5M33 33l6-6" />
+      <path {...garis} stroke="#fff" d="M27 27l7-5M33 33l6-6" />
       <path {...garis} d="M9 50h46" strokeWidth={2.5} />
     </>
   ),
@@ -159,16 +159,16 @@ const GAMBAR: Record<NamaStiker, ReactNode> = {
   ),
   sapu: (
     <>
-      <path {...garis} strokeWidth={5} stroke={o} d="M53 5L33 30" />
+      <path {...garis} strokeWidth={5} stroke="var(--gambar-oranye)" d="M53 5L33 30" />
       <path fill={h} d="M26 24l15 12-5 6-15-12z" />
       <path fill={k} d="M21 30l15 12c-2 9-8 16-17 17-6-1-11-4-15-9 8-3 14-10 17-20z" />
-      <path {...garis} stroke={o} strokeWidth={2.8} d="M23 38c-3 7-7 12-12 16M29 43c-2 6-5 11-9 15" />
+      <path {...garis} stroke="var(--gambar-oranye)" strokeWidth={2.8} d="M23 38c-3 7-7 12-12 16M29 43c-2 6-5 11-9 15" />
     </>
   ),
   daun: (
     <>
       <path fill={h} d="M57 6c3 27-8 45-28 45C16 51 8 43 8 33 8 17 27 8 57 6z" />
-      <path {...garis} stroke={p} d="M46 17C32 23 22 32 15 44M31 27l-1-9M23 34l-9-3M33 27l10 3M25 34l10 5" strokeWidth={3} />
+      <path {...garis} stroke="#fff" d="M46 17C32 23 22 32 15 44M31 27l-1-9M23 34l-9-3M33 27l10 3M25 34l10 5" strokeWidth={3} />
       <path {...garis} d="M15 44c-3 5-5 9-6 14" />
     </>
   ),
@@ -177,7 +177,7 @@ const GAMBAR: Record<NamaStiker, ReactNode> = {
       <rect fill={t} x="15" y="4" width="34" height="56" rx="7" />
       <rect fill={b} x="19" y="11" width="26" height="40" rx="2" />
       <path fill={p} d="M26 24h12c3 0 4 2 4 4v5c0 3-2 4-4 4h-5l-5 5v-5h-2c-2 0-4-1-4-4v-5c0-2 1-4 4-4z" />
-      <path {...garis} stroke={m} strokeWidth={5} d="M8 12l48 42" />
+      <path {...garis} stroke="var(--gambar-merah)" strokeWidth={5} d="M8 12l48 42" />
     </>
   ),
   bebek: (
@@ -185,13 +185,13 @@ const GAMBAR: Record<NamaStiker, ReactNode> = {
       <path fill={k} d="M31 7c10 0 16 7 16 15 0 4-2 7-3 9 7 1 12-2 15-6 4 15-3 32-24 32H22C9 57 3 49 5 39c2-8 9-11 17-10-4-3-6-7-6-11C16 11 23 7 31 7z" />
       <path fill={o} d="M17 19c-6-1-12 1-14 5 4 4 11 4 16 1z" />
       <circle fill={t} cx="26" cy="17" r="3.2" />
-      <path {...garis} stroke={o} d="M24 42c4 7 14 8 21 1" />
+      <path {...garis} stroke="var(--gambar-oranye)" d="M24 42c4 7 14 8 21 1" />
     </>
   ),
   hati: (
     <>
       <path fill={m} d="M32 56C14 44 5 35 5 23 5 14 11 8 19 8c6 0 10 3 13 8 3-5 7-8 13-8 8 0 14 6 14 15 0 12-9 21-27 33z" />
-      <path {...garis} stroke={p} d="M11 31h10l4-9 7 18 5-12 3 3h12" />
+      <path {...garis} stroke="#fff" d="M11 31h10l4-9 7 18 5-12 3 3h12" />
     </>
   ),
 };

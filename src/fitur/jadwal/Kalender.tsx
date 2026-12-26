@@ -69,7 +69,7 @@ export function Kalender({ sekarang, param }: { sekarang: Date; param: URLSearch
           key={nomorBulan}
           ref={refKisi}
           onKeyDown={pakaiPanah}
-          className={`grid grid-cols-7 gap-1 ${arah > 0 ? 'dari-kanan' : arah < 0 ? 'dari-kiri' : ''}`}
+          className={`grid grid-cols-7 gap-1.5 ${arah > 0 ? 'dari-kanan' : arah < 0 ? 'dari-kiri' : ''}`}
         >
           {kisiBulan(dipilih)
             .flat()
@@ -120,9 +120,9 @@ function KotakTanggal({ tanggal, tugas, hariIni, dipilih, bulanLain, pilih }: Is
       aria-pressed={dipilih}
       tabIndex={dipilih ? 0 : -1}
       onClick={pilih}
-      className={`flex min-h-14 min-w-0 flex-col items-stretch gap-1 rounded-sedang p-1 text-left transition-colors lg:min-h-26 lg:p-1.5 ${
-        dipilih ? 'inset-ring-[2.5px] inset-ring-tinta' : 'inset-ring inset-ring-garis hover:bg-abu/70'
-      } ${bulanLain ? 'bg-abu/60 text-redup' : ''}`}
+      className={`flex min-h-14 min-w-0 flex-col items-stretch gap-1 rounded-sedang p-1 text-left transition-[translate] lg:min-h-26 lg:p-1.5 ${
+        dipilih ? 'liat [--w:var(--color-ubi)] [--wp:var(--pekat-ubi)]' : bulanLain ? 'bg-abu/60 text-redup' : 'kartu rounded-sedang! hover:-translate-y-0.5'
+      }`}
     >
       <span className="sr-only">{keterangan.filter(Boolean).join(', ')}</span>
       <span aria-hidden="true" className="contents">
@@ -149,7 +149,7 @@ function KotakTanggal({ tanggal, tugas, hariIni, dipilih, bulanLain, pilih }: Is
               key={satu.id}
               style={warna(satu)}
               className={`truncate rounded-kecil px-1.5 py-0.5 text-kecil/tight font-medium font-stretch-[88%] ${
-                satu.status === 'dikumpulkan' ? 'bg-(--w)/50 text-redup line-through' : 'bg-(--w) text-tinta'
+                satu.status === 'dikumpulkan' ? 'bg-(--w)/50 text-redup line-through' : 'bg-linear-to-b from-(--w) to-(--wp) text-tinta'
               }`}
             >
               {satu.judul}

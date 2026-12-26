@@ -168,7 +168,7 @@ function PilihMap({ matkul, pilih }: { matkul: Matkul[]; pilih: (matkul: Matkul)
             type="button"
             style={gayaWarna(satu.warna)}
             onClick={() => pilih(satu)}
-            className="min-h-12 w-full rounded-besar bg-(--w) px-4 py-2 text-left leading-snug font-bold hover:underline"
+            className="min-h-12 w-full tombol warna rounded-besar px-4 py-2 text-left leading-snug font-bold hover:underline"
           >
             {satu.nama}
           </button>

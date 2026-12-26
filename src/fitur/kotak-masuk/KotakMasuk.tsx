@@ -58,6 +58,7 @@ export function KotakMasuk() {
     <Halaman
       judul="Kotak Masuk"
       warna="langit"
+      pemandangan="kotak-masuk"
       kembali={{ nama: 'Kembali', ke: () => kembali('#/hari-ini') }}
       aksi={
         <>
@@ -72,7 +73,7 @@ export function KotakMasuk() {
       {kotakMasuk.length === 0 ? (
         <Kosong gambar={<Adegan nama="beres" />}>Kotak Masuk kosong. Tempel link tugas atau materi di atas, rapikan belakangan.</Kosong>
       ) : (
-        <ul aria-label="Link tersimpan" className="mt-4 divide-y divide-garis">
+        <ul aria-label="Link tersimpan" className="kartu mt-6 divide-y divide-garis px-4 py-1">
           {kotakMasuk.map((link) => (
             <BarisLink
               key={link.id}

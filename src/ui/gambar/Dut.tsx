@@ -30,19 +30,23 @@ const LENGAN_KANAN: Record<Lengan, string> = {
   depan: 'M92 70C92 79 85 83 77 81',
 };
 
+const BADAN =
+  'M10 49c0-8 4-12 11-12h21c5 0 6 3 8 7 1 2 3 3 6 3h26c8 0 12 4 12 11 2 12 2 18-1 26-1 5-5 7-11 7H20c-7 0-10-3-11-8-3-11-2-22 1-34z';
+
 /** Dut, si map gendut dari ikon aplikasi. Digambar di kotak 104 x 100 dengan telapak kaki di y = 99. */
 export function Dut({
   mata = 'buka',
   mulut = 'senyum',
   kiri = 'turun',
   kanan = 'turun',
-  depan = 'var(--color-kertas)',
+  depan = 'var(--isi-kertas)',
   belakang = 'var(--color-jambu)',
   kaki = 'berdiri',
   children,
 }: IsiDut) {
   return (
     <g>
+      {kaki === 'berdiri' && <ellipse className="fill-tinta opacity-20" cx="52" cy="99" rx="44" ry="4.5" />}
       {kaki !== 'tanpa' && (
         <g className="garis-dut">
           <path className={kaki === 'duduk' ? 'ayun-kiri' : undefined} d={kaki === 'duduk' ? 'M37 88c0 7-1 10-2 15h-6' : 'M38 88v10h-6'} />
@@ -53,12 +57,14 @@ export function Dut({
         <path className="garis-dut" d={LENGAN_KIRI[kiri]} />
         <path className={`garis-dut ${kanan === 'lambai' ? 'lambai' : ''}`} d={LENGAN_KANAN[kanan]} />
         <path fill={belakang} d="M13 36c0-6 3-9 9-9h28l5-8c2-4 5-5 9-5h16c7 0 10 3 10 10v50H13z" />
+        <path fill="var(--isi-teduh)" d="M13 36c0-6 3-9 9-9h28l5-8c2-4 5-5 9-5h16c7 0 10 3 10 10v50H13z" />
         <path
           fill={depan}
-          d="M10 49c0-8 4-12 11-12h21c5 0 6 3 8 7 1 2 3 3 6 3h26c8 0 12 4 12 11 2 12 2 18-1 26-1 5-5 7-11 7H20c-7 0-10-3-11-8-3-11-2-22 1-34z"
+          d={BADAN}
         />
-        <ellipse className="fill-(--gambar-merah) opacity-55" cx="27" cy="74" rx="6" ry="3.6" />
-        <ellipse className="fill-(--gambar-merah) opacity-55" cx="77" cy="74" rx="6" ry="3.6" />
+        <path fill="var(--isi-teduh)" d={BADAN} />
+        <ellipse className="fill-(--isi-merah) opacity-55" cx="27" cy="74" rx="6" ry="3.6" />
+        <ellipse className="fill-(--isi-merah) opacity-55" cx="77" cy="74" rx="6" ry="3.6" />
         <Mata bentuk={mata} />
         <Mulut bentuk={mulut} />
         {children}
@@ -87,7 +93,7 @@ function Mulut({ bentuk }: { bentuk: Mulut }) {
     return (
       <>
         <path className="fill-tinta" d="M45 72h14c0 6-3 9.5-7 9.5S45 78 45 72z" />
-        <path className="fill-(--gambar-merah)" d="M48 79.4c2-2.4 6-2.4 8 0-1 1.4-2.4 2.1-4 2.1s-3-.7-4-2.1z" />
+        <path className="fill-(--isi-merah)" d="M48 79.4c2-2.4 6-2.4 8 0-1 1.4-2.4 2.1-4 2.1s-3-.7-4-2.1z" />
       </>
     );
   if (bentuk === 'kaget') return <ellipse className="fill-tinta" cx="52" cy="76" rx="3" ry="3.8" />;

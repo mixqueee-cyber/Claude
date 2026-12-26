@@ -11,9 +11,9 @@ describe('racik', () => {
   });
 
   test('semua badan dan hiasan kepala bisa muncul, naga paling sering', () => {
-    for (const badan of BADAN) expect(bagian((w) => w.badan === badan)).toBeGreaterThan(0.05);
-    for (const kepala of HIASAN_KEPALA) expect(bagian((w) => w.kepala === kepala)).toBeGreaterThan(0.05);
-    expect(bagian((w) => w.badan === 'naga' || w.kepala === 'naga')).toBeGreaterThan(0.45);
+    for (const badan of BADAN) expect(bagian((w) => w.badan === badan)).toBeGreaterThan(0.03);
+    for (const kepala of HIASAN_KEPALA) expect(bagian((w) => w.kepala === kepala)).toBeGreaterThan(0.03);
+    expect(bagian((w) => w.badan === 'naga' || w.kepala === 'naga')).toBeGreaterThan(0.4);
   });
 
   test('peluang langka dan ajaib sesuai yang ditulis di aplikasi', () => {
@@ -23,9 +23,9 @@ describe('racik', () => {
   });
 
   test('nama dan cirinya terbaca', () => {
-    const wujud = { ...racik('x'), badan: 'siput', kepala: 'naga', sayap: 'roket', ekor: 'tanpa', mata: 'satu' } as const;
+    const wujud = { ...racik('x'), badan: 'siput', kepala: 'naga', sayap: 'roket', ekor: 'tanpa', mata: 'satu', pegangan: 'boba' } as const;
     expect(namaJenis(wujud)).toBe('Sipunaga');
-    expect(ciri(wujud)).toBe('Badan siput, tanduk naga, ransel roket, satu mata.');
+    expect(ciri(wujud)).toBe('Badan siput, tanduk naga, ransel roket, satu mata, selalu bawa boba.');
   });
 });
 

@@ -14,6 +14,7 @@ import { Pengaturan } from './fitur/pengaturan/Pengaturan';
 import { usePengingat } from './fitur/pengingat/usePengingat';
 import { HalamanTugas } from './fitur/tugas/HalamanTugas';
 import { uraiHash, useHash, type IdHalaman, type Rute } from './halaman';
+import { Isian } from './ui/gambar/Isian';
 import { PenyediaKabar } from './ui/Kabar';
 import { Navigasi } from './ui/Navigasi';
 
@@ -31,9 +32,16 @@ const ISI: Record<IdHalaman, ComponentType<Rute>> = {
 export function App() {
   const akun = useAkun();
   if (akun === undefined) return null;
-  if (akun === null) return <Masuk />;
+  if (akun === null)
+    return (
+      <>
+        <Isian />
+        <Masuk />
+      </>
+    );
   return (
     <PenyediaKabar>
+      <Isian />
       <PenyediaData key={akun.uid} uid={akun.uid} Gagal={DataGagal}>
         <Utama />
       </PenyediaData>
@@ -42,9 +50,9 @@ export function App() {
 }
 
 function Utama() {
-  const { tugas, matkul } = useData();
+  const data = useData();
   const rute = uraiHash(useHash());
-  usePengingat(tugas, matkul);
+  usePengingat(data);
   const Isi = ISI[rute.halaman];
   return (
     <>

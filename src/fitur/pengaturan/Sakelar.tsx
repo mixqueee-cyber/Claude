@@ -25,20 +25,17 @@ export function Sakelar({ judul, keterangan, nyala, ubah }: Isi) {
       </span>
       <span aria-hidden="true" className="flex shrink-0 flex-col items-center gap-0.5">
         <span
-          className={`block h-7 w-12 rounded-full border-2 border-tinta transition-colors ${nyala ? 'bg-tinta' : 'bg-kertas'}`}
+          className={`block h-8 w-14 rounded-full p-1 ${nyala ? 'liat [--w:var(--color-pandan)] [--wp:var(--pekat-pandan)]' : 'lubang'}`}
         >
-          <svg
-            viewBox="0 0 24 24"
-            className={`size-6 transition-[translate] ${nyala ? 'translate-x-5 fill-kertas' : 'fill-none'}`}
+          <span
+            className={`tombol m-0! grid size-6 place-items-center rounded-full [--dalam:2px] transition-[translate]! duration-200! ${nyala ? 'translate-x-6' : ''}`}
           >
-            <circle cx="12" cy="12" r="8" className="stroke-tinta stroke-2" />
             {nyala && (
-              <path
-                d="M8.5 12.2l2.5 2.5 4.5-5"
-                className="fill-none stroke-tinta stroke-2 [stroke-linecap:round] [stroke-linejoin:round]"
-              />
+              <svg viewBox="0 0 24 24" className="size-4.5 fill-none stroke-tinta stroke-3 [stroke-linecap:round] [stroke-linejoin:round]">
+                <path d="M6 12.5l4 4 8-9" />
+              </svg>
             )}
-          </svg>
+          </span>
         </span>
         <span className="text-[0.8125rem]/tight font-medium">{nyala ? 'Nyala' : 'Mati'}</span>
       </span>

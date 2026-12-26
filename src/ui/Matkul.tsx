@@ -7,7 +7,7 @@ export function LabelMatkul({ matkul }: { matkul: Matkul }) {
   return (
     <span
       style={gayaWarna(matkul.warna)}
-      className="inline-block max-w-full truncate rounded-kecil bg-(--w) px-1.5 align-bottom text-kecil/[1.35] font-medium text-tinta"
+      className="inline-block max-w-full truncate rounded-kecil bg-linear-to-b from-(--w) to-(--wp) px-1.5 align-bottom text-kecil/[1.35] font-medium text-tinta"
     >
       {matkul.nama}
     </span>
@@ -15,8 +15,8 @@ export function LabelMatkul({ matkul }: { matkul: Matkul }) {
 }
 
 const CHIP =
-  'inline-flex min-h-11 items-center gap-1.5 rounded-sedang px-3 text-left font-semibold whitespace-nowrap outline-offset-2 transition-shadow';
-export const chip = (dipilih: boolean) => `${CHIP} ${dipilih ? 'bg-(--w) inset-ring-[2.5px] inset-ring-tinta' : 'bg-(--w)'}`;
+  'tombol warna [--dalam:3px] inline-flex min-h-11 items-center gap-1.5 rounded-sedang px-3.5 text-left font-semibold whitespace-nowrap outline-offset-2';
+export const chip = (dipilih: boolean) => `${CHIP} ${dipilih ? 'masuk terpilih' : ''}`;
 
 type Isi = {
   label: string;

@@ -2,7 +2,7 @@ import { deleteField, setDoc, updateDoc, writeBatch } from 'firebase/firestore';
 import { db } from './firebase';
 import { dokumen, idBaru } from './koleksi';
 import { benihBaru, pertumbuhan, racik, type Pertumbuhan } from './makhluk';
-import { kunciTanggal } from './tanggal';
+import { berlakuPada, hariHarian, kunciTanggal } from './tanggal';
 import type {
   Bobot,
   CatatanHarian,
@@ -16,12 +16,7 @@ import type {
 } from './tipe';
 import { hariKe } from './waktu';
 
-const JAM_BERGANTI = 3;
-
-/** Hari baru dimulai pukul 03.00. Yang begadang sampai lewat tengah malam masih mencatat untuk hari yang sama. */
-export function hariHarian(sekarang: Date): Date {
-  return new Date(sekarang.getFullYear(), sekarang.getMonth(), sekarang.getDate() - (sekarang.getHours() < JAM_BERGANTI ? 1 : 0));
-}
+export { berlakuPada, hariHarian };
 
 export const hadiahRutinitas: Record<Bobot, { makanan: number; koin: number }> = {
   ringan: { makanan: 5, koin: 2 },
@@ -42,8 +37,6 @@ export const ID_AWAL = 'awal';
 /** Yang sedang diberi makan. */
 export const makhlukAktif = (makhluk: Makhluk[]): Makhluk | undefined =>
   makhluk.toSorted((a, b) => b.dipilihPada.getTime() - a.dipilihPada.getTime())[0];
-
-export const berlakuPada = ({ hari, arsip }: Rutinitas, tanggal: Date) => !arsip && hari.includes(hariKe(tanggal));
 
 // ---- Menulis ----
 // Makanan dan koin dicatat per hari dan per sumbernya, bukan dijumlahkan ke satu angka. Mencentang hal yang sama

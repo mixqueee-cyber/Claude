@@ -1,7 +1,7 @@
 import { arsipkanRutinitas } from '../../data/harian';
 import { useData } from '../../data/PenyediaData';
 import type { Rutinitas } from '../../data/tipe';
-import { hariPendek } from '../../data/waktu';
+import { hariPendek, tampilJam } from '../../data/waktu';
 import { kembali } from '../../halaman';
 import { Stiker } from '../../ui/gambar/Stiker';
 import { Bagian, Halaman, Kosong } from '../../ui/Halaman';
@@ -9,8 +9,14 @@ import { useTulis } from '../../ui/Kabar';
 import { TautanIkon, Tombol } from '../../ui/Tombol';
 import { NAMA_WAKTU } from './DaftarKebiasaan';
 
-const jadwalSingkat = ({ hari, waktu }: Rutinitas) =>
-  `${hari.length === 7 ? 'Setiap hari' : hari.map(hariPendek).join(', ')}, ${NAMA_WAKTU[waktu].toLowerCase()}`;
+const jadwalSingkat = ({ hari, waktu, pengingat }: Rutinitas) =>
+  [
+    hari.length === 7 ? 'Setiap hari' : hari.map(hariPendek).join(', '),
+    NAMA_WAKTU[waktu].toLowerCase(),
+    pengingat && `diingatkan ${tampilJam(pengingat)}`,
+  ]
+    .filter(Boolean)
+    .join(', ');
 
 export function AturKebiasaan() {
   const { uid, rutinitas } = useData();
@@ -29,7 +35,7 @@ export function AturKebiasaan() {
       {jalan.length === 0 ? (
         <Kosong>Belum ada kebiasaan yang berjalan. Buat dengan tombol Kebiasaan.</Kosong>
       ) : (
-        <ul className="mb-8">
+        <ul className="kartu mb-8 px-4 py-1">
           {jalan.map((satu) => (
             <li key={satu.id} className="muncul flex items-center gap-3 border-b border-garis py-2 last:border-0">
               <Stiker nama={satu.stiker} className="size-11" />
@@ -43,7 +49,7 @@ export function AturKebiasaan() {
         </ul>
       )}
       {arsip.length > 0 && (
-        <Bagian judul="Berhenti sementara">
+        <Bagian judul="Berhenti sementara" kartu>
           <ul>
             {arsip.map((satu) => (
               <li key={satu.id} className="flex items-center gap-3 border-b border-garis py-2 last:border-0">

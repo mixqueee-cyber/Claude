@@ -1,4 +1,5 @@
-import type { Matkul, Tugas } from '../../data/tipe';
+import { berlakuPada, hariHarian, kunciTanggal } from '../../data/tanggal';
+import type { CatatanHarian, Matkul, Rutinitas, Tugas } from '../../data/tipe';
 import { hariKe, jamDari, namaHari } from '../../data/waktu';
 
 export type PengaturanPengingat = {
@@ -29,19 +30,24 @@ const JEDA = [
 ];
 
 /** Android menolak lebih dari 500 alarm per aplikasi. Sisanya dijadwalkan saat aplikasi dibuka lagi. */
-const BATAS = 100;
+const BATAS = 200;
 
 export const POLA_JAM = /^([01]\d|2[0-3]):([0-5]\d)$/;
 
 // Dua bit terakhir id pengingat tugas berisi urutan jedanya, 0 sampai 2. Id yang berakhir dengan bit 3
-// (3, 7, 11, …) khusus untuk ringkasan dan notifikasi uji, jadi tidak bisa bertabrakan dengan tugas.
+// (3, 7, 11, …) untuk ringkasan, notifikasi uji, dan kebiasaan, jadi tidak bisa bertabrakan dengan tugas.
 const ID_RINGKASAN = 3;
+const AKHIRAN_KEBIASAAN = 3;
+/** Id 3 sampai 15 sudah dipakai ringkasan dan notifikasi uji. */
+const KODE_KEBIASAAN_TERKECIL = 4;
 
-function idPengingat(tugasId: string, urutan: number): number {
+function kodeDari(teks: string): number {
   let kode = 0x811c9dc5; // FNV-1a
-  for (let i = 0; i < tugasId.length; i++) kode = Math.imul(kode ^ tugasId.charCodeAt(i), 0x01000193);
-  return (kode >>> 3) * 4 + urutan;
+  for (let i = 0; i < teks.length; i++) kode = Math.imul(kode ^ teks.charCodeAt(i), 0x01000193);
+  return kode >>> 3;
 }
+
+const idPengingat = (tugasId: string, urutan: number) => kodeDari(tugasId) * 4 + urutan;
 
 function pengingatTugas(tugas: Tugas, matkul: Matkul[], sekarang: Date): Pengingat[] {
   const { deadline } = tugas;
@@ -79,16 +85,45 @@ function ringkasan(jam: string, sekarang: Date): Pengingat[] {
   ];
 }
 
+const HARI_KE_DEPAN = 7;
+
+/**
+ * Satu notifikasi per hari untuk kebiasaan yang minta diingatkan. Hari yang sudah tercapai dilewati, jadi begitu
+ * dicentang notifikasinya ikut batal. Dijadwalkan seminggu ke depan, lalu diperpanjang setiap aplikasi dibuka.
+ */
+function pengingatKebiasaan(rutinitas: Rutinitas, harian: CatatanHarian[], sekarang: Date): Pengingat[] {
+  const cocok = POLA_JAM.exec(rutinitas.pengingat ?? '');
+  if (!cocok) return [];
+  return Array.from({ length: HARI_KE_DEPAN }, (_, geser) => {
+    const waktu = new Date(sekarang.getFullYear(), sekarang.getMonth(), sekarang.getDate() + geser, Number(cocok[1]), Number(cocok[2]));
+    return { waktu, hari: hariHarian(waktu) };
+  })
+    .filter(({ waktu, hari }) => {
+      const jumlah = harian.find(({ id }) => id === kunciTanggal(hari))?.isi[rutinitas.id]?.jumlah ?? 0;
+      return waktu > sekarang && berlakuPada(rutinitas, hari) && jumlah < rutinitas.target;
+    })
+    .map(({ waktu, hari }) => ({
+      id: Math.max(KODE_KEBIASAAN_TERKECIL, kodeDari(`${rutinitas.id}-${kunciTanggal(hari)}`)) * 4 + AKHIRAN_KEBIASAAN,
+      waktu,
+      judul: rutinitas.nama,
+      isi: 'Makhlukmu menunggu makanannya. Ketuk untuk mencentang.',
+      tujuan: '#/harian',
+      harian: false,
+    }));
+}
+
 /** Semua notifikasi yang seharusnya terjadwal di HP saat ini, dari yang paling dekat. */
 export function rencanaPengingat(
   tugas: Tugas[],
   matkul: Matkul[],
   pengaturan: PengaturanPengingat,
   sekarang: Date,
+  { rutinitas, harian }: { rutinitas: Rutinitas[]; harian: CatatanHarian[] } = { rutinitas: [], harian: [] },
 ): Pengingat[] {
   return [
     ...(pengaturan.aktif ? tugas.flatMap((satu) => pengingatTugas(satu, matkul, sekarang)) : []),
     ...(pengaturan.ringkasanPagi ? ringkasan(pengaturan.jamRingkasan, sekarang) : []),
+    ...rutinitas.flatMap((satu) => pengingatKebiasaan(satu, harian, sekarang)),
   ]
     .toSorted((a, b) => a.waktu.getTime() - b.waktu.getTime())
     .slice(0, BATAS);

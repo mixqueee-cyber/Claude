@@ -46,6 +46,8 @@
     <!-- Permissions -->
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Getaran singkat saat kebiasaan dicentang dan telur menetas. -->
+    <uses-permission android:name="android.permission.VIBRATE" />
 
     <!-- Pengingat tepat waktu tanpa bertanya ke pengguna. Android 13 ke atas memakai USE_EXACT_ALARM, yang
          langsung diizinkan. Versi di bawahnya memakai SCHEDULE_EXACT_ALARM, yang sudah ditulis plugin

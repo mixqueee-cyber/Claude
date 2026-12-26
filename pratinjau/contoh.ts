@@ -36,7 +36,7 @@ export function contoh(): Data {
     judul, matkulId, deadline, status, dikumpulkanPada: null, langkah: [], link: [], catatan: '', ...sisa,
   });
   const kebiasaan = (nama: string, stiker: IsiRutinitas['stiker'], waktu: IsiRutinitas['waktu'], target: number, urutan: number): IsiRutinitas => ({
-    nama, stiker, waktu, target, urutan, hari: [1, 2, 3, 4, 5, 6, 7], bobot: 'sedang', arsip: false,
+    nama, stiker, waktu, target, urutan, hari: [1, 2, 3, 4, 5, 6, 7], bobot: 'sedang', arsip: false, pengingat: null,
   });
   const rutinitas = {
     air: kebiasaan('Minum 8 gelas air', 'air', 'bebas', 8, 1),

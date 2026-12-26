@@ -3,6 +3,7 @@ import { useData } from '../../data/PenyediaData';
 import { hariKe, namaHari, useSekarang } from '../../data/waktu';
 import { gantiKe, type Rute } from '../../halaman';
 import { BarisTab, PanelTab, type Tab } from '../../ui/BarisTab';
+import { langitSekarang } from '../../ui/gambar/Pemandangan';
 import { Adegan, adeganWaktu } from '../../ui/gambar/Adegan';
 import { Bagian, Halaman } from '../../ui/Halaman';
 import { Ikon } from '../../ui/Ikon';
@@ -38,6 +39,7 @@ export function HariIni({ param }: Rute) {
         </>
       }
       warna="nangka"
+      pemandangan={langitSekarang(sekarang)}
       gambar={<Adegan nama={adeganWaktu(sekarang)} />}
       lebar
       tab={

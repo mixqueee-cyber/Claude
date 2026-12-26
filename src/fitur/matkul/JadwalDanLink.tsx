@@ -16,7 +16,7 @@ export function JadwalDanLink({ matkul }: { matkul: Matkul }) {
   const [menambah, setMenambah] = useState(false);
   return (
     <>
-      <Bagian judul="Jadwal">
+      <Bagian judul="Jadwal" kartu>
         {matkul.jadwal.length > 0 ? (
           <ul className="divide-y divide-garis">
             {urutkanJadwal(matkul.jadwal).map((jadwal, nomor) => (
@@ -38,6 +38,7 @@ export function JadwalDanLink({ matkul }: { matkul: Matkul }) {
       </Bagian>
       <Bagian
         judul="Link"
+        kartu
         aksi={
           <Tombol ikon="tambah" onClick={() => setMenambah(true)}>
             Tambah link

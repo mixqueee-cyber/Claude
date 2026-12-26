@@ -95,7 +95,11 @@ test('telur menetas, diberi nama, dan naik level dirayakan', async ({ page, akun
   await Promise.all([makhluk(akun, 'awal', false), kebiasaan(akun, 'baca', 'Baca'), makanan(akun, '2026-12-20', 130, 40)]);
   await buka(page, akun);
   await page.getByRole('button', { name: 'Tetaskan!' }).click();
-  await expect(page.getByText(/menetas!/)).toBeVisible();
+  const layar = page.getByRole('dialog', { name: 'Menetaskan telur' });
+  for (const ketukan of [0, 1, 2]) await layar.getByRole('button', { name: `Ketuk telur, ${ketukan} dari 3` }).click();
+  await expect(layar.getByText(/menetas!/)).toBeVisible();
+  await layar.getByRole('button', { name: 'Rawat dia' }).click();
+  await expect(layar).toHaveCount(0);
   await expect(page.getByText('Level 2, bayi')).toBeVisible();
 
   await page.getByRole('checkbox', { name: 'Baca' }).click();
@@ -157,16 +161,19 @@ test('kebiasaan diatur sendiri: buat, ubah, hentikan, lalu lanjutkan', async ({ 
   // 25 Desember 2026 hari Jumat.
   await page.getByText('Sab', { exact: true }).click();
   await page.getByText('Min', { exact: true }).click();
+  await page.getByRole('switch', { name: 'Ingatkan aku' }).click();
+  await expect(page.getByLabel('Jam pengingat')).toHaveValue('19:00');
+  await page.getByLabel('Jam pengingat').fill('21:15');
   await page.getByRole('button', { name: 'Simpan kebiasaan' }).click();
   await page.goto('/#/harian');
   await expect(page.getByRole('button', { name: 'Hafalan: 0/4. Tambah satu' })).toBeVisible();
 
   await page.getByRole('link', { name: 'Atur', exact: true }).click();
-  await expect(page.getByText('Sen, Sel, Rab, Kam, Jum, kapan saja')).toBeVisible();
+  await expect(page.getByText('Sen, Sel, Rab, Kam, Jum, kapan saja, diingatkan 21.15')).toBeVisible();
   await page.getByRole('link', { name: 'Ubah Hafalan' }).click();
   await page.getByText('Jum', { exact: true }).click();
   await page.getByRole('button', { name: 'Simpan kebiasaan' }).click();
-  await expect(page.getByText('Sen, Sel, Rab, Kam, kapan saja')).toBeVisible();
+  await expect(page.getByText('Sen, Sel, Rab, Kam, kapan saja, diingatkan 21.15')).toBeVisible();
   await page.goto('/#/harian');
   await expect(page.getByText('Tidak ada kebiasaan yang dijadwalkan hari ini.')).toBeVisible();
 

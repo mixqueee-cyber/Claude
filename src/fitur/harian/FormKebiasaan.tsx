@@ -2,20 +2,22 @@ import { useId, useRef, useState, type ReactNode, type SubmitEvent } from 'react
 import { arsipkanRutinitas, hadiahRutinitas, simpanRutinitas } from '../../data/harian';
 import { idBaru } from '../../data/koleksi';
 import { useData } from '../../data/PenyediaData';
-import { BOBOT, STIKER_HARIAN, WAKTU, type Bobot, type Hari, type IsiRutinitas } from '../../data/tipe';
+import { BOBOT, STIKER_HARIAN, WAKTU, type Bobot, type Hari, type IsiRutinitas, type Waktu } from '../../data/tipe';
 import { hariPendek, NAMA_HARI } from '../../data/waktu';
 import { kembali } from '../../halaman';
 import { PilihStiker } from '../../ui/gambar/PilihStiker';
-import { Halaman } from '../../ui/Halaman';
+import { gayaWarna, Halaman } from '../../ui/Halaman';
 import { useKabar, useTulis } from '../../ui/Kabar';
 import { useKetikan } from '../../ui/ketikan';
 import { ISIAN, Kolom } from '../../ui/Kolom';
 import { Tombol } from '../../ui/Tombol';
+import { Sakelar } from '../pengaturan/Sakelar';
 import { NAMA_WAKTU, urutanBerikutnya } from './DaftarKebiasaan';
 
 const SEMUA_HARI: Hari[] = [1, 2, 3, 4, 5, 6, 7];
 const NAMA_BOBOT: Record<Bobot, string> = { ringan: 'Ringan', sedang: 'Sedang', berat: 'Berat' };
 const TARGET_TERBANYAK = 50;
+const JAM_AWAL: Record<Waktu, string> = { pagi: '06:30', siang: '12:30', malam: '20:00', bebas: '19:00' };
 
 /** Tanpa `id` berarti membuat yang baru. */
 export function FormKebiasaan({ id: idLama }: { id?: string }) {
@@ -27,7 +29,7 @@ export function FormKebiasaan({ id: idLama }: { id?: string }) {
   const [isi, setIsi] = useState<IsiRutinitas>(() => {
     if (!lama) {
       return {
-        nama: '', stiker: 'hati', hari: SEMUA_HARI, waktu: 'bebas', bobot: 'sedang', target: 1, arsip: false,
+        nama: '', stiker: 'hati', hari: SEMUA_HARI, waktu: 'bebas', bobot: 'sedang', target: 1, arsip: false, pengingat: null,
         urutan: urutanBerikutnya(rutinitas),
       };
     }
@@ -81,13 +83,13 @@ export function FormKebiasaan({ id: idLama }: { id?: string }) {
           )}
         </Kolom>
 
-        <div className="[--w:var(--color-telang)]">
+        <div style={gayaWarna('telang')}>
           <PilihStiker pilihan={STIKER_HARIAN} nilai={isi.stiker} ubah={(stiker) => ubah({ stiker })} />
         </div>
 
         <fieldset className="min-w-0">
           <legend className="mb-1.5 font-semibold">Hari</legend>
-          <div className="grid max-w-md grid-cols-7 gap-1.5">
+          <div className="grid max-w-md grid-cols-7 gap-2">
             {SEMUA_HARI.map((hari) => {
               const aktif = isi.hari.includes(hari);
               return (
@@ -157,6 +159,33 @@ export function FormKebiasaan({ id: idLama }: { id?: string }) {
           ))}
         </Kelompok>
 
+        <div className="kartu px-4">
+          <Sakelar
+            judul="Ingatkan aku"
+            keterangan="Muncul di HP di hari kebiasaan ini, hanya kalau belum dicentang."
+            nyala={isi.pengingat !== null}
+            ubah={(nyala) => ubah({ pengingat: nyala ? JAM_AWAL[isi.waktu] : null })}
+          />
+          {isi.pengingat !== null && (
+            <div className="muncul w-40 pb-4">
+              <Kolom label="Jam pengingat">
+                {(atribut) => (
+                  <input
+                    {...atribut}
+                    type="time"
+                    value={isi.pengingat ?? ''}
+                    onChange={(event) => {
+                      // Kosong selama jamnya masih setengah diketik.
+                      if (event.target.value) ubah({ pengingat: event.target.value });
+                    }}
+                    className={ISIAN}
+                  />
+                )}
+              </Kolom>
+            </div>
+          )}
+        </div>
+
         <Tombol type="submit" ragam="utama" className="w-full md:w-auto md:px-8">
           Simpan kebiasaan
         </Tombol>
@@ -185,7 +214,7 @@ export function FormKebiasaan({ id: idLama }: { id?: string }) {
 const Kelompok = ({ judul, children }: { judul: string; children: ReactNode }) => (
   <fieldset className="min-w-0">
     <legend className="mb-1.5 font-semibold">{judul}</legend>
-    <div className="flex flex-wrap gap-2">{children}</div>
+    <div className="flex flex-wrap gap-2.5">{children}</div>
   </fieldset>
 );
 
@@ -196,9 +225,9 @@ function Pilihan({ jenis, grup, aktif, pilih, label, children }: IsiPilihan) {
   return (
     <label
       htmlFor={id}
-      className={`flex min-h-11 cursor-pointer flex-col justify-center rounded-sedang bg-abu px-3 py-1.5 text-center font-semibold outline-offset-2 has-focus-visible:outline-[2.5px] has-focus-visible:outline-tinta ${
+      className={`flex min-h-11 cursor-pointer flex-col justify-center tombol rounded-sedang px-3.5 py-1.5 text-center font-semibold outline-offset-2 has-focus-visible:outline-[2.5px] has-focus-visible:outline-tinta ${
         jenis === 'checkbox' ? 'px-0! text-kecil' : ''
-      } ${aktif ? 'inset-ring-[2.5px] inset-ring-tinta' : 'text-redup'}`}
+      } ${aktif ? 'masuk terpilih' : 'text-redup'}`}
     >
       <input id={id} type={jenis} name={grup} checked={aktif} aria-label={label} onChange={pilih} className="sr-only" />
       {children}

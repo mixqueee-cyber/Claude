@@ -89,12 +89,13 @@ function Rincian({ tugas }: { tugas: Tugas }) {
         <Langkah tugas={tugas} kumpulkan={() => gantiStatus(tugas, 'dikumpulkan')} />
         <div className="lg:row-span-2">
           {tugas.deadline && (
-            <Bagian judul="Deadline">
+            <Bagian judul="Deadline" kartu>
               <p>{deadlineLengkap(tugas.deadline)}</p>
             </Bagian>
           )}
           <Bagian
             judul="Link"
+            kartu
             aksi={
               <Tombol ragam="teks" ikon="tambah" className="-mr-4" onClick={() => setMenambahLink(true)}>
                 Tambah link
@@ -110,7 +111,7 @@ function Rincian({ tugas }: { tugas: Tugas }) {
         </div>
         <div>
           {tugas.catatan.trim() && (
-            <Bagian judul="Catatan">
+            <Bagian judul="Catatan" kartu>
               <Catatan isi={tugas.catatan} />
             </Bagian>
           )}
@@ -136,6 +137,7 @@ function Langkah({ tugas, kumpulkan }: { tugas: Tugas; kumpulkan: () => void }) 
   return (
     <Bagian
       judul="Langkah"
+      kartu
       aksi={
         semua > 0 && (
           <span className="-mr-4 flex items-center">
@@ -165,7 +167,7 @@ function Langkah({ tugas, kumpulkan }: { tugas: Tugas; kumpulkan: () => void }) 
         }}
       >
         {semua > 0 && selesai === semua && tugas.status !== 'dikumpulkan' && (
-          <div className="muncul mb-3 flex items-center gap-3 rounded-besar bg-abu py-2 pr-3 pl-2">
+          <div className="muncul lubang mb-3 flex items-center gap-3 rounded-besar py-2 pr-3 pl-2">
             <Adegan nama="beres" className="w-24 shrink-0" />
             <p className="min-w-0 flex-1 text-kecil">Semua langkah beres. Sudah dikumpulkan?</p>
             <Tombol ragam="utama" onClick={kumpulkan}>
@@ -193,12 +195,12 @@ function PilihStatus({ nilai, ubah }: { nilai: StatusTugas; ubah: (status: Statu
   return (
     <fieldset className="mb-7">
       <legend className="sr-only">Status</legend>
-      <div className="grid max-w-lg grid-cols-3 gap-2">
+      <div className="grid max-w-lg grid-cols-3 gap-2.5">
         {STATUS.map((status) => (
           <label
             key={status}
-            className={`flex min-h-11 cursor-pointer flex-col items-center gap-1.5 rounded-sedang bg-abu px-1 py-2.5 text-kecil outline-offset-2 has-focus-visible:outline-[2.5px] has-focus-visible:outline-tinta md:flex-row md:justify-center md:gap-2 md:text-isi ${
-              status === nilai ? 'font-bold inset-ring-[2.5px] inset-ring-tinta' : 'font-medium'
+            className={`flex min-h-11 cursor-pointer flex-col items-center gap-1.5 tombol rounded-sedang px-1 py-2.5 text-kecil outline-offset-2 has-focus-visible:outline-[2.5px] has-focus-visible:outline-tinta md:flex-row md:justify-center md:gap-2 md:text-isi ${
+              status === nilai ? 'masuk terpilih font-bold' : 'font-medium'
             }`}
           >
             <input

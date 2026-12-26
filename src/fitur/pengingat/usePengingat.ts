@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import type { Matkul, Tugas } from '../../data/tipe';
+import type { Data } from '../../data/PenyediaData';
 import { buka } from '../../halaman';
 import {
   bisaNotifikasi,
@@ -15,6 +15,8 @@ import { buatAntrean } from './antrean';
 import { usePengaturanPengingat } from './pengaturan';
 import { rencanaPengingat, type Pengingat } from './rencana';
 
+type Isi = Pick<Data, 'tugas' | 'matkul' | 'rutinitas' | 'harian'>;
+
 const antre = buatAntrean(500);
 
 async function terapkan(rencana: Pengingat[]): Promise<void> {
@@ -25,15 +27,15 @@ async function terapkan(rencana: Pengingat[]): Promise<void> {
 
 /**
  * Menjaga pengingat di HP tetap sesuai data, dan membuka halaman dari notifikasi yang diketuk. Pasang sekali
- * di dekat akar aplikasi. `undefined` berarti datanya masih dimuat; daftar kosong membatalkan semua pengingat.
+ * di dekat akar aplikasi, setelah datanya dimuat. Daftar kosong membatalkan semua pengingat.
  */
-export function usePengingat(tugas: Tugas[] | undefined, matkul: Matkul[] | undefined): void {
+export function usePengingat({ tugas, matkul, rutinitas, harian }: Isi): void {
   const [pengaturan] = usePengaturanPengingat();
   const kabari = useKabar();
 
   useEffect(() => {
-    if (!bisaNotifikasi || !tugas || !matkul) return;
-    const perbarui = () => antre(() => terapkan(rencanaPengingat(tugas, matkul, pengaturan, new Date())));
+    if (!bisaNotifikasi) return;
+    const perbarui = () => antre(() => terapkan(rencanaPengingat(tugas, matkul, pengaturan, new Date(), { rutinitas, harian })));
     const saatTampil = () => {
       if (document.visibilityState === 'visible') perbarui();
       // Aplikasi bisa dimatikan begitu ditinggalkan, jadi yang masih menunggu dijalankan sekarang juga.
@@ -47,7 +49,7 @@ export function usePengingat(tugas: Tugas[] | undefined, matkul: Matkul[] | unde
       document.removeEventListener('visibilitychange', saatTampil);
       lepasIzin();
     };
-  }, [tugas, matkul, pengaturan]);
+  }, [tugas, matkul, pengaturan, rutinitas, harian]);
 
   useEffect(
     () =>

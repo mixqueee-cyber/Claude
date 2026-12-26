@@ -44,13 +44,13 @@ export function Pantauan({ sekarang }: { sekarang: Date }) {
     .toSorted((a, b) => b.jumlah - a.jumlah)[0];
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] gap-x-14 lg:grid-cols-2">
-      <Bagian judul="Dua minggu ke depan">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-x-8 lg:grid-cols-2">
+      <Bagian judul="Dua minggu ke depan" kartu>
         <Simpulan>{simpulanBeban(beban, sekarang)}</Simpulan>
         <GrafikBeban beban={beban} sekarang={sekarang} />
       </Bagian>
 
-      <Bagian judul="Kebiasaan lima minggu terakhir">
+      <Bagian judul="Kebiasaan lima minggu terakhir" kartu>
         <Simpulan>
           {simpulanKebiasaan(peta)}
           {beruntun && beruntun.jumlah > 2 && ` Terpanjang: ${beruntun.nama}, ${beruntun.jumlah} hari beruntun.`}
@@ -58,18 +58,18 @@ export function Pantauan({ sekarang }: { sekarang: Date }) {
         <PetaKebiasaan peta={peta} sekarang={sekarang} />
       </Bagian>
 
-      <Bagian judul="Tugas yang dikumpulkan">
+      <Bagian judul="Tugas yang dikumpulkan" kartu>
         <Simpulan>{simpulanTugas(minggu)}</Simpulan>
         <GrafikTugas minggu={minggu} sekarang={sekarang} />
       </Bagian>
 
-      <Bagian judul="Per mata kuliah">
+      <Bagian judul="Per mata kuliah" kartu>
         {perMatkul.length > 0 ? (
           <ul>
             {perMatkul.map(({ matkul: satu, aktif, selesai, semua }) => (
               <li key={satu.id} className="border-b border-garis last:border-0">
                 <a href={`#/matkul/${satu.id}`} className="group flex min-h-15 items-center gap-3 py-2">
-                  <span style={gayaWarna(satu.warna)} className="grid size-12 shrink-0 place-items-center rounded-besar bg-(--w)">
+                  <span style={gayaWarna(satu.warna)} className="liat grid size-13 shrink-0 place-items-center rounded-sedang">
                     <Stiker nama={stikerDari(satu)} className="size-10" />
                   </span>
                   <span className="min-w-0 flex-1">
@@ -117,7 +117,8 @@ function GrafikBeban({ beban, sekarang }: { beban: Beban[]; sekarang: Date }) {
   const dipilih = beban[sorot]!;
   return (
     <div>
-      <div className="flex items-end border-b border-garis">
+      {/* Melebar sampai dekat tepi kartu, supaya empat belas batangnya masih cukup lebar untuk jari. */}
+      <div className="-mx-3 flex items-end border-b border-garis sm:mx-0">
         {beban.map(({ tanggal, tugas }, nomor) => (
           <button
             key={nomor}
@@ -140,7 +141,7 @@ function GrafikBeban({ beban, sekarang }: { beban: Beban[]; sekarang: Date }) {
           </button>
         ))}
       </div>
-      <div aria-hidden="true" className="flex pt-1 text-[0.75rem]/tight text-redup font-stretch-[85%] tabular-nums">
+      <div aria-hidden="true" className="-mx-3 flex sm:mx-0 pt-1 text-[0.75rem]/tight text-redup font-stretch-[85%] tabular-nums">
         {beban.map(({ tanggal }, nomor) => (
           <span key={nomor} className={`min-w-0 flex-1 text-center ${nomor === sorot ? 'font-bold text-tinta' : ''}`}>
             {hariPendek(hariKe(tanggal))}

@@ -3,7 +3,7 @@ import { bacaDokumen, isiAkun, SEKARANG, SEMESTER, type IsiAkun } from './isi';
 import { CLOUD, expect, masuk, test, type Akun } from './uji';
 
 const judul = (page: Page, nama: string) => page.getByRole('heading', { level: 1, name: nama, exact: true });
-const map = (page: Page) => page.getByRole('main').getByRole('link');
+const map = (page: Page) => page.getByRole('main').getByRole('listitem').getByRole('link');
 const simpan = (page: Page) => page.getByRole('button', { name: 'Simpan matkul' }).click();
 
 async function buka(page: Page, akun: Akun, hash: string, isi: IsiAkun = SEMESTER) {

@@ -3,14 +3,14 @@ import { Ikon, type NamaIkon } from './Ikon';
 
 const RAGAM = {
   /** Aksi utama. Paling banyak satu di setiap layar. */
-  utama: 'bg-tinta text-kertas hover:bg-tinta/90',
-  biasa: 'bg-abu text-tinta hover:bg-garis',
-  teks: 'text-tinta underline decoration-garis decoration-2 underline-offset-4 hover:decoration-tinta',
-  bahaya: 'bg-bahaya text-kertas hover:bg-bahaya/90',
+  utama: 'tombol utama text-kertas',
+  biasa: 'tombol text-tinta',
+  teks: 'underline decoration-garis decoration-2 underline-offset-4 transition-colors hover:decoration-tinta',
+  bahaya: 'tombol bahaya text-kertas',
 } as const;
 
 const DASAR =
-  'inline-flex min-h-11 items-center justify-center gap-2 rounded-sedang px-4 text-center font-semibold transition-colors disabled:opacity-55';
+  'inline-flex min-h-11 items-center justify-center gap-2 rounded-sedang px-4 text-center font-semibold disabled:cursor-default';
 
 type Umum = { ragam?: keyof typeof RAGAM; ikon?: NamaIkon; children: ReactNode };
 
@@ -32,7 +32,7 @@ export function TautanTombol({ ragam = 'biasa', ikon, children, className = '', 
   );
 }
 
-const KOTAK = 'grid size-11 shrink-0 place-items-center rounded-sedang transition-colors hover:bg-tinta/10';
+const KOTAK = 'grid size-11 shrink-0 place-items-center rounded-sedang transition-[background-color,scale] hover:bg-current/12 active:scale-88';
 
 type TanpaTeks = { ikon: NamaIkon; nama: string };
 

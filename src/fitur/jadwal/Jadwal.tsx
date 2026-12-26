@@ -27,6 +27,7 @@ export function Jadwal({ param }: Rute) {
     <Halaman
       judul="Jadwal"
       warna="ubi"
+      pemandangan="jadwal"
       lebar
       gambar={<Adegan nama="jadwal" />}
       keterangan={

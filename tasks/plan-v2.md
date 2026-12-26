@@ -1,6 +1,6 @@
 # Rencana CariDut V2: Harian, Dashboard, Google Calendar
 
-Status: **Fase 1 dan 2 selesai, menunggu penilaianmu di pratinjau.** Ditulis 26 Desember 2026.
+Status: **Fase 1 dan 2 selesai, termasuk perombakan tampilan, makhluk yang lebih aneh, dan pengingat kebiasaan. Menunggu penilaianmu di pratinjau.** Ditulis 26 Desember 2026.
 
 ## Keputusan
 

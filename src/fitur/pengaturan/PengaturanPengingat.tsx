@@ -24,7 +24,7 @@ type Isi = {
 /** Pengaturan pengingat untuk HP. Penyimpanan, izin, dan jadwalnya diurus oleh yang memanggil. */
 export function PengaturanPengingat({ pengaturan, ubah, izin, mintaIzin, kirimUji }: Isi) {
   return (
-    <Bagian judul="Pengingat">
+    <Bagian judul="Pengingat" kartu>
       <Izin izin={izin} mintaIzin={mintaIzin} />
       <div className="mt-2 divide-y divide-garis">
         <Sakelar

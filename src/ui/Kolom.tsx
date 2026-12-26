@@ -2,7 +2,7 @@ import { useId, type ReactNode } from 'react';
 
 /** Kelas untuk input, select, dan textarea. */
 export const ISIAN =
-  'block min-h-11 w-full rounded-sedang border-[1.5px] border-redup bg-kertas px-3 py-2 text-isi text-tinta placeholder:text-redup aria-invalid:border-bahaya';
+  'block min-h-11 w-full rounded-sedang border-[1.5px] border-redup/70 bg-kertas px-3.5 py-2 shadow-[inset_0_2px_4px_rgb(34_38_80/0.09)] text-isi text-tinta placeholder:text-redup aria-invalid:border-bahaya';
 
 type Atribut = { id: string; 'aria-describedby'?: string; 'aria-invalid'?: true };
 

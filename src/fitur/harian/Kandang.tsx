@@ -6,6 +6,7 @@ import {
   punyaTelurHadiah,
   saldoKoin,
   tumbuh,
+  wujudDari,
 } from '../../data/harian';
 import { NAMA_TAHAP } from '../../data/makhluk';
 import { useData } from '../../data/PenyediaData';
@@ -23,16 +24,15 @@ export function Kandang() {
   return (
     <>
       <Bagian judul="Makhlukmu">
-        <ul className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-4">
+        <ul className="grid grid-cols-2 gap-3.5 sm:grid-cols-3 lg:grid-cols-4">
           {makhluk.map((satu) => {
             const { level, tahap, siapMenetas } = tumbuh(satu, harian);
             return (
               <li key={satu.id} className="muncul">
                 <a
                   href={`#/harian/makhluk/${satu.id}`}
-                  className={`block h-full rounded-besar bg-telang/55 px-3 pt-4 pb-3 text-center transition-[translate] hover:-translate-y-1 active:scale-97 ${
-                    satu.id === aktif?.id ? 'inset-ring-[2.5px] inset-ring-tinta' : ''
-                  }`}
+                  className={`liat bingkai-langka block h-full rounded-besar px-3 pt-4 pb-4 text-center transition-[translate] hover:-translate-y-1.5 active:translate-y-0.5 [--w:var(--color-telang)] [--wp:var(--pekat-telang)] ${satu.id === aktif?.id ? 'outline-[2.5px] outline-offset-2 outline-tinta' : ''}`}
+                  data-kelangkaan={satu.menetas ? wujudDari(satu).kelangkaan : undefined}
                 >
                   <PotretMakhluk makhluk={satu} harian={harian} className="mx-auto mb-2 w-4/5 max-w-32" />
                   <span className="block leading-tight font-bold">{namaMakhluk(satu)}</span>
@@ -60,7 +60,7 @@ function TelurBaru() {
 
   return (
     <Bagian judul="Telur baru">
-      <ul className="max-w-xl">
+      <ul className="kartu max-w-xl px-4">
         {pemberi.map((satu) => (
           <li key={satu.id} className="muncul flex items-center gap-4 border-b border-garis py-3">
             <TelurTanya />

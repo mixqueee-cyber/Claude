@@ -18,7 +18,7 @@ export function Pengaturan() {
 
   return (
     <Halaman judul="Pengaturan" kembali={{ nama: 'Kembali', ke: () => kembali('#/hari-ini') }} aksi={<></>}>
-      <Bagian judul="Akun">
+      <Bagian judul="Akun" kartu>
         <p className="mb-3">
           Masuk sebagai <strong className="font-semibold">{auth.currentUser?.email}</strong>
         </p>

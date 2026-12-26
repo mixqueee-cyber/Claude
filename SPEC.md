@@ -62,7 +62,7 @@ Semua data berada di bawah `users/{uid}/`.
 | `matkul` | nama, dosen, warna, stiker (kosong berarti mengikuti nama), semester, jadwal (hari, mulai, selesai, ruang), daftar link, catatan |
 | `tugas` | judul, matkulId (boleh kosong), deadline (boleh kosong), status, langkah (map per id: teks, selesai, urutan), dikumpulkanPada, daftar link, catatan |
 | `kotakMasuk` | url, teks asli, waktu disimpan |
-| `rutinitas` | kebiasaan: nama, stiker, hari, waktu, bobot, target, arsip, urutan |
+| `rutinitas` | kebiasaan: nama, stiker, hari, waktu, bobot, target, jam pengingat (boleh kosong), arsip, urutan |
 | `harian/{tanggal}` | per kebiasaan: jumlah, makanan, koin, dan makhluk yang memakannya; bonus dari tugas |
 | `makhluk` | benih yang menentukan wujudnya, nama, menetas, kapan dipilih, harga, hiasan |
 | `hiasan` | hiasan yang sudah dibeli |

@@ -14,7 +14,7 @@ export function Kuliah({ sekarang }: { sekarang: Date }) {
   return (
     <Bagian judul="Kuliah">
       {hariIni.length > 0 ? (
-        <ol className="space-y-1.5">
+        <ol className="space-y-3">
           {hariIni.map((kelas) => (
             <BarisKelas key={kunci(kelas)} {...kelas} keadaan={keadaanKelas(kelas.jadwal, sekarang)} />
           ))}
@@ -71,7 +71,7 @@ function BarisKelas({ matkul, jadwal, keadaan }: Isi) {
       <a
         href={`#/matkul/${matkul.id}`}
         style={gayaWarna(matkul.warna)}
-        className={`group relative block min-w-0 rounded-besar py-2 pr-16 pl-3 ${selesai ? 'bg-(--w)/45' : 'bg-(--w)'}`}
+        className={`liat group relative block min-w-0 rounded-besar py-3 pr-20 pl-4 transition-[translate] hover:-translate-y-0.5 active:translate-y-0.5 ${selesai ? 'pudar' : ''}`}
       >
         <span className="flex items-baseline justify-between gap-3">
           <span className={`min-w-0 leading-snug group-hover:underline ${selesai ? 'font-semibold' : 'font-bold'}`}>
@@ -81,7 +81,7 @@ function BarisKelas({ matkul, jadwal, keadaan }: Isi) {
         </span>
         <Stiker
           nama={stikerDari(matkul)}
-          className={`tempel absolute top-1/2 right-2.5 -mt-6 size-12 rotate-6 ${selesai ? 'opacity-50' : ''}`}
+          className={`tempel absolute right-3 rotate-6 ${selesai ? 'top-1/2 -mt-6 size-12 opacity-55' : '-top-2 size-16'}`}
         />
         {(jadwal.ruang || matkul.dosen) && (
           <span className="mt-0.5 flex flex-wrap gap-x-3 text-kecil">

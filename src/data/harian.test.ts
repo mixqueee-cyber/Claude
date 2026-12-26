@@ -7,7 +7,7 @@ const { berlakuPada, hadiahTugas, hariHarian, kemajuanHari, makananUntuk, makhlu
 const { kunciTanggal } = await import('./tanggal');
 
 const rutinitas = (id: string, lain: Partial<Rutinitas> = {}): Rutinitas => ({
-  id, nama: id, stiker: 'air', hari: [1, 2, 3, 4, 5, 6, 7], waktu: 'bebas', bobot: 'sedang', target: 1, arsip: false, urutan: 1,
+  id, nama: id, stiker: 'air', hari: [1, 2, 3, 4, 5, 6, 7], waktu: 'bebas', bobot: 'sedang', target: 1, arsip: false, pengingat: null, urutan: 1,
   belumTerkirim: false, ...lain,
 });
 const makhluk = (id: string, lain: Partial<Makhluk> = {}): Makhluk => ({

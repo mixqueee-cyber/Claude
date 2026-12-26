@@ -1,8 +1,10 @@
 import { signInWithEmailAndPassword } from 'firebase/auth';
 import { useLayoutEffect, useState, type SubmitEvent } from 'react';
 import { auth } from '../../data/firebase';
+import { gayaWarna } from '../../ui/Halaman';
 import { ISIAN, Kolom } from '../../ui/Kolom';
 import { Dut } from '../../ui/gambar/Dut';
+import { langitSekarang, Pemandangan, suasana } from '../../ui/gambar/Pemandangan';
 import { Tombol } from '../../ui/Tombol';
 import { pesanGalatMasuk } from './pesanGalat';
 
@@ -12,8 +14,12 @@ export function Masuk() {
   const [galat, setGalat] = useState('');
   const [memproses, setMemproses] = useState(false);
 
+  const [langit] = useState(() => langitSekarang(new Date()));
+
   useLayoutEffect(() => {
-    document.documentElement.style.setProperty('--pita', 'var(--color-nangka)');
+    const { tanah, gelap } = suasana(langit);
+    document.documentElement.style.setProperty('--tanah', tanah);
+    document.documentElement.toggleAttribute('data-gelap', gelap);
     document.title = 'Masuk · CariDut';
   }, []);
 
@@ -30,14 +36,17 @@ export function Masuk() {
   }
 
   return (
-    <main className="mx-auto flex min-h-dvh max-w-md flex-col pt-[env(safe-area-inset-top)] md:justify-center">
-      <div className="flex flex-1 flex-col justify-end px-5 pt-10 pb-34 md:flex-none">
+    <main className="relative isolate mx-auto flex min-h-dvh max-w-md flex-col pt-[env(safe-area-inset-top)] md:justify-center">
+      <div aria-hidden="true" className="fixed inset-x-0 top-0 -z-1 h-[68dvh] md:h-dvh">
+        <Pemandangan nama={langit} lebarPenuh />
+      </div>
+      <div className="flex text-(--tinta-pita) flex-1 flex-col justify-end px-5 pt-10 pb-34 md:flex-none">
         <h1 className="text-[3.5rem]/none font-extrabold font-stretch-[122%]">CariDut</h1>
         <p className="mt-2 text-besar">Tugas, link, dan jadwal kuliahmu dalam satu map.</p>
       </div>
       <TumpukanMap />
-      <section className="relative z-1 bg-kertas px-5 pt-5 pb-[calc(2rem+env(safe-area-inset-bottom))] md:rounded-b-besar">
-        <h2 className="absolute bottom-full left-0 flex min-h-11 items-center rounded-t-besar bg-kertas px-5 font-bold">
+      <section className="relative z-1 bg-lembar px-5 pt-6 pb-[calc(2rem+env(safe-area-inset-bottom))] md:rounded-b-besar">
+        <h2 className="absolute bottom-full left-0 flex min-h-12 items-center rounded-t-besar bg-lembar px-6 font-bold">
           Masuk
         </h2>
         <form onSubmit={kirim} className="space-y-4">
@@ -90,14 +99,14 @@ function TumpukanMap() {
           <Dut kanan="lambai" kiri="turun" mulut="tawa" belakang="var(--color-ubi)" kaki="tanpa" />
         </g>
       </svg>
-      {[
-        { warna: 'bg-langit', atas: 'top-0', kiri: 'left-[66%]' },
-        { warna: 'bg-pandan', atas: 'top-6', kiri: 'left-[42%]' },
-        { warna: 'bg-jambu', atas: 'top-12', kiri: 'left-[18%]' },
-      ].map(({ warna, atas, kiri }) => (
-        <div key={warna} className={`map-muncul absolute inset-x-0 bottom-0 ${atas}`}>
-          <span className={`absolute top-0 h-8 w-24 rounded-t-besar ${kiri} ${warna}`} />
-          <span className={`absolute inset-x-0 top-7 bottom-0 rounded-t-besar ${warna}`} />
+      {([
+        { warna: 'langit', atas: 'top-0', kiri: 'left-[66%]' },
+        { warna: 'pandan', atas: 'top-6', kiri: 'left-[42%]' },
+        { warna: 'jambu', atas: 'top-12', kiri: 'left-[18%]' },
+      ] as const).map(({ warna, atas, kiri }) => (
+        <div key={warna} style={gayaWarna(warna)} className={`map-muncul absolute inset-x-0 bottom-0 ${atas}`}>
+          <span className={`absolute top-0 h-8 w-24 kuping rounded-t-besar ${kiri}`} />
+          <span className={`absolute inset-x-0 top-7 bottom-0 liat rounded-t-besar`} />
         </div>
       ))}
     </div>

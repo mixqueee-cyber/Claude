@@ -34,8 +34,8 @@ export function BarisTab<Id extends string>({ nama, tab, aktif, pilih }: Isi<Id>
             aria-controls="panel-tab"
             tabIndex={dipilih ? 0 : -1}
             onClick={() => pilih(id)}
-            className={`min-h-11 rounded-t-besar px-3 whitespace-nowrap transition-colors md:px-4 ${
-              dipilih ? 'bg-kertas font-bold' : 'bg-kertas/40 font-semibold text-tinta/85 hover:bg-kertas/65'
+            className={`min-h-12 rounded-t-besar px-3.5 whitespace-nowrap transition-[background-color,translate] md:px-5 ${
+              dipilih ? 'bg-lembar font-bold text-tinta shadow-[0_-8px_16px_-10px_rgb(34_38_80/0.35)]' : 'translate-y-1 bg-kertas/40 font-semibold text-(--tinta-pita) hover:translate-y-0.5 hover:bg-kertas/55 in-data-gelap:bg-kertas/20'
             }`}
           >
             {judul}

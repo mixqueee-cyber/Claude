@@ -47,7 +47,7 @@ describe('beban ke depan', () => {
 
 describe('peta kebiasaan', () => {
   const rutinitas = (id: string, lain: Partial<Rutinitas> = {}) =>
-    ({ id, nama: id, hari: [1, 2, 3, 4, 5, 6, 7], target: 1, arsip: false, ...lain }) as Rutinitas;
+    ({ id, nama: id, hari: [1, 2, 3, 4, 5, 6, 7], target: 1, arsip: false, pengingat: null, ...lain }) as Rutinitas;
   const catatan = (tanggal: string, ...id: string[]) =>
     ({ id: tanggal, isi: Object.fromEntries(id.map((satu) => [satu, { jumlah: 1, makanan: 0, koin: 0, untuk: '' }])), bonus: {} }) as CatatanHarian;
   const sel = (peta: ReturnType<typeof petaKebiasaan>, tanggal: number) => {

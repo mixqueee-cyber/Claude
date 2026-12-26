@@ -34,13 +34,13 @@ export function PilihStiker<T extends NamaStiker>({ pilihan, nilai, ubah }: Isi<
   return (
     <fieldset className="min-w-0">
       <legend className="mb-1.5 font-semibold">Stiker</legend>
-      <div className="grid grid-cols-6 gap-1.5 md:grid-cols-12">
+      <div className="grid grid-cols-6 gap-2 md:grid-cols-12">
         {pilihan.map((satu) => (
           <label
             key={satu}
             title={NAMA[satu]}
-            className={`grid aspect-square cursor-pointer place-items-center rounded-sedang bg-(--w) p-1 outline-offset-2 transition-[scale] has-focus-visible:outline-[2.5px] has-focus-visible:outline-tinta active:scale-90 ${
-              satu === nilai ? 'inset-ring-[2.5px] inset-ring-tinta' : ''
+            className={`grid aspect-square cursor-pointer place-items-center tombol warna rounded-sedang p-1 outline-offset-2 has-focus-visible:outline-[2.5px] has-focus-visible:outline-tinta ${
+              satu === nilai ? 'masuk terpilih' : ''
             }`}
           >
             <input

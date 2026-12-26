@@ -20,6 +20,8 @@
   --color-redup: oklch(0.47 0.045 276);
   --color-garis: oklch(0.29 0.075 276 / 0.15);
   --color-kertas: #ffffff;
+  /* Alas halaman. Sedikit bernada supaya kartu putih di atasnya terlihat terangkat. */
+  --color-lembar: oklch(0.973 0.009 276);
   --color-abu: oklch(0.945 0.008 276);
   --color-bahaya: oklch(0.5 0.165 24);
 
@@ -32,6 +34,17 @@
   --color-telang: oklch(0.885 0.053 272);
   --color-ubi: oklch(0.893 0.06 318);
 
+  /* Pasangan yang lebih pekat dari warna matkul, untuk sisi teduh dan pinggiran benda. */
+  --pekat-jambu: oklch(0.79 0.125 4);
+  --pekat-pepaya: oklch(0.815 0.125 55);
+  --pekat-nangka: oklch(0.865 0.145 90);
+  --pekat-melon: oklch(0.845 0.14 126);
+  --pekat-pandan: oklch(0.815 0.115 164);
+  --pekat-langit: oklch(0.8 0.105 232);
+  --pekat-telang: oklch(0.77 0.105 272);
+  --pekat-ubi: oklch(0.785 0.115 316);
+  --pekat-abu: oklch(0.885 0.018 276);
+
   /* Hanya untuk gambar di src/ui/gambar. Lebih pekat dari warna matkul supaya gambarnya terbaca di atasnya. */
   --gambar-merah: oklch(0.72 0.145 12);
   --gambar-kuning: oklch(0.86 0.14 90);
@@ -39,6 +52,16 @@
   --gambar-biru: oklch(0.74 0.105 242);
   --gambar-ungu: oklch(0.72 0.115 306);
   --gambar-oranye: oklch(0.79 0.13 58);
+
+  /* Versi bergradien dari warna gambar. Gradiennya di src/ui/gambar/Isian.tsx. */
+  --isi-merah: url(#isi-merah);
+  --isi-kuning: url(#isi-kuning);
+  --isi-hijau: url(#isi-hijau);
+  --isi-biru: url(#isi-biru);
+  --isi-ungu: url(#isi-ungu);
+  --isi-oranye: url(#isi-oranye);
+  --isi-kertas: url(#isi-kertas);
+  --isi-teduh: url(#isi-teduh);
 
   /* Grafik di Pantauan. Sudah diperiksa untuk buta warna dan kontras di atas putih, jangan diganti tanpa diperiksa lagi. */
   --grafik-utama: oklch(0.55 0.15 272);
@@ -50,9 +73,10 @@
   --shadow-*: initial;
 
   --radius-*: initial;
-  --radius-kecil: 4px;
-  --radius-sedang: 8px;
-  --radius-besar: 10px;
+  --radius-kecil: 7px;
+  --radius-sedang: 14px;
+  --radius-besar: 20px;
+  --radius-lembar: 30px;
 
   --text-*: initial;
   --text-judul: 2.125rem;
@@ -82,13 +106,20 @@
     --pita: oklch(0.945 0.008 276);
     transition: --pita 0.35s ease-out;
     /* Tinggi menu bawah di HP. Diukur oleh src/ui/Navigasi.tsx karena ikut membesar bersama ukuran huruf. */
-    --tinggi-menu: 4rem;
+    --tinggi-menu: 5rem;
+    /* Warna tulisan di atas pemandangan. Putih saat langitnya malam. */
+    --tinta-pita: var(--color-tinta);
+    --tanah: var(--color-abu);
     color-scheme: light;
     -webkit-tap-highlight-color: transparent;
   }
 
+  :root[data-gelap] {
+    --tinta-pita: #ffffff;
+  }
+
   html {
-    background: var(--pita);
+    background: var(--color-lembar);
   }
 
   body {
@@ -433,6 +464,9 @@
     animation: tempel 0.42s cubic-bezier(0.3, 1.5, 0.5, 1) backwards;
     animation-delay: 0.12s;
   }
+  .gelembung-menu {
+    animation: gelembung 0.42s cubic-bezier(0.3, 1.7, 0.5, 1);
+  }
   .pantul {
     animation: pantul 0.38s cubic-bezier(0.3, 1.6, 0.5, 1);
   }
@@ -511,6 +545,11 @@
   from {
     transform: scale(1.5) rotate(-14deg);
     opacity: 0;
+  }
+}
+@keyframes gelembung {
+  from {
+    transform: translateY(16px) scale(0.6);
   }
 }
 @keyframes pantul {
@@ -683,6 +722,461 @@
   }
   to {
     transform: translateY(-46px);
+    opacity: 0;
+  }
+}
+
+/* Gerak bagian-bagian makhluk. */
+@layer components {
+  .baling {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: baling 0.32s linear 45;
+  }
+  .baling-kipas {
+    transform-origin: 24px -14px;
+    animation: putar 0.7s linear 24;
+  }
+  .hujan {
+    animation: hujan 0.8s linear 20;
+  }
+  .api-lilin {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    animation: api 0.5s ease-in-out 32 alternate;
+  }
+  .goyang-tangkai {
+    transform-origin: 70px 60px;
+    animation: kibas 2.4s ease-in-out 7;
+  }
+  .permen {
+    transform-box: fill-box;
+    transform-origin: 20% 0;
+    animation: permen 2.6s ease-in-out 6;
+  }
+  .putar-kunci {
+    transform-box: fill-box;
+    transform-origin: 0 50%;
+    animation: kunci 1.6s steps(8) 10;
+  }
+  .lampu-ufo {
+    animation: kelip 0.9s ease-in-out 18;
+  }
+}
+@keyframes baling {
+  50% {
+    transform: scaleX(0.1);
+  }
+}
+@keyframes hujan {
+  0% {
+    transform: translateY(-3px);
+    opacity: 0;
+  }
+  40% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(7px);
+    opacity: 0;
+  }
+}
+@keyframes permen {
+  0% {
+    transform: scale(0.35);
+  }
+  80% {
+    transform: scale(1.18);
+  }
+  88%,
+  100% {
+    transform: scale(0.35);
+  }
+}
+@keyframes kunci {
+  to {
+    transform: rotateX(360deg);
+  }
+}
+
+/*
+ * Benda. Semua yang bisa disentuh punya tebal: cahaya di tepi atas, sisi bawah yang lebih gelap, dan bayangan
+ * yang ikut warnanya. Saat ditekan, bendanya turun menutupi sisi bawah itu.
+ */
+@layer components {
+  .liat {
+    background: linear-gradient(168deg, color-mix(in oklab, var(--w), white 38%), var(--w) 38%, var(--wp));
+    box-shadow:
+      inset 0 1.5px 0 rgb(255 255 255 / 0.8),
+      inset 0 -4px 0 color-mix(in oklab, var(--wp), #222650 13%),
+      0 1px 2px rgb(34 38 80 / 0.1),
+      0 14px 22px -14px color-mix(in oklab, var(--wp), #222650 55%);
+  }
+  .liat.pudar {
+    background: color-mix(in oklab, var(--w), white 52%);
+    box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--w), white 15%);
+  }
+  .kartu {
+    background: var(--color-kertas);
+    border-radius: var(--radius-besar);
+    box-shadow:
+      0 0 0 1px rgb(34 38 80 / 0.05),
+      0 1px 2px rgb(34 38 80 / 0.06),
+      0 16px 26px -18px rgb(34 38 80 / 0.34);
+  }
+  .lubang {
+    background: linear-gradient(#e9ebf7, #f7f8fd);
+    box-shadow:
+      inset 0 2px 5px rgb(34 38 80 / 0.14),
+      inset 0 0 0 1px rgb(34 38 80 / 0.05);
+  }
+
+  .tombol {
+    --sisi: oklch(0.8 0.03 276);
+    --dalam: 4px;
+    position: relative;
+    box-shadow:
+      inset 0 1.5px 0 rgb(255 255 255 / 0.9),
+      0 var(--dalam) 0 var(--sisi),
+      0 calc(var(--dalam) + 7px) 14px -5px rgb(34 38 80 / 0.32);
+    margin-bottom: var(--dalam);
+    transition:
+      translate 0.09s ease-out,
+      box-shadow 0.09s ease-out,
+      filter 0.15s;
+    background: linear-gradient(#ffffff, #e8ebf8);
+  }
+  .tombol.utama {
+    --sisi: #10132f;
+    background: linear-gradient(#4a5196, #2a2f63 55%, #222650);
+    box-shadow:
+      inset 0 1.5px 0 rgb(255 255 255 / 0.34),
+      0 var(--dalam) 0 var(--sisi),
+      0 calc(var(--dalam) + 9px) 18px -5px rgb(34 38 80 / 0.55);
+  }
+  .tombol.bahaya {
+    --sisi: oklch(0.36 0.13 24);
+    background: linear-gradient(oklch(0.6 0.175 24), oklch(0.5 0.165 24));
+  }
+  .tombol.warna {
+    --sisi: color-mix(in oklab, var(--wp), #222650 24%);
+    background: linear-gradient(168deg, color-mix(in oklab, var(--w), white 40%), var(--w) 40%, var(--wp));
+  }
+  .tombol:hover:not(:disabled) {
+    filter: brightness(1.04);
+  }
+  .tombol:active:not(:disabled),
+  .tombol.masuk {
+    translate: 0 calc(var(--dalam) - 1px);
+    box-shadow:
+      inset 0 1.5px 0 rgb(255 255 255 / 0.35),
+      0 1px 0 var(--sisi),
+      0 3px 6px -2px rgb(34 38 80 / 0.4);
+  }
+  .tombol.terpilih {
+    outline: 2.5px solid var(--color-tinta);
+    outline-offset: -1.5px;
+  }
+  .tombol:disabled {
+    opacity: 0.55;
+  }
+
+  .kuping {
+    background: linear-gradient(color-mix(in oklab, var(--w), white 55%), color-mix(in oklab, var(--w), white 30%));
+    box-shadow: inset 0 1.5px 0 rgb(255 255 255 / 0.85);
+  }
+  /* Ujung kertas yang menyembul di belakang tepi atas map. */
+  .kertas-terselip::before,
+  .kertas-terselip::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: -5px 22px auto;
+    height: 18px;
+    border-radius: 6px 6px 0 0;
+    background: #fff;
+    box-shadow: 0 -1px 3px rgb(34 38 80 / 0.2);
+  }
+  .kertas-terselip::before {
+    inset: -9px 40px auto 58px;
+    background: #f1f3fc;
+    rotate: 0.5deg;
+  }
+
+  .stiker {
+    filter: drop-shadow(0 1.5px 0.5px rgb(34 38 80 / 0.22)) drop-shadow(0 5px 5px rgb(34 38 80 / 0.2));
+  }
+
+  .pemandangan {
+    --gulir: 0;
+    --tunjuk: 0;
+  }
+  .lapis-jauh {
+    transform: translate(calc(var(--tunjuk) * -10px), calc(var(--gulir) * 0.42px));
+  }
+  .lapis-satu {
+    transform: translate(calc(var(--tunjuk) * -18px), calc(var(--gulir) * 0.3px));
+  }
+  .lapis-dua {
+    transform: translate(calc(var(--tunjuk) * -28px), calc(var(--gulir) * 0.18px));
+  }
+  .lapis-tiga {
+    transform: translate(calc(var(--tunjuk) * -42px), calc(var(--gulir) * 0.07px));
+  }
+  .hanyut {
+    animation: hanyut 22s ease-in-out alternate 2;
+  }
+  .hanyut.balik {
+    animation-direction: alternate-reverse;
+    animation-duration: 28s;
+  }
+  .mengapung {
+    animation: melayang-makhluk 4.6s ease-in-out 6;
+  }
+}
+@keyframes hanyut {
+  from {
+    transform: translateX(-14px);
+  }
+  to {
+    transform: translateX(22px);
+  }
+}
+
+/* Kartu makhluk yang miring mengikuti jari. */
+@layer components {
+  .kartu-ruang {
+    perspective: 900px;
+  }
+  .kartu-holo {
+    --x: 50%;
+    --y: 40%;
+    position: relative;
+    border-radius: 26px;
+    background: linear-gradient(150deg, #fff, oklch(0.9 0.06 var(--rona2)) 55%, oklch(0.8 0.12 var(--rona)));
+    padding: 7px;
+    box-shadow:
+      inset 0 0 0 1px rgb(255 255 255 / 0.8),
+      0 30px 44px -22px rgb(10 12 45 / 0.62),
+      0 6px 14px -6px rgb(10 12 45 / 0.35);
+    transform: rotateX(var(--miring-x, 0deg)) rotateY(var(--miring-y, 0deg));
+    transform-style: preserve-3d;
+    transition: transform 0.5s cubic-bezier(0.2, 1.3, 0.4, 1);
+    animation: ayun-kartu 5s ease-in-out 3;
+  }
+  .kartu-holo[data-disentuh] {
+    transition-duration: 0.08s;
+    animation: none;
+  }
+  .kartu-holo[data-kelangkaan='langka'] {
+    background: linear-gradient(130deg, #f5f8ff, #aebfe8 30%, #f8faff 48%, #9fb2e2 70%, #eef3ff);
+  }
+  .kartu-holo[data-kelangkaan='ajaib'] {
+    background: linear-gradient(120deg, #ffd76a, #ff9ec4 25%, #b79bff 48%, #74dcff 70%, #a8f5b4 88%, #ffe27a);
+  }
+  .kartu-isi {
+    border-radius: 20px;
+    background: rgb(255 255 255 / 0.86);
+    padding: 12px 11px 11px;
+  }
+  .kartu-gambar {
+    overflow: hidden;
+    border-radius: 14px;
+    background:
+      radial-gradient(circle at 50% 118%, oklch(0.8 0.12 var(--rona2)) 0 42%, transparent 43%),
+      radial-gradient(circle at 30% 18%, rgb(255 255 255 / 0.95), transparent 46%),
+      linear-gradient(oklch(0.86 0.09 calc(var(--rona) + 170)), oklch(0.95 0.05 calc(var(--rona) + 130)));
+    box-shadow: inset 0 0 0 1.5px rgb(34 38 80 / 0.12);
+  }
+  .kartu-foil,
+  .kartu-silau {
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+  .kartu-silau {
+    background: radial-gradient(circle at var(--x) var(--y), rgb(255 255 255 / 0.62), transparent 42%);
+    mix-blend-mode: soft-light;
+  }
+  [data-kelangkaan='langka'] > .kartu-foil {
+    background: repeating-linear-gradient(115deg, transparent 0 14px, rgb(190 215 255 / 0.75) 20px 24px, transparent 30px 44px);
+    background-position: calc(var(--x) * 1.6) var(--y);
+    mix-blend-mode: hard-light;
+    opacity: 0.34;
+  }
+  [data-kelangkaan='ajaib'] > .kartu-foil {
+    background: repeating-linear-gradient(
+      112deg,
+      #ff7ab0 0,
+      #ffd86b 22px,
+      #7dffb0 44px,
+      #6fd6ff 66px,
+      #b48bff 88px,
+      #ff7ab0 110px
+    );
+    background-size: 220% 220%;
+    background-position: var(--x) var(--y);
+    mix-blend-mode: color-dodge;
+    opacity: 0.4;
+  }
+  .kartu-datang {
+    animation: kartu-datang 0.8s cubic-bezier(0.2, 1.1, 0.3, 1) backwards;
+  }
+  .bingkai-langka[data-kelangkaan='langka'] {
+    border: 3px solid #e9efff;
+  }
+  .bingkai-langka[data-kelangkaan='ajaib'] {
+    border: 3px solid transparent;
+    background:
+      linear-gradient(168deg, color-mix(in oklab, var(--w), white 38%), var(--w) 38%, var(--wp)) padding-box,
+      linear-gradient(120deg, #ffd76a, #ff9ec4, #b79bff, #74dcff, #a8f5b4) border-box;
+  }
+
+  .batang-makanan {
+    background: linear-gradient(#ffd98a, var(--gambar-oranye) 60%, oklch(0.68 0.15 48));
+    box-shadow:
+      inset 0 1.5px 0 rgb(255 255 255 / 0.7),
+      0 1px 3px rgb(34 38 80 / 0.35);
+  }
+  .jatuh-makan {
+    animation: jatuh-makan 0.62s cubic-bezier(0.5, 0, 0.9, 0.6) forwards;
+  }
+  .kunyah {
+    transform-origin: 50% 94%;
+    animation: kunyah 0.95s ease-in-out 0.5s backwards;
+  }
+  .denyut {
+    outline: 3px solid rgb(255 255 255 / 0);
+    animation: denyut 1.3s ease-in-out 12;
+  }
+
+  .penetasan {
+    background: radial-gradient(circle at 50% 46%, oklch(0.78 0.13 var(--rona)), oklch(0.55 0.15 calc(var(--rona) - 14)) 38%, oklch(0.32 0.11 285) 92%);
+    animation: muncul-layar 0.3s ease-out;
+  }
+  .sinar {
+    position: absolute;
+    inset: -60vmax;
+    background: repeating-conic-gradient(rgb(255 255 255 / 0.13) 0 8deg, transparent 8deg 20deg);
+    mask-image: radial-gradient(circle, #000 0, transparent 46%);
+    animation: putar 40s linear;
+    transition: opacity 0.5s;
+    opacity: 0.55;
+  }
+  .sinar.terang {
+    opacity: 1;
+  }
+  .penetasan[data-kelangkaan='ajaib'] .sinar {
+    background: repeating-conic-gradient(#ffd76a55 0 9deg, #ff9ec455 9deg 18deg, #b79bff55 18deg 27deg, #74dcff55 27deg 36deg, transparent 36deg 45deg);
+  }
+  .kilat {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: #fff;
+    animation: kilat 0.95s ease-out forwards;
+  }
+  .telur-diketuk {
+    transform-origin: 50% 94%;
+    animation: ketuk 0.42s cubic-bezier(0.3, 1.4, 0.5, 1);
+  }
+  .telur-pecah {
+    animation: telur-pecah 0.4s ease-in forwards;
+  }
+  .serpihan-telur {
+    position: absolute;
+    top: 58%;
+    left: 50%;
+    width: 30px;
+    height: 24px;
+    clip-path: polygon(50% 0, 100% 40%, 78% 100%, 18% 86%, 0 30%);
+    background: linear-gradient(140deg, oklch(0.92 0.08 var(--rona)), oklch(0.7 0.14 var(--rona)));
+    animation: ledak 1s cubic-bezier(0.15, 0.7, 0.4, 1) 0.12s both;
+  }
+}
+@keyframes ayun-kartu {
+  25% {
+    transform: rotateX(4deg) rotateY(-9deg);
+    --x: 24%;
+  }
+  75% {
+    transform: rotateX(-3deg) rotateY(9deg);
+    --x: 78%;
+  }
+}
+@keyframes kartu-datang {
+  from {
+    transform: translateY(60px) rotateY(-150deg) scale(0.4);
+    opacity: 0;
+  }
+}
+@keyframes jatuh-makan {
+  from {
+    transform: translateY(-90px) rotate(-60deg);
+  }
+  80% {
+    transform: translateY(66px) rotate(20deg) scale(1);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(74px) scale(0.1);
+    opacity: 0;
+  }
+}
+@keyframes kunyah {
+  15%,
+  45%,
+  75% {
+    transform: scale(1.07, 0.9);
+  }
+  30%,
+  60% {
+    transform: scale(0.97, 1.05);
+  }
+}
+/* Cahayanya yang berdenyut, bukan ukurannya, supaya tombolnya tetap mudah ditekan. */
+@keyframes denyut {
+  50% {
+    outline-color: rgb(255 255 255 / 0.95);
+    outline-offset: 5px;
+  }
+}
+@keyframes muncul-layar {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes kilat {
+  0% {
+    opacity: 0;
+  }
+  22% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes ketuk {
+  20% {
+    transform: rotate(-13deg) scale(1.06, 0.92);
+  }
+  50% {
+    transform: rotate(11deg) scale(0.96, 1.05);
+  }
+  75% {
+    transform: rotate(-6deg);
+  }
+}
+@keyframes telur-pecah {
+  60% {
+    transform: scale(1.22);
+    opacity: 1;
+  }
+  to {
+    transform: scale(1.7);
     opacity: 0;
   }
 }

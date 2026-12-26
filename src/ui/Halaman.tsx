@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef, type CSSProperties, type ReactNode,
 import { useData } from '../data/PenyediaData';
 import type { Warna } from '../data/tipe';
 import { useHash } from '../halaman';
+import { Pemandangan, suasana, type NamaPemandangan } from './gambar/Pemandangan';
 import { Ikon, type NamaIkon } from './Ikon';
 import { TautanIkon, TautanTombol } from './Tombol';
 
@@ -11,6 +12,8 @@ type Isi = {
   keterangan?: ReactNode;
   /** Warna halaman: warna menu, atau warna matkul yang sedang dibuka. Kosong berarti netral. */
   warna?: Warna;
+  /** Langit di belakang judul. Kalau kosong, mengikuti `warna`. */
+  pemandangan?: NamaPemandangan;
   /** Menampilkan tombol kembali. Dipanggil saat ditekan. */
   kembali?: { nama: string; ke: () => void };
   /** Baris tab map dari `BarisTab`. */
@@ -31,13 +34,19 @@ type Isi = {
 };
 
 /** Kerangka setiap halaman: pita berwarna di atas, tab map, lalu lembaran putih berisi konten. */
-export function Halaman({ judul, keterangan, warna, kembali, tab, aksi, utama, gambar, panggung, stiker, lebar, children }: Isi) {
+export function Halaman({ judul, keterangan, warna, pemandangan, kembali, tab, aksi, utama, gambar, panggung, stiker, lebar, children }: Isi) {
   const refJudul = useRef<HTMLHeadingElement>(null);
   usePosisi(refJudul);
 
+  const latar = pemandangan ?? warna ?? 'netral';
+  const { tanah, gelap } = suasana(latar);
   useLayoutEffect(() => {
-    document.documentElement.style.setProperty('--pita', warna ? `var(--color-${warna})` : 'var(--color-abu)');
-  }, [warna]);
+    const akar = document.documentElement;
+    akar.style.setProperty('--pita', warna ? `var(--color-${warna})` : 'var(--color-abu)');
+    akar.style.setProperty('--pita-pekat', warna ? `var(--pekat-${warna})` : 'var(--pekat-abu)');
+    akar.style.setProperty('--tanah', tanah);
+    akar.toggleAttribute('data-gelap', gelap);
+  }, [warna, tanah, gelap]);
 
   useEffect(() => {
     document.title = `${judul} · CariDut`;
@@ -46,10 +55,11 @@ export function Halaman({ judul, keterangan, warna, kembali, tab, aksi, utama, g
   const panjang = judul.length > 15;
 
   return (
-    <div className="flex min-h-dvh flex-col bg-(--pita) transition-colors duration-200 md:pl-52">
+    <div className="flex min-h-dvh flex-col bg-lembar md:bg-(--tanah) md:pl-52">
       <header
-        className={`relative flex flex-col px-4 pt-[calc(1.25rem+env(safe-area-inset-top))] md:px-8 ${gambar ? TINGGI_BERGAMBAR[tab || kembali ? 'tinggi' : 'polos'] : ''}`}
+        className={`relative isolate flex flex-col px-4 text-(--tinta-pita) pt-[calc(1.25rem+env(safe-area-inset-top))] md:px-8 ${gambar ? TINGGI_BERGAMBAR[tab || kembali ? 'tinggi' : 'polos'] : ''}`}
       >
+        <Pemandangan nama={latar} polos={panggung !== undefined} />
         {kembali && (
           <button
             type="button"
@@ -81,16 +91,7 @@ export function Halaman({ judul, keterangan, warna, kembali, tab, aksi, utama, g
                 <TautanIkon ikon="pengaturan" nama="Pengaturan" href="#/pengaturan" />
               </>
             )}
-            {utama && (
-              <TautanTombol
-                ragam="utama"
-                ikon={utama.ikon ?? 'tambah'}
-                href={utama.href}
-                className="fixed right-4 bottom-[calc(var(--tinggi-menu)+0.75rem)] z-10 min-h-13 rounded-besar px-5 md:static md:ml-2 md:min-h-11 md:rounded-sedang"
-              >
-                {utama.teks}
-              </TautanTombol>
-            )}
+            {utama && <TombolUtama {...utama} className="hidden! min-h-11 md:ml-2 md:inline-flex!" />}
           </div>
         </div>
         {panggung}
@@ -105,11 +106,18 @@ export function Halaman({ judul, keterangan, warna, kembali, tab, aksi, utama, g
       </header>
       <main
         id="lembaran"
-        className={`flex-1 bg-kertas px-4 pt-5 md:rounded-tr-none md:px-8 md:pt-6 md:pb-12 ${utama ? 'pb-[calc(var(--tinggi-menu)+6rem)]' : 'pb-[calc(var(--tinggi-menu)+2.5rem)]'} ${
-          tab ? 'rounded-tr-besar' : 'rounded-t-besar'
+        className={`relative flex-1 bg-lembar px-4 pt-6 shadow-[0_-14px_30px_-18px_rgb(34_38_80/0.45)] md:rounded-tr-none md:px-8 md:pt-7 md:pb-12 ${utama ? 'pb-[calc(var(--tinggi-menu)+6rem)]' : 'pb-[calc(var(--tinggi-menu)+2.5rem)]'} ${
+          tab ? 'rounded-tr-lembar md:rounded-tr-none' : 'rounded-t-lembar md:rounded-tr-none'
         }`}
       >
         <div className={lebar ? 'max-w-6xl' : 'max-w-3xl'}>{children}</div>
+        {/* Di HP tombolnya mengambang di atas lembaran. Kalau berada di dalam pita, lembaran ini menutupinya. */}
+        {utama && (
+          <TombolUtama
+            {...utama}
+            className="fixed! right-4 bottom-[calc(var(--tinggi-menu)+0.75rem)] z-10 min-h-14 rounded-besar! px-5! md:hidden!"
+          />
+        )}
       </main>
     </div>
   );
@@ -117,6 +125,14 @@ export function Halaman({ judul, keterangan, warna, kembali, tab, aksi, utama, g
 
 // Tinggi pita saat ada gambar, supaya kepala Dut tidak menabrak tombol cari dan pengaturan di HP.
 const TINGGI_BERGAMBAR = { polos: 'min-h-40 md:min-h-36', tinggi: 'min-h-50 md:min-h-37' } as const;
+
+function TombolUtama({ teks, href, ikon = 'tambah', className }: NonNullable<Isi['utama']> & { className: string }) {
+  return (
+    <TautanTombol ragam="utama" ikon={ikon} href={href} className={className}>
+      {teks}
+    </TautanTombol>
+  );
+}
 
 function IkonKotakMasuk() {
   const jumlah = useData().kotakMasuk.length;
@@ -126,7 +142,7 @@ function IkonKotakMasuk() {
       {jumlah > 0 && (
         <span
           aria-hidden="true"
-          className="pantul pointer-events-none absolute top-0.5 right-0 grid h-4.5 min-w-4.5 place-items-center rounded-full bg-tinta px-1 text-[0.75rem]/none font-bold text-kertas tabular-nums"
+          className="pantul pointer-events-none absolute top-0.5 right-0 grid h-4.5 min-w-4.5 place-items-center rounded-full bg-(--gambar-merah) px-1 text-[0.75rem]/none font-bold text-tinta tabular-nums shadow-[inset_0_1px_0_rgb(255_255_255/0.6),0_1px_3px_rgb(34_38_80/0.35)]"
         >
           {jumlah > 99 ? '99+' : jumlah}
         </span>
@@ -156,14 +172,16 @@ function usePosisi(refJudul: RefObject<HTMLHeadingElement | null>) {
 }
 
 /** Judul bagian di dalam lembaran. */
-export function Bagian({ judul, aksi, children }: { judul: string; aksi?: ReactNode; children: ReactNode }) {
+type IsiBagian = { judul: string; aksi?: ReactNode; /** Isinya di atas kartu putih. */ kartu?: boolean; children: ReactNode };
+
+export function Bagian({ judul, aksi, kartu, children }: IsiBagian) {
   return (
-    <section className="muncul mb-7">
+    <section className="muncul mb-8">
       <div className="mb-1.5 flex min-h-8 items-center justify-between gap-3">
         <h2 className="text-bagian font-bold font-stretch-[108%]">{judul}</h2>
         {aksi}
       </div>
-      {children}
+      {kartu ? <div className="kartu px-4 py-3">{children}</div> : children}
     </section>
   );
 }
@@ -179,6 +197,9 @@ export function Kosong({ children, aksi, gambar }: { children: ReactNode; aksi?:
   );
 }
 
-/** Warna matkul untuk kelas `bg-(--w)`. */
+/** Warna matkul untuk kelas `bg-(--w)` dan `liat`. */
 export const gayaWarna = (warna: Warna | undefined) =>
-  ({ '--w': warna ? `var(--color-${warna})` : 'var(--color-abu)' }) as CSSProperties;
+  ({
+    '--w': warna ? `var(--color-${warna})` : 'var(--color-abu)',
+    '--wp': warna ? `var(--pekat-${warna})` : 'var(--pekat-abu)',
+  }) as CSSProperties;

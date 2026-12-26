@@ -26,7 +26,7 @@ export function IkonStatus({ status }: { status: StatusTugas }) {
         cx="12"
         cy="12"
         r="10"
-        className={`stroke-tinta stroke-2 ${status === 'dikumpulkan' ? 'fill-tinta' : 'fill-kertas'}`}
+        className={`stroke-tinta stroke-2 ${status === 'dikumpulkan' ? 'fill-tinta' : 'fill-(--isi-kertas)'}`}
       />
       {status === 'dikerjakan' && <path d="M12 2a10 10 0 0 0 0 20z" className="fill-tinta" />}
       {status === 'dikumpulkan' && (
@@ -49,7 +49,7 @@ export function TombolStatus({ tugas }: { tugas: Tugas }) {
       type="button"
       aria-label={`${tugas.judul}: ${NAMA_STATUS[tugas.status].toLowerCase()}. Tandai ${NAMA_STATUS[berikutnya].toLowerCase()}`}
       title={`Tandai ${NAMA_STATUS[berikutnya].toLowerCase()}`}
-      className="grid size-11 shrink-0 place-items-center rounded-sedang transition-[scale] hover:bg-abu active:scale-80"
+      className="grid size-11 shrink-0 place-items-center rounded-full transition-[scale] hover:bg-abu active:scale-75"
       onClick={() => gantiStatus(tugas, berikutnya)}
     >
       <span key={tugas.status} className="pantul">
@@ -68,7 +68,7 @@ export function LabelWaktu({ tugas, sekarang }: { tugas: Tugas; sekarang: Date }
       : labelDeadline(tugas.deadline, sekarang);
   return (
     <span className="shrink-0 text-right text-kecil whitespace-nowrap tabular-nums">
-      <span className={`font-semibold ${label.terlambat ? 'rounded-kecil bg-bahaya px-1.5 py-px text-kertas' : ''}`}>
+      <span className={`font-semibold ${label.terlambat ? 'rounded-kecil bg-linear-to-b from-[oklch(0.6_0.175_24)] to-bahaya px-1.5 py-px text-kertas shadow-[inset_0_1px_0_rgb(255_255_255/0.35)]' : ''}`}>
         {label.utama}
       </span>
       <span className="mt-0.5 block text-redup">{label.rinci}</span>
@@ -86,7 +86,7 @@ export function BarisTugas({ tugas, sekarang, denganMatkul = true }: Isi) {
   const langkah = hitungLangkah(tugas);
 
   return (
-    <li className="muncul -ml-2.5 flex items-center gap-1 border-b border-garis last:border-0">
+    <li className="muncul kartu mb-2.5 flex items-center gap-1 py-0.5 pr-3.5 pl-1.5 transition-[translate] hover:-translate-y-0.5">
       <TombolStatus tugas={tugas} />
       <a href={`#/tugas/${tugas.id}`} className="group flex min-h-11 min-w-0 flex-1 items-center gap-3 py-2.5">
         <span className="min-w-0 flex-1">

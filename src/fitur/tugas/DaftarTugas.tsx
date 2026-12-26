@@ -50,6 +50,7 @@ export function DaftarTugas() {
     <Halaman
       judul="Tugas"
       warna="jambu"
+      pemandangan="tugas"
       gambar={<Adegan nama="tugas" />}
       keterangan={ringkasan}
       utama={{ teks: 'Tugas', href: '#/tugas/baru' }}
@@ -101,7 +102,7 @@ type IsiPilihan = { matkul: Matkul[]; dipilih: Matkul | undefined; pilih: (id: s
 
 function PilihanMatkul({ matkul, dipilih, pilih }: IsiPilihan) {
   return (
-    <BarisGeser aktif={dipilih?.id ?? ''} className="-mx-4 -mt-1.5 mb-3.5 px-4 py-1.5 md:mx-0 md:px-0">
+    <BarisGeser aktif={dipilih?.id ?? ''} className="-mx-4 -mt-2 mb-1 px-4 pt-2 pb-5 md:-mx-2 md:px-2">
       <div role="group" aria-label="Saring menurut matkul" className="flex w-max gap-2 md:w-auto md:flex-wrap">
         {[{ id: null, nama: 'Semua', warna: undefined }, ...matkul].map((satu) => {
           const aktif = satu.id === (dipilih?.id ?? null);

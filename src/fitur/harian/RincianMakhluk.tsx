@@ -9,6 +9,9 @@ import { Bagian, Halaman, Kosong } from '../../ui/Halaman';
 import { useKabar, useTulis } from '../../ui/Kabar';
 import { useKetikan } from '../../ui/ketikan';
 import { ISIAN, Kolom } from '../../ui/Kolom';
+import { useSekarang } from '../../data/waktu';
+import { langitSekarang } from '../../ui/gambar/Pemandangan';
+import { KartuMakhluk } from '../../ui/makhluk/KartuMakhluk';
 import { IkonHiasan, PotretMakhluk } from '../../ui/makhluk/Makhluk';
 import { Tombol } from '../../ui/Tombol';
 import { namaMakhluk } from './Panggung';
@@ -40,7 +43,20 @@ function Rincian({ makhluk }: { makhluk: Makhluk }) {
       kembali={KEMBALI}
       aksi={<></>}
       keterangan={makhluk.menetas ? `Level ${level}, ${NAMA_TAHAP[tahap].toLowerCase()}` : 'Isinya masih rahasia'}
-      panggung={<PotretMakhluk makhluk={makhluk} harian={harian} className="gambar-halaman mx-auto mt-2 -mb-5 w-56 md:mx-0 md:w-64" />}
+      pemandangan={langitSekarang(useSekarang())}
+      panggung={
+        tahap === 'telur' ? (
+          <PotretMakhluk makhluk={makhluk} harian={harian} className="gambar-halaman mx-auto mt-2 -mb-5 w-56 md:mx-0 md:w-64" />
+        ) : (
+          <KartuMakhluk
+            makhluk={makhluk}
+            nama={namaMakhluk(makhluk)}
+            level={level}
+            tahap={tahap}
+            className="kartu-datang mx-auto mt-3 mb-3 w-62 text-tinta md:mx-0"
+          />
+        )
+      }
     >
       <div className="mb-7">
         {aktif ? (
@@ -60,7 +76,7 @@ function Rincian({ makhluk }: { makhluk: Makhluk }) {
       </div>
       {makhluk.menetas && (
         <>
-          <Bagian judul="Tentangnya">
+          <Bagian judul="Tentangnya" kartu>
             <p>
               Jenis <strong className="font-semibold">{namaJenis(wujud)}</strong>, {wujud.kelangkaan}. {ciri(wujud)}
               {level < 10 && ' Sebagian baru terlihat setelah ia besar.'}
@@ -127,7 +143,7 @@ function Hiasan({ makhluk }: { makhluk: Makhluk }) {
 
   return (
     <Bagian judul="Hiasan" aksi={<span className="font-semibold tabular-nums">{koin} koin</span>}>
-      <ul className="grid max-w-2xl grid-cols-3 gap-2 sm:grid-cols-6">
+      <ul className="grid max-w-2xl grid-cols-3 gap-3 sm:grid-cols-6">
         {HIASAN.map((satu) => {
           const dipakai = makhluk.hiasan === satu;
           const punya = hiasan.some(({ id }) => id === satu);
@@ -144,9 +160,7 @@ function Hiasan({ makhluk }: { makhluk: Makhluk }) {
                     punya ? ubahMakhluk(uid, makhluk.id, { hiasan: dipakai ? null : satu }) : beliHiasan(uid, satu, makhluk.id),
                   )
                 }
-                className={`flex h-full w-full flex-col items-center rounded-besar bg-abu px-1 pt-2 pb-2.5 text-center text-kecil transition-[scale] enabled:hover:bg-garis enabled:active:scale-95 disabled:cursor-default ${
-                  dipakai ? 'inset-ring-[2.5px] inset-ring-tinta' : ''
-                }`}
+                className={`tombol flex h-full w-full flex-col items-center rounded-besar px-1 pt-2 pb-2.5 text-center text-kecil disabled:cursor-default disabled:opacity-100 ${dipakai ? 'masuk terpilih' : ''}`}
               >
                 <IkonHiasan nama={satu} className={`h-13 w-14 ${mampu ? '' : 'opacity-45'}`} />
                 <span className="font-semibold">{NAMA_HIASAN[satu]}</span>

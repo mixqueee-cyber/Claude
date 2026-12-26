@@ -70,6 +70,8 @@ export type IsiRutinitas = {
   target: number;
   /** Yang berhenti dilakukan diarsipkan, bukan dihapus, supaya catatan lamanya tetap punya nama. */
   arsip: boolean;
+  /** Jam pengingat di HP, "HH:mm". `null` berarti tidak diingatkan. */
+  pengingat: string | null;
   urutan: number;
 };
 

@@ -3,6 +3,7 @@ import { useData } from '../../data/PenyediaData';
 import { useSekarang } from '../../data/waktu';
 import { gantiKe, type Rute } from '../../halaman';
 import { BarisTab, PanelTab, type Tab } from '../../ui/BarisTab';
+import { langitSekarang } from '../../ui/gambar/Pemandangan';
 import { Halaman } from '../../ui/Halaman';
 import { AturKebiasaan } from './AturKebiasaan';
 import { DaftarKebiasaan } from './DaftarKebiasaan';
@@ -24,7 +25,8 @@ type IdTab = 'hari-ini' | 'kandang';
 
 function Beranda({ tab }: { tab: IdTab }) {
   const { rutinitas, harian, makhluk } = useData();
-  const hari = hariHarian(useSekarang());
+  const sekarang = useSekarang();
+  const hari = hariHarian(sekarang);
   const { selesai, semua } = kemajuanHari(rutinitas, harian, hari);
 
   if (makhluk.length === 0) return <PilihTelur />;
@@ -38,6 +40,7 @@ function Beranda({ tab }: { tab: IdTab }) {
     <Halaman
       judul="Harian"
       warna="telang"
+      pemandangan={langitSekarang(sekarang)}
       keterangan={semua > 0 ? (selesai === semua ? 'Semua beres hari ini' : `${selesai} dari ${semua} beres hari ini`) : undefined}
       panggung={<Panggung />}
       tab={<BarisTab nama="Isi Harian" tab={pilihan} aktif={tab} pilih={(baru) => gantiKe(`#/harian?tab=${baru}`)} />}

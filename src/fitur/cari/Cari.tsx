@@ -91,13 +91,13 @@ export function Cari({ param }: Rute) {
         </p>
       ) : (
         <>
-          <Kelompok judul="Tugas" isi={hasil.tugas}>
+          <Kelompok judul="Tugas" isi={hasil.tugas} className="kartu px-3 py-1">
             {({ isi, alasan }) => <HasilTugas key={isi.id} tugas={isi} alasan={alasan} kata={kata} />}
           </Kelompok>
-          <Kelompok judul="Mata kuliah" isi={hasil.matkul} className="space-y-1.5">
+          <Kelompok judul="Mata kuliah" isi={hasil.matkul} className="space-y-3">
             {({ isi, alasan }) => <HasilMatkul key={isi.id} matkul={isi} alasan={alasan} kata={kata} />}
           </Kelompok>
-          <Kelompok judul="Link" isi={hasil.link} className="divide-y divide-garis">
+          <Kelompok judul="Link" isi={hasil.link} className="kartu divide-y divide-garis px-4 py-1">
             {({ isi, alasan }) => <HasilLink key={isi.kunci} link={isi} alasan={alasan} kata={kata} />}
           </Kelompok>
         </>
@@ -130,7 +130,7 @@ function HasilTugas({ tugas, alasan, kata }: Baris & { tugas: Tugas }) {
   const sekarang = useSekarang();
   const milik = matkul.find(({ id }) => id === tugas.matkulId);
   return (
-    <li className="-ml-2.5 flex items-center gap-1 border-b border-garis last:border-0">
+    <li className="-ml-1.5 flex items-center gap-1 border-b border-garis last:border-0">
       <TombolStatus tugas={tugas} />
       <a href={`#/tugas/${tugas.id}`} className="group flex min-w-0 flex-1 items-center gap-3 py-2.5">
         <span className="min-w-0 flex-1">
@@ -162,7 +162,7 @@ function HasilMatkul({ matkul, alasan, kata }: Baris & { matkul: Matkul }) {
       <a
         href={`#/matkul/${matkul.id}`}
         style={gayaWarna(matkul.warna)}
-        className="group flex min-h-11 flex-col justify-center rounded-besar bg-(--w) px-3 py-2 text-kecil"
+        className="group flex min-h-11 flex-col justify-center liat rounded-besar px-4 pt-2.5 pb-3 text-kecil"
       >
         <span className="text-isi leading-snug font-bold group-hover:underline">
           <Sorot teks={matkul.nama} kata={kata} />

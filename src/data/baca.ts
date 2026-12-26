@@ -116,6 +116,7 @@ export function bacaRutinitas(id: string, isi: Mentah): (IsiRutinitas & { id: st
     bobot: salahSatu(BOBOT, isi.bobot) ?? 'sedang',
     target: Math.max(1, Math.floor(angka(isi.target))),
     arsip: isi.arsip === true,
+    pengingat: JAM.test(teks(isi.pengingat)) ? teks(isi.pengingat) : null,
     urutan: angka(isi.urutan),
   };
 }

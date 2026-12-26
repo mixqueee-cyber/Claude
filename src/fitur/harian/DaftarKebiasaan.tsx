@@ -16,14 +16,15 @@ import { WAKTU, type IsiRutinitas, type Rutinitas, type Waktu } from '../../data
 import { Adegan } from '../../ui/gambar/Adegan';
 import { Stiker } from '../../ui/gambar/Stiker';
 import { Bagian } from '../../ui/Halaman';
-import { Ikon } from '../../ui/Ikon';
+import { getar } from '../../perangkat/getar';
+import { GambarMakanan } from '../../ui/gambar/Benda';
 import { useTulis } from '../../ui/Kabar';
 import { TautanTombol, Tombol, TombolIkon } from '../../ui/Tombol';
 
 export const NAMA_WAKTU: Record<Waktu, string> = { pagi: 'Pagi', siang: 'Siang', malam: 'Malam', bebas: 'Kapan saja' };
 
 const SETIAP_HARI: IsiRutinitas['hari'] = [1, 2, 3, 4, 5, 6, 7];
-const USULAN: Omit<IsiRutinitas, 'hari' | 'arsip' | 'urutan'>[] = [
+const USULAN: Omit<IsiRutinitas, 'hari' | 'arsip' | 'pengingat' | 'urutan'>[] = [
   { nama: 'Minum 8 gelas air', stiker: 'air', waktu: 'bebas', bobot: 'ringan', target: 8 },
   { nama: 'Baca 10 menit', stiker: 'buku', waktu: 'malam', bobot: 'sedang', target: 1 },
   { nama: 'Olahraga', stiker: 'barbel', waktu: 'pagi', bobot: 'berat', target: 1 },
@@ -44,7 +45,7 @@ export function DaftarKebiasaan({ hari }: { hari: Date }) {
   return (
     <>
       {semua > 0 && selesai === semua && (
-        <div className="muncul mb-6 flex max-w-md items-center gap-4 rounded-besar bg-abu py-2 pr-4 pl-2">
+        <div className="muncul mb-6 flex max-w-md items-center gap-4 kartu py-2 pr-4 pl-2">
           <Adegan nama="beres" className="w-28 shrink-0" />
           <p className="font-semibold">Semua kebiasaan hari ini beres. Makhlukmu kenyang!</p>
         </div>
@@ -90,18 +91,21 @@ function BarisKebiasaan({ rutinitas, hari }: { rutinitas: Rutinitas; hari: Date 
   const beruntun = rentetan(rutinitas, harian, hari);
   const { makanan } = hadiahRutinitas[bobot];
 
-  const catat = (baru: number) => tulis(catatRutinitas(uid, hari, rutinitas, baru, makhlukAktif(makhluk)?.id ?? ID_AWAL));
+  function catat(baru: number) {
+    if (baru > jumlah) getar(baru >= target ? [12, 30, 24] : 10);
+    tulis(catatRutinitas(uid, hari, rutinitas, baru, makhlukAktif(makhluk)?.id ?? ID_AWAL));
+  }
 
   return (
-    <li className="muncul flex items-center gap-3 border-b border-garis py-2 last:border-0">
-      <span className={`grid size-13 shrink-0 place-items-center rounded-besar bg-abu ${tercapai ? '' : 'opacity-90'}`}>
+    <li className="muncul kartu mb-3 flex items-center gap-3 py-2.5 pr-3.5 pl-2.5">
+      <span className="lubang grid size-14 shrink-0 place-items-center rounded-sedang">
         <Stiker nama={stiker} className="size-11" />
       </span>
       <span className="min-w-0 flex-1">
         <span className={`block leading-snug font-semibold ${tercapai ? 'text-redup' : ''}`}>{nama}</span>
         <span className="mt-0.5 flex flex-wrap items-center gap-x-3 text-kecil text-redup tabular-nums">
           <span className="inline-flex items-center gap-0.5">
-            +{makanan} <Ikon nama="makanan" className="size-4" />
+            +{makanan} <GambarMakanan className="-my-1 size-6" />
             <span className="sr-only">makanan</span>
           </span>
           {beruntun > 1 && <span className="font-semibold text-tinta">{beruntun} hari beruntun</span>}
@@ -119,7 +123,8 @@ function BarisKebiasaan({ rutinitas, hari }: { rutinitas: Rutinitas; hari: Date 
   );
 }
 
-const BULAT = 'grid size-13 shrink-0 place-items-center rounded-full transition-[scale,background-color] active:scale-85';
+const BULAT = 'grid size-14 shrink-0 place-items-center rounded-full';
+const HIJAU = '[--w:var(--color-pandan)] [--wp:var(--pekat-pandan)]';
 
 function TombolCentang({ nama, tercapai, ganti }: { nama: string; tercapai: boolean; ganti: () => void }) {
   return (
@@ -129,7 +134,7 @@ function TombolCentang({ nama, tercapai, ganti }: { nama: string; tercapai: bool
       aria-checked={tercapai}
       aria-label={nama}
       onClick={ganti}
-      className={`${BULAT} border-[2.5px] border-tinta ${tercapai ? 'bg-tinta text-kertas' : 'bg-kertas text-garis hover:bg-abu'}`}
+      className={`tombol ${BULAT} ${tercapai ? `warna masuk ${HIJAU}` : 'text-tinta/25'}`}
     >
       <svg aria-hidden="true" viewBox="0 0 24 24" key={String(tercapai)} className={`size-7 fill-none stroke-current stroke-3 [stroke-linecap:round] [stroke-linejoin:round] ${tercapai ? 'pantul' : ''}`}>
         <path d="M5.5 12.5l4.5 4.5L19 7.5" />
@@ -147,7 +152,7 @@ function TombolHitung({ nama, jumlah, target, tambah }: { nama: string; jumlah: 
       type="button"
       aria-label={`${nama}: ${jumlah}/${target}. Tambah satu`}
       onClick={tambah}
-      className={`${BULAT} relative font-bold tabular-nums ${tercapai ? 'bg-tinta text-kertas' : 'bg-kertas hover:bg-abu'}`}
+      className={`tombol ${BULAT} font-bold tabular-nums ${tercapai ? `warna ${HIJAU}` : ''}`}
     >
       <svg aria-hidden="true" viewBox="0 0 52 52" className="absolute inset-0 -rotate-90">
         <circle cx="26" cy="26" r="22" className="fill-none stroke-garis stroke-[4]" />
@@ -155,7 +160,7 @@ function TombolHitung({ nama, jumlah, target, tambah }: { nama: string; jumlah: 
           cx="26"
           cy="26"
           r="22"
-          className={`fill-none stroke-[4] transition-[stroke-dashoffset] duration-300 [stroke-linecap:round] ${tercapai ? 'stroke-nangka' : 'stroke-tinta'} ${jumlah === 0 ? 'opacity-0' : ''}`}
+          className={`fill-none stroke-[4] transition-[stroke-dashoffset] duration-300 [stroke-linecap:round] stroke-tinta ${jumlah === 0 ? 'opacity-0' : ''}`}
           strokeDasharray={KELILING}
           strokeDashoffset={KELILING * (1 - Math.min(1, jumlah / target))}
         />
@@ -177,7 +182,7 @@ function Usulan() {
     const mulai = urutanBerikutnya(rutinitas);
     USULAN.filter(({ nama }) => dipilih.includes(nama)).forEach((satu, nomor) =>
       tulis(
-        simpanRutinitas(uid, idBaru(uid, 'rutinitas'), { ...satu, hari: SETIAP_HARI, arsip: false, urutan: mulai + nomor }),
+        simpanRutinitas(uid, idBaru(uid, 'rutinitas'), { ...satu, hari: SETIAP_HARI, arsip: false, pengingat: null, urutan: mulai + nomor }),
       ),
     );
   }
@@ -186,7 +191,7 @@ function Usulan() {
     <div className="muncul max-w-xl">
       <h2 className="mb-1 text-bagian font-bold font-stretch-[108%]">Mau membiasakan apa?</h2>
       <p className="mb-4 text-redup">Pilih beberapa untuk mulai. Semuanya bisa kamu ubah nanti, atau buat sendiri dari nol.</p>
-      <ul className="mb-4 grid gap-2 sm:grid-cols-2">
+      <ul className="mb-5 grid gap-3 sm:grid-cols-2">
         {USULAN.map(({ nama, stiker }) => {
           const terpilih = dipilih.includes(nama);
           return (
@@ -195,9 +200,7 @@ function Usulan() {
                 type="button"
                 aria-pressed={terpilih}
                 onClick={() => setDipilih(terpilih ? dipilih.filter((satu) => satu !== nama) : [...dipilih, nama])}
-                className={`flex min-h-15 w-full items-center gap-3 rounded-besar bg-abu px-3 py-2 text-left font-semibold transition-[scale] active:scale-97 ${
-                  terpilih ? 'inset-ring-[2.5px] inset-ring-tinta' : 'hover:bg-garis'
-                }`}
+                className={`tombol flex min-h-16 w-full items-center gap-3 rounded-besar px-3 py-2 text-left font-semibold ${terpilih ? 'masuk terpilih' : ''}`}
               >
                 <Stiker nama={stiker} className="size-11" />
                 {nama}

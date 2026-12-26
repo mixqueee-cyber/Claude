@@ -1,29 +1,44 @@
 # Desain CariDut
 
-**Satu gagasan: aplikasi ini adalah map kuliah.** Setiap mata kuliah adalah map dengan warnanya sendiri, tab map dipakai untuk memilih, dan isi selalu di atas lembaran putih. Semua hiasan yang tidak membantu gagasan itu dibuang.
+**Satu gagasan: map kuliah di dunia tanah liat.** Setiap mata kuliah adalah map dengan warnanya sendiri, dan semua benda di aplikasi punya volume: ada sisi terang, sisi teduh, tebal, dan bayangan. Versi pertama sengaja datar, dan ternyata terasa hambar.
 
 ## Aturan
 
-1. **Pita atas = tempat kamu berada.** Hari Ini kuning, Jadwal ungu, Harian biru keunguan, Tugas merah muda, Mata Kuliah hijau, Kotak Masuk biru. Saat membuka sebuah matkul atau tugasnya, pita memakai warna matkul itu. Cari dan Pengaturan netral.
-2. **Warna di lembaran = mata kuliah.** Tidak ada warna pastel yang dipakai sebagai hiasan di dalam lembaran.
-3. **Hanya satu warna keras: `bahaya`.** Dipakai untuk tugas yang terlambat dan tindakan menghapus.
-4. **Tinta biru tua** untuk semua teks dan satu tombol utama per layar.
-5. **Keadaan tidak boleh hanya dibedakan warna.** Status tugas berbentuk lingkaran kosong, setengah, dan penuh; pilihan aktif memakai garis tebal.
-6. **Datar.** Tanpa bayangan, gradien, efek kaca, dan emoji. Garis tipis memisahkan baris; kotak hanya dipakai kalau isinya memang satu benda, seperti map.
+1. **Pemandangan di atas = tempat kamu berada.** Hari Ini dan Harian memakai langit yang mengikuti jam: pagi, siang, sore, malam. Jadwal ungu, Tugas merah muda, Mata Kuliah hijau, Kotak Masuk biru. Halaman sebuah matkul atau tugas memakai warna matkul itu. Cari dan Pengaturan netral.
+2. **Cahaya selalu dari kiri atas.** Berlaku untuk gambar, tombol, dan kartu. Jangan membuat gradien atau bayangan dengan arah lain.
+3. **Yang bisa ditekan terlihat tebal, dan amblas saat ditekan.** Yang tidak bisa ditekan tidak memakai kelas `tombol`.
+4. **Warna di lembaran = mata kuliah.** Isi umum memakai kartu putih.
+5. **Merah `bahaya` hanya untuk yang terlambat dan tindakan menghapus.**
+6. **Keadaan tidak boleh hanya dibedakan warna.** Status tugas berbentuk lingkaran kosong, setengah, dan penuh; pilihan aktif memakai garis tebal.
+7. **Tulisan harus terbaca di atas pemandangan.** Tidak ada awan, pohon, atau matahari di belakang judul. Di langit malam tulisannya putih lewat `--tinta-pita`.
+
+## Bahan
+
+Kelasnya di `src/gaya.css`.
+
+| Kelas | Untuk |
+|---|---|
+| `liat` | benda berwarna yang bisa dibuka: map, kotak jadwal, kartu kuliah. Butuh `gayaWarna(...)` |
+| `kartu` | alas putih untuk isi umum. `Bagian` punya pilihan `kartu` |
+| `tombol` | semua yang ditekan. Tambahkan `utama`, `bahaya`, atau `warna`; `masuk terpilih` untuk pilihan aktif |
+| `lubang` | cekungan: batang kemajuan, wadah stiker |
 
 ## Gambar
 
-Tokohnya **Dut**, map gendut dari ikon aplikasi. Semua gambar dibuat dari kode di `src/ui/gambar/`, jadi tetap tampil saat offline dan ukurannya kecil.
+Tokohnya **Dut**, map gendut dari ikon aplikasi. Semua gambar dibuat dari kode, jadi tetap tampil saat offline dan ukurannya kecil.
 
-- **`Adegan`** adalah Dut dengan satu kegiatan, digambar berdiri di garis bawah. Letaknya di tepi lembaran, atau di atas baris tab. Satu halaman satu adegan, dan kegiatannya harus cocok dengan halamannya. Di Hari Ini, adegannya mengikuti jam: pagi, siang, malam.
-- **`Stiker`** menandai mata kuliah. Dipilihkan dari namanya (`src/data/stiker.ts`) sampai pengguna memilih sendiri.
+- **`Pemandangan`** adalah langit dan bukit berlapis di belakang judul. Lapisannya bergeser berbeda-beda saat digulir. Bagian yang terlihat di HP hanya tengahnya.
+- **`Adegan`** adalah Dut dengan satu kegiatan, berdiri di tepi lembaran. Satu halaman satu adegan, dan kegiatannya harus cocok dengan halamannya.
+- **`Stiker`** menandai mata kuliah dan kebiasaan. Untuk matkul, dipilihkan dari namanya sampai pengguna memilih sendiri.
 - Layar kosong selalu bergambar: `santai` kalau memang belum ada isinya, `beres` kalau semuanya sudah selesai, `cari` kalau tidak ditemukan.
-- Warna `--gambar-*` hanya untuk gambar, tidak untuk tulisan atau tombol.
+- Isian memakai `var(--isi-merah)` dan seterusnya, yang sudah bergradien. Garis memakai `var(--gambar-merah)`, karena garis lurus tidak bisa memakai gradien itu.
 - Gambar selalu hiasan dan tidak dibacakan pembaca layar. Semua keterangan harus tetap ada sebagai tulisan.
 
 ## Makhluk
 
 Dirangkai di `src/ui/makhluk/Makhluk.tsx` dari benih di `src/data/makhluk.ts`. Semua badan berpusat di titik yang sama, jadi bagian baru cukup digambar sekali dan langsung cocok dengan semua badan. Menambah pilihan di **akhir** daftar pun mengubah wujud makhluk yang sudah ada, jadi jangan mengubah daftar itu setelah aplikasinya dipakai sungguhan.
+
+Kartunya (`KartuMakhluk`) miring mengikuti jari. Kilaunya menandai kelangkaan: biasa mengilap, langka perak, ajaib pelangi. Kelangkaannya juga selalu ditulis.
 
 ## Grafik
 
@@ -51,8 +66,8 @@ Warna matkul: jambu, pepaya, nangka, melon, pandan, langit, telang, ubi. Untuk m
 
 ## Bentuk dan jarak
 
-- Sudut: `rounded-kecil` untuk label, `rounded-sedang` untuk tombol dan isian, `rounded-besar` untuk map dan tab.
-- Semua yang bisa diketuk minimal 44 × 44 px.
+- Sudut: `rounded-kecil` untuk label, `rounded-sedang` untuk tombol dan isian, `rounded-besar` untuk kartu dan map, `rounded-lembar` untuk lembaran.
+- Semua yang bisa diketuk minimal 44 × 44 px. Batang grafik boleh lebih sempit, minimal 24 px.
 - Jarak antarbagian lebih besar daripada jarak di dalam bagian.
 
 ## Komponen yang sudah ada
@@ -69,6 +84,8 @@ Pakai ini dulu sebelum membuat yang baru: `Halaman`, `Bagian`, `Kosong`, `BarisT
 ## Gerak
 
 - **Saat sesuatu muncul atau berubah:** baris daftar datang berurutan, kotak jadwal tumbuh, stiker ditempel, centang tergambar, warna pita memudar. Di bawah setengah detik dan tidak pernah menunda ketukan.
+- **Saat telur menetas:** layar penuh, tiga ketukan, lalu kartunya datang. Ini satu-satunya gerak yang panjang.
+- **Saat kebiasaan dicentang:** makanannya jatuh dan makhluknya mengunyah. HP bergetar singkat.
 - **Saat tugas dikumpulkan:** Dut melompat dengan potongan kertas di atas pemberitahuan, lalu pergi sendiri.
-- **Dut di pita** bergerak belasan detik lalu diam, supaya tidak menghabiskan baterai. Mengetuknya membuatnya bergerak lagi. Jangan memakai `infinite`.
+- **Dut, makhluk, dan awan** bergerak belasan detik lalu diam, supaya tidak menghabiskan baterai. Mengetuknya membuatnya bergerak lagi. Jangan memakai `infinite`.
 - Semuanya mati kalau perangkat meminta gerak dikurangi.

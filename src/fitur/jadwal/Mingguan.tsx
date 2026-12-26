@@ -130,8 +130,8 @@ function KotakKelas({ kotak, berlangsung, tunda }: { kotak: Kotak; berlangsung: 
         href={`#/matkul/${matkul.id}`}
         title={keterangan}
         style={{ animationDelay: `${tunda}ms` }}
-        className={`tumbuh group relative flex h-full flex-col overflow-hidden rounded-sedang bg-(--w) px-0.75 py-1 md:p-2 ${
-          berlangsung ? 'inset-ring-[2.5px] inset-ring-tinta' : ''
+        className={`tumbuh group relative flex h-full flex-col liat overflow-hidden rounded-[11px] px-0.75 md:rounded-sedang py-1 md:p-2 ${
+          berlangsung ? 'outline-[2.5px] -outline-offset-1 outline-tinta' : ''
         }`}
       >
         <span className="sr-only">{keterangan}</span>
