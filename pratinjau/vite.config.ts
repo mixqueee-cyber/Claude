@@ -32,7 +32,7 @@ const satukan: Plugin = {
     const html = readFileSync(join(HASIL, 'index.html'), 'utf8')
       .replace(/<script type="module"[^>]*src="\.\/([^"]+)"[^>]*><\/script>/, '')
       .replace(/<link rel="stylesheet"[^>]*href="\.\/([^"]+)"[^>]*>/, (_, css) => `<style>${readFileSync(join(HASIL, css), 'utf8')}</style>`);
-    const js = readFileSync(join(HASIL, 'app.js'), 'utf8').replaceAll('</script', '<\\/script');
+    const js = readFileSync(join(HASIL, 'app.js'), 'utf8').replaceAll('</script', '<\\/script').replaceAll('\uFFFD', '\\uFFFD');
     writeFileSync(join(HASIL, 'index.html'), html.replace('</body>', () => `<script type="module">${js}</script>\n  </body>`));
     rmSync(join(HASIL, 'app.js'));
     rmSync(join(HASIL, 'app.css'));
